@@ -1,0 +1,22 @@
+{
+  "name": "metodologia-cientifica",
+  "version": "0.1.0",
+  "description": "Especialista em metodologia científica: conduz o projeto do tema ao desenho do estudo e confere, por script, a matriz de amarração (problema, pergunta estruturada, objetivos, hipóteses, variáveis, coleta e análise). Classificação da pesquisa, escolha do desenho num catálogo de 14 desenhos quantitativos, qualitativos e mistos, ameaças à validade com mitigação e diretriz de relato (CONSORT, STROBE, COREQ, PRISMA…). Em português, com ABNT como padrão. A decisão metodológica é do pesquisador e do orientador.",
+  "author": {
+    "name": "Prof. Dr. Fabiano Bezerra Menegidio (LaBiOmicS / UMC)",
+    "email": "fabianomenegidio@umc.br"
+  },
+  "homepage": "https://github.com/LaBiOmicS/metodologia-cientifica",
+  "repository": "https://github.com/LaBiOmicS/metodologia-cientifica",
+  "license": "MIT",
+  "keywords": [
+    "research-methods",
+    "research-design",
+    "metodologia-cientifica",
+    "matriz-de-amarracao",
+    "tcc",
+    "dissertacao",
+    "tese",
+    "abnt"
+  ]
+}

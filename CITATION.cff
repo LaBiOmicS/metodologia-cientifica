@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "metodologia-cientifica: AI-assisted scientific methodology, from research problem to study design"
+authors:
+  - name: "LaBiOmicS – Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes"
+    city: "Mogi das Cruzes"
+    country: BR
+version: "0.1.0"
+date-released: "2026-11-25"
+license: MIT
+url: "https://labiomics.github.io/metodologia-cientifica/"
+repository-code: "https://github.com/LaBiOmicS/metodologia-cientifica"

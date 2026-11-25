@@ -1,0 +1,34 @@
+id: experimento-computacional
+nome: Experimento computacional (benchmark)
+nome_en: Computational experiment / benchmark study
+descricao: >
+  Compara algoritmos, modelos ou sistemas em condições controladas, com
+  conjuntos de dados, métricas e protocolo de execução definidos.
+classificacao:
+  natureza: [basica, aplicada]
+  abordagem: quantitativa
+  objetivos: [explicativa, descritiva]
+  procedimentos: [experimental, simulacao]
+responde_a: [desempenho-comparativo, efeito-de-parametro, escalabilidade]
+estrutura_pergunta: livre
+quando_usar:
+  - A pergunta é se um método supera outro em uma métrica definida.
+quando_evitar:
+  - Não há conjuntos de dados ou baselines adequados e comparáveis.
+exige:
+  - Baselines fortes e ajustados com o mesmo esforço
+  - Separação treino/validação/teste sem vazamento
+  - Múltiplas execuções (sementes) e medida de variabilidade
+  - Ambiente, versões e código registrados para reprodução
+ameacas_validade:
+  - {id: vazamento-de-dados, tipo: interna, descricao: Informação do teste influencia o treino ou o ajuste., mitigacao: Partição fixa antes de tudo; ajuste só na validação.}
+  - {id: ajuste-assimetrico, tipo: interna, descricao: Método proposto ajustado com mais cuidado que os baselines., mitigacao: Mesmo orçamento de ajuste; relatar busca de hiperparâmetros.}
+  - {id: execucao-unica, tipo: conclusao-estatistica, descricao: Diferença dentro da variação entre sementes., mitigacao: Múltiplas sementes; intervalos de confiança; testes apropriados.}
+  - {id: dataset-pouco-representativo, tipo: externa, descricao: Conjunto de dados não representa o uso real., mitigacao: Vários conjuntos de dados; discutir limites.}
+diretriz_relato: SIGSOFT-ESS
+ferramenta_vies: null
+analise_tipica: [media-e-ic-entre-sementes, teste-de-wilcoxon, teste-de-friedman-com-pos-teste, tamanho-de-efeito]
+etica: []
+referencias:
+  - "Demšar J. Statistical comparisons of classifiers over multiple data sets. JMLR, 2006."
+  - "Pineau J. et al. Improving reproducibility in machine learning research. JMLR, 2021."

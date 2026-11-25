@@ -1,0 +1,38 @@
+id: qualitativo-entrevistas
+nome: Estudo qualitativo descritivo com entrevistas ou grupos focais
+nome_en: Qualitative descriptive study (interviews / focus groups)
+descricao: >
+  Descreve experiências, percepções e significados a partir de entrevistas
+  ou grupos focais, analisados por análise temática, análise de conteúdo ou
+  procedimento equivalente.
+classificacao:
+  natureza: [basica, aplicada]
+  abordagem: qualitativa
+  objetivos: [exploratoria, descritiva]
+  procedimentos: [estudo-de-campo]
+responde_a: [experiencia, percepcao, significado, barreiras-e-facilitadores]
+estrutura_pergunta: SPIDER
+quando_usar:
+  - O fenômeno é pouco conhecido ou se quer a perspectiva dos participantes.
+  - Interessa entender barreiras e facilitadores de uma prática.
+quando_evitar:
+  - A pergunta exige quantificar frequência ou efeito.
+exige:
+  - Critérios de seleção intencional dos participantes
+  - Roteiro de entrevista ou de grupo focal com pré-teste
+  - Critério de suficiência amostral (saturação ou poder de informação)
+  - Método de análise nomeado (ex. análise temática reflexiva, Bardin)
+  - Declaração de reflexividade do pesquisador
+ameacas_validade:
+  - {id: reflexividade, tipo: confirmabilidade, descricao: Posição do pesquisador molda a interpretação sem ser declarada., mitigacao: Diário reflexivo; declaração de posicionalidade.}
+  - {id: suficiencia-amostral, tipo: credibilidade, descricao: Número de participantes não justificado., mitigacao: Critério de saturação ou de poder de informação definido a priori e relatado.}
+  - {id: interpretacao-unica, tipo: credibilidade, descricao: Codificação por um só pesquisador sem confronto., mitigacao: Codificação por mais de um pesquisador ou debriefing com pares; verificação com participantes.}
+  - {id: contexto-pobre, tipo: transferibilidade, descricao: Contexto descrito de forma insuficiente., mitigacao: Descrição densa do contexto e dos participantes.}
+diretriz_relato: COREQ
+ferramenta_vies: CASP (qualitativo)
+analise_tipica: [analise-tematica-reflexiva, analise-de-conteudo-bardin, analise-de-conteudo-qualitativa, analise-do-discurso]
+etica: [cep, tcle, sigilo-de-identidade]
+referencias:
+  - "Braun V.; Clarke V. Thematic Analysis: A Practical Guide. Sage, 2022."
+  - "Bardin L. Análise de conteúdo. Edições 70, 2016."
+  - "Malterud K.; Siersma V. D.; Guassora A. D. Sample size in qualitative interview studies: guided by information power. Qual Health Res, 2016."

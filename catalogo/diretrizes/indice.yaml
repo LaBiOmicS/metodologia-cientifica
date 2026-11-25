@@ -1,0 +1,51 @@
+# Índice das diretrizes de relato (EQUATOR Network e afins).
+# v0.1: só identificação e escopo. Os itens parafraseados chegam na v0.5.
+
+CONSORT:
+  nome: Consolidated Standards of Reporting Trials (2025)
+  para: Ensaios clínicos randomizados
+  url: https://www.equator-network.org/reporting-guidelines/consort/
+TREND:
+  nome: Transparent Reporting of Evaluations with Nonrandomized Designs
+  para: Avaliações de intervenção sem randomização
+  url: https://www.cdc.gov/trendstatement/
+STROBE:
+  nome: Strengthening the Reporting of Observational Studies in Epidemiology
+  para: Coorte, caso-controle e transversal
+  url: https://www.equator-network.org/reporting-guidelines/strobe/
+CHERRIES:
+  nome: Checklist for Reporting Results of Internet E-Surveys
+  para: Surveys online
+  url: https://www.equator-network.org/reporting-guidelines/improving-the-quality-of-web-surveys-the-checklist-for-reporting-results-of-internet-e-surveys-cherries/
+CROSS:
+  nome: Consensus-Based Checklist for Reporting of Survey Studies
+  para: Surveys em geral
+  url: https://www.equator-network.org/reporting-guidelines/a-consensus-based-checklist-for-reporting-of-survey-studies-cross/
+COREQ:
+  nome: Consolidated Criteria for Reporting Qualitative Research
+  para: Entrevistas e grupos focais
+  url: https://www.equator-network.org/reporting-guidelines/coreq/
+SRQR:
+  nome: Standards for Reporting Qualitative Research
+  para: Pesquisa qualitativa em geral
+  url: https://www.equator-network.org/reporting-guidelines/srqr/
+GRAMMS:
+  nome: Good Reporting of A Mixed Methods Study
+  para: Métodos mistos
+  url: https://www.equator-network.org/reporting-guidelines/guidelines-for-reporting-mixed-methods-research/
+PRISMA:
+  nome: PRISMA 2020
+  para: Revisões sistemáticas e meta-análises
+  url: https://www.prisma-statement.org/
+PRISMA-ScR:
+  nome: PRISMA Extension for Scoping Reviews
+  para: Revisões de escopo
+  url: https://www.prisma-statement.org/scoping
+SIGSOFT-ESS:
+  nome: ACM SIGSOFT Empirical Standards
+  para: Pesquisa empírica em engenharia de software (inclui design science e benchmarks)
+  url: https://www2.sigsoft.org/EmpiricalStandards/
+CARE:
+  nome: CAse REport guidelines
+  para: Relatos de caso clínico
+  url: https://www.care-statement.org/

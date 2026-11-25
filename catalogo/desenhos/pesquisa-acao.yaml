@@ -1,0 +1,34 @@
+id: pesquisa-acao
+nome: Pesquisa-ação
+nome_en: Action research
+descricao: >
+  Pesquisa com base empírica concebida e realizada em estreita associação
+  com uma ação ou com a resolução de um problema coletivo, em ciclos de
+  planejamento, ação, observação e reflexão.
+classificacao:
+  natureza: [aplicada]
+  abordagem: qualitativa
+  objetivos: [exploratoria, explicativa]
+  procedimentos: [pesquisa-acao]
+responde_a: [transformacao-de-pratica, intervencao-participativa]
+estrutura_pergunta: livre
+quando_usar:
+  - Há um grupo disposto a participar e um problema prático compartilhado.
+  - O objetivo inclui mudar a prática, não só descrevê-la.
+quando_evitar:
+  - Não há abertura do grupo para participar das decisões.
+exige:
+  - Acordo de participação com o grupo
+  - Ciclos documentados (planejar, agir, observar, refletir)
+  - Critérios para avaliar a mudança
+ameacas_validade:
+  - {id: duplo-papel, tipo: confirmabilidade, descricao: Pesquisador é agente e avaliador da mudança., mitigacao: Avaliadores externos; diário reflexivo; critérios definidos antes de cada ciclo.}
+  - {id: participacao-simbolica, tipo: credibilidade, descricao: Participantes não influenciam as decisões de fato., mitigacao: Registrar decisões coletivas e quem as tomou.}
+  - {id: especificidade-do-contexto, tipo: transferibilidade, descricao: Resultados muito ligados ao grupo., mitigacao: Descrição densa do contexto e dos ciclos.}
+diretriz_relato: SRQR
+ferramenta_vies: CASP (qualitativo)
+analise_tipica: [analise-tematica, analise-de-ciclos, indicadores-de-mudanca]
+etica: [cep, tcle]
+referencias:
+  - "Thiollent M. Metodologia da pesquisa-ação. 18. ed. Cortez, 2011."
+  - "Kemmis S.; McTaggart R.; Nixon R. The Action Research Planner. Springer, 2014."

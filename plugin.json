@@ -1,0 +1,16 @@
+{
+  "name": "metodologia-cientifica",
+  "displayName": "Metodologia Científica",
+  "version": "0.1.0",
+  "description": "Especialista em metodologia científica: conduz o projeto do tema ao desenho do estudo e confere, por script, a matriz de amarração (problema, pergunta estruturada, objetivos, hipóteses, variáveis, coleta e análise). Classificação da pesquisa, escolha do desenho num catálogo de 14 desenhos quantitativos, qualitativos e mistos, ameaças à validade com mitigação e diretriz de relato (CONSORT, STROBE, COREQ, PRISMA…). Em português, com ABNT como padrão. A decisão metodológica é do pesquisador e do orientador.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "Prof. Dr. Fabiano Bezerra Menegidio (LaBiOmicS / UMC)",
+    "email": "fabianomenegidio@umc.br"
+  },
+  "suggestedPrompts": [
+    "Quero começar o projeto da minha dissertação: me ajude a delimitar o problema de pesquisa",
+    "Qual desenho de estudo responde à minha pergunta? Compare as alternativas",
+    "Confira se meus objetivos, hipóteses, variáveis e análises estão amarrados"
+  ]
+}

@@ -1,0 +1,23 @@
+# Desenho da pesquisa. Preenchido pela skill escolher-desenho.
+# Validar: python3 "$CLAUDE_PLUGIN_ROOT/scripts/validar_projeto.py" . --exigir-desenho
+versao: 1
+classificacao:
+  natureza: ""             # basica | aplicada
+  abordagem: ""            # quantitativa | qualitativa | mista
+  objetivos: []            # exploratoria | descritiva | explicativa
+  procedimentos: []        # ver: catalogo.py vocab procedimentos
+desenho:
+  id: ""                   # id do catálogo ou 'personalizado'
+  justificativa: ""
+  alternativas: []
+  #  - id: ""
+  #    motivo_descarte: ""
+ameacas_validade: []
+#  - id: ""                # use o id do catálogo quando for uma ameaça típica
+#    tipo: interna         # ver: catalogo.py vocab tipos_validade
+#    descricao: ""
+#    mitigacao: ""
+diretriz_relato: null
+diretriz_justificativa: ""
+ferramenta_vies: null
+limitacoes_assumidas: []

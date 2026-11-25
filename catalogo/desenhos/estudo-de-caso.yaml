@@ -1,0 +1,37 @@
+id: estudo-de-caso
+nome: Estudo de caso
+nome_en: Case study
+descricao: >
+  Investigação empírica de um fenômeno contemporâneo em profundidade e no
+  seu contexto real, especialmente quando as fronteiras entre fenômeno e
+  contexto não são claras. Pode ser único ou múltiplo, holístico ou
+  incorporado.
+classificacao:
+  natureza: [basica, aplicada]
+  abordagem: qualitativa
+  objetivos: [exploratoria, descritiva, explicativa]
+  procedimentos: [estudo-de-caso]
+responde_a: [como, por-que, processo, implementacao]
+estrutura_pergunta: livre
+quando_usar:
+  - A pergunta é do tipo "como" ou "por que".
+  - O pesquisador não controla os eventos e o fenômeno é contemporâneo.
+quando_evitar:
+  - O objetivo é estimar frequência ou generalizar estatisticamente.
+exige:
+  - Definição e delimitação do caso (unidade de análise)
+  - Critério de seleção do(s) caso(s)
+  - Múltiplas fontes de evidência
+  - Protocolo do estudo de caso e banco de dados do caso
+ameacas_validade:
+  - {id: selecao-do-caso, tipo: transferibilidade, descricao: Caso escolhido por conveniência sem justificar o que ele representa., mitigacao: Justificar tipo de caso (crítico, extremo, típico, revelador); amostragem teórica em casos múltiplos.}
+  - {id: fonte-unica, tipo: credibilidade, descricao: Evidência de uma só fonte., mitigacao: Triangulação de fontes (documentos, entrevistas, observação).}
+  - {id: rastreabilidade, tipo: dependabilidade, descricao: Não é possível reconstituir como se chegou às conclusões., mitigacao: Protocolo e banco de dados do caso; cadeia de evidências.}
+  - {id: explicacoes-rivais, tipo: confirmabilidade, descricao: Interpretação do pesquisador não confrontada com alternativas., mitigacao: Construção de explicação e teste de explicações rivais; revisão por informantes.}
+diretriz_relato: SRQR
+ferramenta_vies: CASP (qualitativo)
+analise_tipica: [adequacao-ao-padrao, construcao-de-explicacao, sintese-cruzada-de-casos, analise-de-series-temporais]
+etica: [cep, tcle]
+referencias:
+  - "Yin R. K. Case Study Research and Applications. 6. ed. Sage, 2018."
+  - "Stake R. E. The Art of Case Study Research. Sage, 1995."

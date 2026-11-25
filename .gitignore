@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.tmp
+
+# Projetos de pesquisa dos usuários (inéditos: nunca versionar no repositório do plugin)
+/projetos/
+/pesquisa/

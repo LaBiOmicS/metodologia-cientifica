@@ -1,0 +1,38 @@
+id: design-science
+nome: Design Science Research (DSR)
+nome_en: Design science research
+descricao: >
+  Projeta, constrói e avalia um artefato (modelo, método, software,
+  instância) que resolve um problema relevante, contribuindo com
+  conhecimento de projeto. Comum em sistemas de informação, engenharia e
+  computação.
+classificacao:
+  natureza: [aplicada]
+  abordagem: mista
+  objetivos: [exploratoria, explicativa]
+  procedimentos: [design-science]
+responde_a: [artefato, solucao-de-problema, avaliacao-de-artefato]
+estrutura_pergunta: livre
+quando_usar:
+  - O produto principal é um artefato novo ou melhorado.
+  - Há um problema prático com critérios de sucesso definíveis.
+quando_evitar:
+  - O objetivo é apenas descrever ou explicar um fenômeno existente.
+exige:
+  - Problema e requisitos explícitos
+  - Ciclo de construção e avaliação (iterativo)
+  - Método de avaliação definido (experimento, estudo de caso, simulação, argumento)
+  - Contribuição de conhecimento além do artefato
+ameacas_validade:
+  - {id: avaliacao-pelo-criador, tipo: confirmabilidade, descricao: O artefato é avaliado só por quem o construiu., mitigacao: Avaliação com usuários ou bases externas; critérios fixados antes.}
+  - {id: baseline-fraco, tipo: interna, descricao: Comparação com alternativa fraca ou ausente., mitigacao: Comparar com o estado da arte ou com a prática atual.}
+  - {id: contexto-unico, tipo: externa, descricao: Avaliado em um só cenário., mitigacao: Múltiplos cenários; discutir condições de aplicabilidade.}
+  - {id: requisitos-pos-hoc, tipo: construto, descricao: Critérios de sucesso definidos depois dos resultados., mitigacao: Registrar requisitos e métricas antes da avaliação.}
+diretriz_relato: SIGSOFT-ESS
+ferramenta_vies: null
+analise_tipica: [avaliacao-experimental, estudo-de-caso, simulacao, avaliacao-por-especialistas]
+etica: [cep-se-houver-participantes]
+referencias:
+  - "Hevner A. R. et al. Design science in information systems research. MIS Quarterly, 2004."
+  - "Peffers K. et al. A design science research methodology for information systems research. JMIS, 2007."
+  - "Dresch A.; Lacerda D. P.; Antunes Jr. J. A. V. Design Science Research. Bookman, 2015."

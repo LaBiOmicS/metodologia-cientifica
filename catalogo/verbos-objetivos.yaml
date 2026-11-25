@@ -1,0 +1,25 @@
+# Verbos para objetivos, organizados pelos níveis da taxonomia de Bloom
+# revisada (Anderson & Krathwohl, 2001). Objetivo geral costuma usar níveis
+# mais altos; objetivos específicos, verbos operacionais e verificáveis.
+
+niveis:
+  lembrar: [identificar, listar, registrar, reconhecer, enumerar]
+  compreender: [descrever, caracterizar, classificar, explicar, interpretar, mapear, sintetizar, compreender]
+  aplicar: [aplicar, calcular, estimar, implementar, executar, mensurar, medir, empregar]
+  analisar: [analisar, comparar, correlacionar, associar, diferenciar, examinar, investigar, relacionar, verificar, testar, discriminar]
+  avaliar: [avaliar, validar, julgar, criticar, verificar, testar, determinar]
+  criar: [desenvolver, propor, construir, elaborar, projetar, formular, modelar, adaptar]
+
+# Verbos que não indicam um resultado verificável. Geram aviso.
+vagos:
+  conhecer: "Não indica o que será produzido. Prefira identificar, descrever ou caracterizar."
+  saber: "Não é verificável. Prefira identificar ou estimar."
+  entender: "Vago. Prefira descrever, explicar ou interpretar."
+  estudar: "Descreve a atividade, não o resultado. Prefira analisar, comparar ou avaliar."
+  pesquisar: "Descreve a atividade, não o resultado."
+  refletir: "Não é verificável. Prefira discutir com base em critério explícito ou interpretar."
+  conscientizar: "É meta de intervenção, não objetivo de pesquisa."
+  contribuir: "Descreve o impacto esperado, não o objetivo. Mova para a justificativa."
+  melhorar: "É meta de intervenção. Prefira avaliar o efeito de X sobre Y."
+  abordar: "Vago. Diga o que será feito com o tema."
+  explorar: "Aceitável só em pesquisa exploratória; diga o que será mapeado ou identificado."

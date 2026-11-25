@@ -1,0 +1,41 @@
+# Perfil geral: padrão para qualquer área enquanto os perfis específicos
+# (saude, sociais-humanas, exatas-computacao, humanidades) não chegam (v0.5).
+id: geral
+nome: Geral (multidisciplinar)
+norma_padrao: abnt
+estrutura_pergunta_padrao: livre
+
+desenhos_tipicos:
+  - ensaio-clinico-randomizado
+  - quase-experimento
+  - coorte-prospectiva
+  - caso-controle
+  - transversal
+  - survey
+  - estudo-de-caso
+  - qualitativo-entrevistas
+  - teoria-fundamentada
+  - pesquisa-acao
+  - design-science
+  - experimento-computacional
+  - revisao-sistematica
+  - metodos-mistos-sequencial
+
+bases:
+  - {id: openalex, nome: OpenAlex, url: "https://openalex.org", acesso: aberto, cobertura: multidisciplinar}
+  - {id: scielo, nome: SciELO, url: "https://search.scielo.org", acesso: aberto, cobertura: "multidisciplinar, América Latina"}
+  - {id: bdtd, nome: BDTD (teses e dissertações brasileiras), url: "https://bdtd.ibict.br", acesso: aberto, cobertura: multidisciplinar}
+  - {id: capes-periodicos, nome: Portal de Periódicos CAPES, url: "https://www.periodicos.capes.gov.br", acesso: institucional, cobertura: multidisciplinar}
+  - {id: scopus, nome: Scopus, url: "https://www.scopus.com", acesso: institucional, cobertura: multidisciplinar}
+  - {id: wos, nome: Web of Science, url: "https://www.webofscience.com", acesso: institucional, cobertura: multidisciplinar}
+  - {id: google-scholar, nome: Google Acadêmico, url: "https://scholar.google.com", acesso: aberto, cobertura: "multidisciplinar; não reprodutível, usar como busca complementar"}
+
+etica:
+  - "Pesquisa com seres humanos no Brasil: Resolução CNS 466/2012 e, para ciências humanas e sociais, Resolução CNS 510/2016; submissão via Plataforma Brasil."
+  - "Pesquisa com animais: Lei 11.794/2008 (Lei Arouca) e CEUA da instituição."
+  - "Dados pessoais: Lei 13.709/2018 (LGPD)."
+
+normas:
+  abnt: [NBR 6023 (referências), NBR 10520 (citações), NBR 14724 (trabalhos acadêmicos), NBR 15287 (projeto de pesquisa), NBR 6028 (resumo)]
+  apa: [APA 7th edition]
+  vancouver: [ICMJE Recommendations / Citing Medicine (NLM)]

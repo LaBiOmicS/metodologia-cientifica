@@ -1,0 +1,82 @@
+# Vocabulário controlado para classificar uma pesquisa.
+# Base: Gil (2019), Marconi & Lakatos (2017), Prodanov & Freitas (2013),
+# Creswell & Creswell (2018). Os ids são usados em desenho.yaml e no catálogo.
+
+natureza:
+  basica: Gera conhecimento novo sem aplicação prática prevista.
+  aplicada: Gera conhecimento para resolver um problema específico.
+
+abordagem:
+  quantitativa: Mensura variáveis e testa relações com procedimentos estatísticos.
+  qualitativa: Interpreta significados, processos e contextos a partir de dados não numéricos.
+  mista: Integra deliberadamente dados quantitativos e qualitativos num mesmo desenho.
+
+objetivos:
+  exploratoria: Busca familiaridade com um problema pouco estudado; gera hipóteses.
+  descritiva: Descreve características de uma população ou fenômeno, ou relações entre variáveis.
+  explicativa: Identifica fatores que determinam ou causam o fenômeno.
+
+procedimentos:
+  bibliografica: Baseada em material já publicado (livros, artigos).
+  documental: Baseada em documentos que não receberam tratamento analítico.
+  experimental: Manipula a variável independente com alocação aleatória e controle.
+  quase-experimental: Manipula a intervenção sem alocação aleatória.
+  observacional: Observa exposições e desfechos sem intervir (coorte, caso-controle, transversal).
+  levantamento: Interroga diretamente uma amostra da população (survey).
+  estudo-de-campo: Estuda um grupo ou comunidade no seu contexto, principalmente por observação e entrevistas.
+  estudo-de-caso: Estudo profundo de um ou poucos casos no seu contexto real.
+  pesquisa-acao: Pesquisador e participantes agem juntos para resolver um problema coletivo.
+  pesquisa-participante: O pesquisador se insere no grupo estudado.
+  etnografica: Descrição densa de uma cultura ou grupo, com imersão prolongada.
+  fenomenologica: Descreve a experiência vivida tal como percebida pelos sujeitos.
+  teoria-fundamentada: Constrói teoria indutivamente a partir dos dados (grounded theory).
+  design-science: Projeta e avalia artefatos que resolvem problemas práticos.
+  simulacao: Estuda o fenômeno por meio de modelos computacionais ou matemáticos.
+  revisao-sistematica: Sintetiza a literatura com protocolo explícito e reprodutível.
+  revisao-de-escopo: Mapeia a extensão e a natureza da literatura sobre um tema.
+
+# Tipos de ameaça à validade (quantitativo: Shadish, Cook & Campbell, 2002;
+# qualitativo: Lincoln & Guba, 1985).
+tipos_validade:
+  interna: A relação causal observada pode ser explicada por outro fator.
+  externa: Os resultados não se generalizam para outras pessoas, contextos ou tempos.
+  construto: As medidas não representam bem os conceitos teóricos.
+  conclusao-estatistica: A inferência estatística é inválida (poder, pressupostos, multiplicidade).
+  credibilidade: Os achados não representam bem a perspectiva dos participantes.
+  transferibilidade: O contexto não está descrito o bastante para julgar a aplicação a outros.
+  dependabilidade: O processo de pesquisa não é rastreável nem consistente.
+  confirmabilidade: Os achados refletem mais o pesquisador do que os dados.
+
+# Papéis que uma variável pode ter na matriz.
+papeis_variavel:
+  independente: Exposição, intervenção ou preditor.
+  dependente: Desfecho ou resposta.
+  confundidora: Associada à exposição e ao desfecho; precisa ser controlada.
+  moderadora: Altera a força ou o sentido da relação entre duas variáveis.
+  mediadora: Está no caminho causal entre exposição e desfecho.
+  controle: Mantida constante ou ajustada por desenho.
+  descritiva: Caracteriza a amostra ou o fenômeno, sem papel causal.
+  categoria-analitica: Categoria ou eixo de análise qualitativa (não mensurada).
+
+# Escalas de medida (Stevens, 1946) + qualitativa.
+tipos_variavel:
+  nominal: Categorias sem ordem.
+  ordinal: Categorias ordenadas.
+  intervalar: Numérica, sem zero absoluto.
+  razao: Numérica, com zero absoluto.
+  qualitativa: Dado textual, visual ou observacional não escalonado.
+
+# Estruturas para formular a pergunta de pesquisa.
+estruturas_pergunta:
+  PICO: {componentes: [P, I, C, O], uso: "Intervenção/efetividade (P: população, I: intervenção, C: comparação, O: desfecho)."}
+  PICOT: {componentes: [P, I, C, O, T], uso: "PICO com horizonte de tempo (T)."}
+  PECO: {componentes: [P, E, C, O], uso: "Exposição/etiologia (E: exposição)."}
+  PEO: {componentes: [P, E, O], uso: "Estudos observacionais e qualitativos sobre exposição/experiência."}
+  PCC: {componentes: [P, C, Ct], uso: "Revisão de escopo (P: população, C: conceito, Ct: contexto)."}
+  SPIDER: {componentes: [S, PI, D, E, R], uso: "Qualitativo/misto (amostra, fenômeno de interesse, desenho, avaliação, tipo de pesquisa)."}
+  livre: {componentes: [], uso: "Quando nenhuma estrutura se aplica; justificar."}
+
+tipos_hipotese:
+  confirmatoria: Pré-especificada, com critério de falsificação; testada na análise confirmatória.
+  exploratoria: Levantada para investigação; os resultados são geradores de hipótese.
+  pressuposto: Proposição orientadora de pesquisa qualitativa; não é testada estatisticamente.

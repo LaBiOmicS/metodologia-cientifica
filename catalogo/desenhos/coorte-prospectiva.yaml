@@ -1,0 +1,38 @@
+id: coorte-prospectiva
+nome: Estudo de coorte (prospectivo ou retrospectivo)
+nome_en: Cohort study
+descricao: >
+  Acompanha pessoas classificadas pela exposição e compara a ocorrência do
+  desfecho ao longo do tempo. Estabelece a sequência temporal entre exposição
+  e desfecho.
+classificacao:
+  natureza: [basica, aplicada]
+  abordagem: quantitativa
+  objetivos: [explicativa, descritiva]
+  procedimentos: [observacional]
+responde_a: [incidencia, fator-de-risco, prognostico, historia-natural]
+estrutura_pergunta: PECO
+quando_usar:
+  - A exposição não pode ser atribuída pelo pesquisador.
+  - Interessa a incidência ou vários desfechos de uma mesma exposição.
+quando_evitar:
+  - O desfecho é raro (prefira caso-controle).
+  - O tempo até o desfecho excede o prazo do projeto e não há base retrospectiva.
+exige:
+  - Definição operacional de exposição e desfecho
+  - Desfecho ausente no início do seguimento
+  - Plano de seguimento e de controle de perdas
+  - Identificação a priori dos confundidores (ex. por DAG)
+ameacas_validade:
+  - {id: confusao, tipo: interna, descricao: Fatores associados à exposição e ao desfecho distorcem a associação., mitigacao: DAG para escolher ajustes; regressão multivariável; escore de propensão; análise de sensibilidade (E-value).}
+  - {id: perda-de-seguimento, tipo: interna, descricao: Perdas relacionadas à exposição e ao desfecho., mitigacao: Estratégias de retenção; comparar perdidos e seguidos; ponderação pelo inverso da probabilidade.}
+  - {id: vies-de-informacao, tipo: interna, descricao: Erro de classificação da exposição ou do desfecho., mitigacao: Instrumentos validados; avaliador cego à exposição.}
+  - {id: causalidade-reversa, tipo: interna, descricao: Desfecho subclínico já presente afeta a exposição., mitigacao: Excluir casos prevalentes; período de latência (lag).}
+  - {id: generalizacao, tipo: externa, descricao: Coorte específica pode não representar a população-alvo., mitigacao: Descrever a fonte da coorte e comparar com a população-alvo.}
+diretriz_relato: STROBE
+ferramenta_vies: ROBINS-E
+analise_tipica: [risco-relativo, taxa-de-incidencia, kaplan-meier, regressao-de-cox, regressao-de-poisson]
+etica: [cep, tcle]
+referencias:
+  - "von Elm E. et al. The STROBE statement. Lancet, 2007."
+  - "Rothman K. J.; Greenland S.; Lash T. L. Modern Epidemiology. 4. ed. Wolters Kluwer, 2021."

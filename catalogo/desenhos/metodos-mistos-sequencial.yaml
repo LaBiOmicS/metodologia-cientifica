@@ -1,0 +1,36 @@
+id: metodos-mistos-sequencial
+nome: Métodos mistos sequenciais (explicativo ou exploratório)
+nome_en: Sequential mixed methods
+descricao: >
+  Uma fase quantitativa e uma qualitativa conectadas: no desenho
+  explicativo, a fase qualitativa explica resultados quantitativos; no
+  exploratório, a fase qualitativa gera instrumentos ou hipóteses testados
+  depois quantitativamente.
+classificacao:
+  natureza: [basica, aplicada]
+  abordagem: mista
+  objetivos: [exploratoria, descritiva, explicativa]
+  procedimentos: [levantamento, estudo-de-caso]
+responde_a: [explicacao-de-resultados, desenvolvimento-de-instrumento]
+estrutura_pergunta: livre
+quando_usar:
+  - Uma só abordagem não responde à pergunta.
+  - Resultados quantitativos precisam de explicação, ou o instrumento precisa nascer do campo.
+quando_evitar:
+  - Não há tempo ou competência para conduzir as duas fases com rigor.
+exige:
+  - Justificativa da integração (por que misto)
+  - Ponto e estratégia de integração explícitos (conexão, junção, construção)
+  - Rigor próprio em cada fase
+  - Apresentação integrada (joint display)
+ameacas_validade:
+  - {id: integracao-ausente, tipo: credibilidade, descricao: As duas fases são relatadas lado a lado sem integração., mitigacao: Joint display; meta-inferências explícitas.}
+  - {id: amostras-desconectadas, tipo: interna, descricao: Amostra qualitativa não ligada aos resultados quantitativos., mitigacao: Selecionar participantes a partir dos resultados da fase 1.}
+  - {id: rigor-desigual, tipo: dependabilidade, descricao: Uma fase é conduzida com rigor muito menor., mitigacao: Aplicar critérios de qualidade de cada abordagem.}
+diretriz_relato: GRAMMS
+ferramenta_vies: MMAT
+analise_tipica: [analise-por-fase, joint-display, meta-inferencia]
+etica: [cep, tcle]
+referencias:
+  - "Creswell J. W.; Plano Clark V. L. Designing and Conducting Mixed Methods Research. 3. ed. Sage, 2018."
+  - "Fetters M. D.; Curry L. A.; Creswell J. W. Achieving integration in mixed methods designs. Health Serv Res, 2013."

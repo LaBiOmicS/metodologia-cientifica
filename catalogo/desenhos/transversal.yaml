@@ -1,0 +1,33 @@
+id: transversal
+nome: Estudo transversal analítico
+nome_en: Analytical cross-sectional study
+descricao: >
+  Mede exposição e desfecho no mesmo momento. Estima prevalências e
+  associações, mas não estabelece sequência temporal.
+classificacao:
+  natureza: [basica, aplicada]
+  abordagem: quantitativa
+  objetivos: [descritiva, exploratoria]
+  procedimentos: [observacional, levantamento]
+responde_a: [prevalencia, associacao, diagnostico-situacional]
+estrutura_pergunta: PEO
+quando_usar:
+  - Interessa a frequência de uma condição ou característica num momento.
+  - Há necessidade de gerar hipóteses para estudos longitudinais.
+quando_evitar:
+  - A pergunta é causal e a ordem temporal importa.
+exige:
+  - População-alvo e amostragem probabilística (se o objetivo for estimar prevalência)
+  - Instrumentos validados para a população
+  - Cálculo amostral para a precisão desejada
+ameacas_validade:
+  - {id: temporalidade, tipo: interna, descricao: Não se sabe se a exposição precede o desfecho., mitigacao: Linguagem de associação, não de efeito; preferir exposições estáveis.}
+  - {id: vies-de-prevalencia, tipo: interna, descricao: Casos de longa duração ficam super-representados., mitigacao: Discutir duração da condição; preferir casos incidentes quando possível.}
+  - {id: nao-resposta, tipo: externa, descricao: Respondentes diferem dos não respondentes., mitigacao: Relatar taxa de resposta; ponderação; comparar com dados censitários.}
+  - {id: instrumento-nao-validado, tipo: construto, descricao: Medida não captura o construto na população estudada., mitigacao: Instrumento validado e adaptado transculturalmente; estudo-piloto.}
+diretriz_relato: STROBE
+ferramenta_vies: JBI (estudos transversais analíticos)
+analise_tipica: [prevalencia-com-ic95, razao-de-prevalencias, regressao-de-poisson-robusta, regressao-logistica]
+etica: [cep, tcle]
+referencias:
+  - "Wang X.; Cheng Z. Cross-sectional studies: strengths, weaknesses, and recommendations. Chest, 2020."

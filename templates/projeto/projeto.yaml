@@ -1,0 +1,13 @@
+# Metadados do projeto. Preenchido pela skill iniciar-projeto.
+versao: 1
+titulo: ""                 # título provisório
+area: geral                # geral | saude | sociais-humanas | exatas-computacao | humanidades
+perfil: geral              # perfil do catálogo (v0.1: só 'geral')
+nivel: mestrado            # tcc | especializacao | mestrado | doutorado | artigo | projeto-financiamento | outro
+norma: abnt                # abnt | apa | vancouver
+idioma_texto: pt-BR        # pt-BR | en | es
+instituicao: ""
+programa: ""
+orientador: ""
+prazo: null                # AAAA-MM-DD
+criado: null               # AAAA-MM-DD

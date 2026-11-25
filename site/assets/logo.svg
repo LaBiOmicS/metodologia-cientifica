@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="64" y1="64" x2="448" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1938"/><stop offset="55%" stop-color="#071026"/><stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="64" y1="64" x2="448" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/><stop offset="50%" stop-color="#D97706"/><stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="120" y1="120" x2="300" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBEB"/><stop offset="100%" stop-color="#E7E5E4"/>
+    </linearGradient>
+    <linearGradient id="node" x1="330" y1="150" x2="410" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/><stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="384" height="384" rx="84" fill="#061024" stroke="url(#rim)" stroke-width="12"/>
+  <rect x="76" y="76" width="360" height="360" rx="74" fill="url(#bg)" stroke="#38BDF8" stroke-width="4" stroke-opacity="0.75"/>
+  <!-- projeto -->
+  <path d="M136 132h112l44 44v198a14 14 0 0 1-14 14H136a14 14 0 0 1-14-14V146a14 14 0 0 1 14-14z" fill="url(#paper)" stroke="#0F172A" stroke-width="6"/>
+  <path d="M248 132v44h44" fill="#D6D3D1" stroke="#0F172A" stroke-width="6" stroke-linejoin="round"/>
+  <!-- objetivos (âmbar) e variáveis/análise (azul) -->
+  <path d="M150 206h96M150 286h110" stroke="#D97706" stroke-width="10" stroke-linecap="round"/>
+  <path d="M150 234h64M150 314h78M150 352h52" stroke="#0284C7" stroke-width="10" stroke-linecap="round"/>
+  <!-- matriz de amarração: cada linha do projeto ligada a um nó -->
+  <path d="M246 206h46M260 286h32" stroke="#FDE68A" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <path d="M372 206v150" stroke="#38BDF8" stroke-width="7" stroke-linecap="round"/>
+  <path d="M292 206h58M292 286h58" stroke="#38BDF8" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="372" cy="206" r="24" fill="#F59E0B" stroke="#0F172A" stroke-width="6"/>
+  <circle cx="372" cy="286" r="24" fill="url(#node)" stroke="#0F172A" stroke-width="6"/>
+  <circle cx="372" cy="366" r="30" fill="url(#node)" stroke="#0F172A" stroke-width="6"/>
+  <path d="M358 366l10 10 20-22" stroke="#FFFBEB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

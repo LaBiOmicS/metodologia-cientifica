@@ -1,0 +1,34 @@
+id: caso-controle
+nome: Estudo caso-controle
+nome_en: Case-control study
+descricao: >
+  Parte do desfecho: compara a exposição prévia de pessoas com o desfecho
+  (casos) e sem ele (controles). Eficiente para desfechos raros.
+classificacao:
+  natureza: [basica, aplicada]
+  abordagem: quantitativa
+  objetivos: [explicativa]
+  procedimentos: [observacional]
+responde_a: [fator-de-risco, etiologia]
+estrutura_pergunta: PECO
+quando_usar:
+  - O desfecho é raro ou tem latência longa.
+  - Interessa investigar várias exposições para um único desfecho.
+quando_evitar:
+  - A exposição é rara (prefira coorte).
+  - É necessário estimar incidência diretamente.
+exige:
+  - Definição de caso explícita e fonte dos casos
+  - Controles da mesma base populacional que gerou os casos
+  - Medida da exposição anterior ao desfecho
+ameacas_validade:
+  - {id: selecao-de-controles, tipo: interna, descricao: Controles não representam a exposição da base populacional., mitigacao: Controles da mesma base; amostragem por densidade de incidência.}
+  - {id: vies-de-memoria, tipo: interna, descricao: Casos recordam a exposição de forma diferente dos controles., mitigacao: Registros prévios; entrevistador cego; instrumento padronizado.}
+  - {id: confusao, tipo: interna, descricao: Confundidores distorcem a razão de chances., mitigacao: Pareamento e regressão logística condicional; ajuste multivariável.}
+  - {id: sobrepareamento, tipo: interna, descricao: Pareamento por variável no caminho causal ou ligada só à exposição., mitigacao: Parear apenas por confundidores fortes definidos a priori.}
+diretriz_relato: STROBE
+ferramenta_vies: ROBINS-E
+analise_tipica: [razao-de-chances, regressao-logistica, regressao-logistica-condicional]
+etica: [cep, tcle]
+referencias:
+  - "Schulz K. F.; Grimes D. A. Case-control studies: research in reverse. Lancet, 2002."

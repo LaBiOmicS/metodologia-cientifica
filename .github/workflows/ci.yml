@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Lint
+        run: uvx ruff check scripts tests
+      - name: Tests
+        run: uv run pytest -q
+      - name: Validate plugin manifests
+        run: python -c "import json; [json.load(open(f)) for f in ('plugin.json', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', 'hooks/hooks.json')]"
+      - name: Catalogue integrity
+        run: uv run scripts/catalogo.py validar
+      - name: Example project passes every phase
+        run: |
+          for fase in problema desenho coleta analise; do
+            uv run scripts/validar_matriz.py exemplos/coorte-tela-adolescentes/matriz.yaml --fase "$fase"
+          done
+          uv run scripts/validar_projeto.py exemplos/coorte-tela-adolescentes --exigir-desenho

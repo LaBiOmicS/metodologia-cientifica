@@ -1,0 +1,40 @@
+id: ensaio-clinico-randomizado
+nome: Ensaio clínico randomizado (ECR)
+nome_en: Randomized controlled trial
+descricao: >
+  Participantes são alocados aleatoriamente a uma intervenção ou a um
+  comparador e acompanhados até o desfecho. É o desenho mais forte para
+  inferir efeito causal de uma intervenção.
+classificacao:
+  natureza: [aplicada]
+  abordagem: quantitativa
+  objetivos: [explicativa]
+  procedimentos: [experimental]
+responde_a: [efeito-de-intervencao, eficacia, efetividade]
+estrutura_pergunta: PICO
+quando_usar:
+  - A intervenção pode ser atribuída pelo pesquisador.
+  - Há equipoise (dúvida genuína sobre qual braço é melhor).
+quando_evitar:
+  - É antiético reter ou impor a exposição.
+  - O desfecho é raro ou muito tardio para o seguimento viável.
+exige:
+  - Geração e ocultação da sequência de alocação
+  - Desfecho primário único e pré-especificado
+  - Cálculo amostral com poder para o desfecho primário
+  - Cegamento sempre que possível
+  - Registro prévio do ensaio (ReBEC ou ClinicalTrials.gov)
+ameacas_validade:
+  - {id: vies-de-selecao, tipo: interna, descricao: Alocação previsível ou violada., mitigacao: Sequência gerada por computador e ocultada (envelopes opacos ou central).}
+  - {id: vies-de-desempenho, tipo: interna, descricao: Cuidados diferentes entre braços além da intervenção., mitigacao: Cegamento de participantes e equipe; protocolo padronizado.}
+  - {id: vies-de-deteccao, tipo: interna, descricao: Avaliador do desfecho conhece o braço., mitigacao: Avaliador cego; desfechos objetivos.}
+  - {id: perda-de-seguimento, tipo: interna, descricao: Perdas diferenciais entre braços., mitigacao: Análise por intenção de tratar; estratégias de retenção; imputação múltipla.}
+  - {id: amostra-selecionada, tipo: externa, descricao: Critérios restritivos tornam a amostra pouco representativa., mitigacao: Critérios pragmáticos; relatar fluxo de elegibilidade.}
+  - {id: multiplicidade, tipo: conclusao-estatistica, descricao: Muitos desfechos ou subgrupos inflam o erro tipo I., mitigacao: Desfecho primário único; correção para comparações múltiplas; subgrupos pré-especificados.}
+diretriz_relato: CONSORT
+ferramenta_vies: RoB 2
+analise_tipica: [intencao-de-tratar, diferenca-de-medias, risco-relativo, regressao-ajustada-por-linha-de-base, NNT]
+etica: [cep, tcle, registro-de-ensaio]
+referencias:
+  - "Hopewell S. et al. CONSORT 2025 statement. BMJ, 2025."
+  - "Friedman L. M. et al. Fundamentals of Clinical Trials. 5. ed. Springer, 2015."

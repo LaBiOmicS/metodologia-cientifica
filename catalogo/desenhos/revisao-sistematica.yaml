@@ -1,0 +1,35 @@
+id: revisao-sistematica
+nome: Revisão sistemática (com ou sem meta-análise)
+nome_en: Systematic review
+descricao: >
+  Identifica, seleciona, avalia e sintetiza todos os estudos que respondem a
+  uma pergunta específica, segundo protocolo explícito, reprodutível e
+  registrado antes do início.
+classificacao:
+  natureza: [basica, aplicada]
+  abordagem: quantitativa
+  objetivos: [descritiva, explicativa]
+  procedimentos: [revisao-sistematica, bibliografica]
+responde_a: [sintese-de-evidencias, efeito-agregado]
+estrutura_pergunta: PICO
+quando_usar:
+  - Há estudos primários suficientes sobre uma pergunta focada.
+quando_evitar:
+  - O objetivo é mapear um campo amplo (prefira revisão de escopo).
+exige:
+  - Protocolo registrado (PROSPERO, OSF)
+  - Estratégia de busca reprodutível em pelo menos duas bases
+  - Seleção e extração por dois revisores independentes
+  - Avaliação do risco de viés e da certeza da evidência (GRADE)
+ameacas_validade:
+  - {id: busca-incompleta, tipo: externa, descricao: Estudos relevantes não encontrados., mitigacao: Várias bases; literatura cinzenta; busca nas referências; apoio de bibliotecário.}
+  - {id: vies-de-publicacao, tipo: interna, descricao: Estudos com resultado nulo são menos publicados., mitigacao: Registros de ensaios; gráfico de funil; teste de Egger quando houver estudos suficientes.}
+  - {id: selecao-por-um-revisor, tipo: interna, descricao: Critérios aplicados de forma inconsistente., mitigacao: Triagem dupla independente com kappa; conciliação.}
+  - {id: heterogeneidade, tipo: conclusao-estatistica, descricao: Estudos combinados não são comparáveis., mitigacao: I² e tau²; efeitos aleatórios; análise de subgrupo pré-especificada; síntese narrativa quando inadequado.}
+diretriz_relato: PRISMA
+ferramenta_vies: "RoB 2 / ROBINS-I conforme o desenho dos estudos incluídos"
+analise_tipica: [meta-analise-efeitos-aleatorios, sintese-narrativa-SWiM, GRADE]
+etica: [dispensa-cep-dados-publicos]
+referencias:
+  - "Page M. J. et al. The PRISMA 2020 statement. BMJ, 2021."
+  - "Higgins J. P. T. et al. (ed.). Cochrane Handbook for Systematic Reviews of Interventions. Versão 6.5, 2024."

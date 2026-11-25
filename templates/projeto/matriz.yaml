@@ -1,0 +1,47 @@
+# Matriz de amarração: o artefato central do projeto.
+# Validar: python3 "$CLAUDE_PLUGIN_ROOT/scripts/validar_matriz.py" matriz.yaml --fase <fase>
+# Vínculos (declarados num só lugar):
+#   OE.hipoteses -> H   OE.variaveis -> V   H.variaveis -> V
+#   V.coleta -> C       A.responde_a -> OE|H
+versao: 1
+
+# --- fase: problema (skill delimitar-problema) ---
+problema: ""
+pergunta:
+  texto: ""
+  estrutura: livre          # PICO | PICOT | PECO | PEO | PCC | SPIDER | livre
+  componentes: {}
+  justificativa_estrutura: ""
+justificativa:
+  relevancia_cientifica: ""
+  relevancia_social: ""
+  viabilidade: ""
+objetivo_geral: ""
+objetivos_especificos: []
+#  - id: OE1
+#    texto: ""
+#    verbo: ""
+#    hipoteses: []
+#    variaveis: []
+hipoteses: []
+#  - id: H1
+#    tipo: confirmatoria      # confirmatoria | exploratoria | pressuposto
+#    texto: ""
+#    h0: ""
+#    falsificacao: ""
+#    variaveis: []
+
+# --- fase: desenho (skill escolher-desenho) ---
+variaveis: []
+#  - id: V1
+#    nome: ""
+#    papel: dependente        # independente | dependente | confundidora | moderadora | mediadora | controle | descritiva | categoria-analitica
+#    tipo: razao              # nominal | ordinal | intervalar | razao | qualitativa
+#    definicao_conceitual: ""
+#    definicao_operacional: ""
+#    coleta: []               # preenchido na fase de coleta
+
+# --- fase: coleta (v0.2) ---
+coleta: []
+# --- fase: analise (v0.2) ---
+analise: []

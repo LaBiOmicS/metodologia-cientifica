@@ -1,0 +1,35 @@
+id: quase-experimento
+nome: Quase-experimento
+nome_en: Quasi-experiment
+descricao: >
+  Avalia o efeito de uma intervenção sem alocação aleatória: grupos
+  pré-existentes, séries temporais interrompidas, diferenças em diferenças ou
+  descontinuidade de regressão.
+classificacao:
+  natureza: [aplicada]
+  abordagem: quantitativa
+  objetivos: [explicativa]
+  procedimentos: [quase-experimental]
+responde_a: [efeito-de-intervencao, avaliacao-de-programa, efeito-de-politica]
+estrutura_pergunta: PICO
+quando_usar:
+  - A randomização é inviável ou antiética, mas a intervenção é bem delimitada.
+  - Há dados antes e depois da intervenção, ou um grupo de comparação plausível.
+quando_evitar:
+  - Não há comparação nem série temporal; o resultado seria só pré-pós de um grupo.
+exige:
+  - Grupo de comparação ou série temporal com múltiplos pontos pré-intervenção
+  - Justificativa explícita da estratégia de identificação
+  - Medição de confundidores potenciais
+ameacas_validade:
+  - {id: selecao, tipo: interna, descricao: Grupos diferem antes da intervenção., mitigacao: Pareamento ou escore de propensão; medida de linha de base; diferenças em diferenças.}
+  - {id: historia, tipo: interna, descricao: Outro evento simultâneo explica a mudança., mitigacao: Grupo de comparação não exposto; série temporal longa.}
+  - {id: maturacao, tipo: interna, descricao: Mudança natural ao longo do tempo., mitigacao: Comparação com grupo controle; modelar tendência pré-intervenção.}
+  - {id: regressao-a-media, tipo: interna, descricao: Grupos escolhidos por valores extremos tendem à média., mitigacao: Não selecionar por escore extremo; múltiplas medidas pré.}
+  - {id: tendencias-nao-paralelas, tipo: interna, descricao: Pressuposto de tendências paralelas violado., mitigacao: Testar tendências pré-intervenção; análises de sensibilidade.}
+diretriz_relato: TREND
+ferramenta_vies: ROBINS-I
+analise_tipica: [diferencas-em-diferencas, serie-temporal-interrompida, escore-de-propensao, descontinuidade-de-regressao]
+etica: [cep, tcle]
+referencias:
+  - "Shadish W. R.; Cook T. D.; Campbell D. T. Experimental and Quasi-Experimental Designs for Generalized Causal Inference. Houghton Mifflin, 2002."

@@ -1,0 +1,41 @@
+versao: 1
+classificacao:
+  natureza: aplicada
+  abordagem: quantitativa
+  objetivos: [explicativa]
+  procedimentos: [observacional, levantamento]
+desenho:
+  id: coorte-prospectiva
+  justificativa: >
+    A pergunta é sobre risco ao longo do tempo e a exposição não pode ser
+    atribuída; a coorte estabelece a temporalidade entre tela e sintomas.
+  alternativas:
+    - id: transversal
+      motivo_descarte: Não estabelece se o tempo de tela precede os sintomas (causalidade reversa).
+    - id: ensaio-clinico-randomizado
+      motivo_descarte: Restringir o tempo de tela por 12 meses é pouco viável e a adesão seria baixa.
+ameacas_validade:
+  - id: confusao
+    tipo: interna
+    descricao: Fatores familiares e de saúde associados à tela e à depressão.
+    mitigacao: DAG para selecionar ajustes; regressão multivariável; E-value.
+  - id: perda-de-seguimento
+    tipo: interna
+    descricao: Transferências e evasão escolar ao longo de 12 meses.
+    mitigacao: Coleta em sala com repescagem; ponderação pelo inverso da probabilidade de permanência.
+  - id: vies-de-informacao
+    tipo: interna
+    descricao: Autorrelato do tempo de tela é impreciso.
+    mitigacao: Itens com referência a dia de semana e fim de semana; subamostra com registro do sistema operacional do celular.
+  - id: causalidade-reversa
+    tipo: interna
+    descricao: Sintomas subclínicos podem aumentar o tempo de tela.
+    mitigacao: Excluir quem tem PHQ-A ≥ 10 na linha de base; análise de sensibilidade excluindo PHQ-A ≥ 5.
+  - id: generalizacao
+    tipo: externa
+    descricao: Escolas de um só município.
+    mitigacao: Amostragem por conglomerados de escolas; comparar a amostra com dados da PeNSE.
+diretriz_relato: STROBE
+ferramenta_vies: ROBINS-E
+limitacoes_assumidas:
+  - Medida de exposição por autorrelato.

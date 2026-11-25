@@ -1,0 +1,36 @@
+id: teoria-fundamentada
+nome: Teoria fundamentada nos dados (grounded theory)
+nome_en: Grounded theory
+descricao: >
+  Constrói uma teoria explicativa de um processo social a partir dos dados,
+  com coleta e análise simultâneas, comparação constante e amostragem
+  teórica. Vertentes: clássica (Glaser), straussiana e construtivista
+  (Charmaz).
+classificacao:
+  natureza: [basica]
+  abordagem: qualitativa
+  objetivos: [exploratoria, explicativa]
+  procedimentos: [teoria-fundamentada]
+responde_a: [processo, teoria-substantiva]
+estrutura_pergunta: livre
+quando_usar:
+  - Não há teoria adequada para explicar o processo estudado.
+  - O objetivo é gerar teoria, não testá-la.
+quando_evitar:
+  - Já existe teoria consolidada e a pergunta é aplicá-la ou testá-la.
+exige:
+  - Vertente declarada e coerente ao longo do estudo
+  - Coleta e análise intercaladas
+  - Amostragem teórica até saturação teórica
+  - Memorandos analíticos
+ameacas_validade:
+  - {id: mistura-de-vertentes, tipo: dependabilidade, descricao: Procedimentos de vertentes incompatíveis combinados sem justificativa., mitigacao: Declarar a vertente e seguir seus procedimentos.}
+  - {id: saturacao-declarada, tipo: credibilidade, descricao: Saturação afirmada sem evidência., mitigacao: Documentar quando e como as categorias deixaram de gerar propriedades novas.}
+  - {id: teoria-descritiva, tipo: confirmabilidade, descricao: O produto é uma lista de temas, não uma teoria., mitigacao: Explicitar categoria central e relações entre categorias.}
+diretriz_relato: SRQR
+ferramenta_vies: CASP (qualitativo)
+analise_tipica: [codificacao-aberta, codificacao-axial-ou-focalizada, codificacao-teorica, comparacao-constante]
+etica: [cep, tcle, sigilo-de-identidade]
+referencias:
+  - "Charmaz K. Constructing Grounded Theory. 2. ed. Sage, 2014."
+  - "Corbin J.; Strauss A. Basics of Qualitative Research. 4. ed. Sage, 2015."

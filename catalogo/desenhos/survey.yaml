@@ -1,0 +1,37 @@
+id: survey
+nome: Levantamento (survey)
+nome_en: Survey research
+descricao: >
+  Coleta padronizada de dados autorrelatados de uma amostra, geralmente por
+  questionário, para descrever atitudes, opiniões, comportamentos ou testar
+  modelos de relação entre construtos.
+classificacao:
+  natureza: [basica, aplicada]
+  abordagem: quantitativa
+  objetivos: [descritiva, explicativa]
+  procedimentos: [levantamento]
+responde_a: [atitudes, percepcoes, comportamentos, relacoes-entre-construtos]
+estrutura_pergunta: PEO
+quando_usar:
+  - Os construtos de interesse são acessíveis por autorrelato.
+  - Há uma população definida e um meio de alcançá-la.
+quando_evitar:
+  - O fenômeno exige observação direta ou é pouco conhecido (prefira entrevistas primeiro).
+exige:
+  - Instrumento com evidências de validade e confiabilidade (ou plano de validação)
+  - Estratégia de amostragem e cálculo amostral
+  - Pré-teste do questionário
+  - Plano de tratamento de não resposta e dados faltantes
+ameacas_validade:
+  - {id: vies-de-nao-resposta, tipo: externa, descricao: Quem responde difere de quem não responde., mitigacao: Lembretes; comparar respondentes iniciais e tardios; ponderação.}
+  - {id: vies-de-metodo-comum, tipo: construto, descricao: Mesma fonte e instrumento inflam correlações., mitigacao: Separar temporalmente as medidas; teste de Harman como diagnóstico; fontes múltiplas.}
+  - {id: desejabilidade-social, tipo: construto, descricao: Respostas ajustadas ao socialmente aceitável., mitigacao: Anonimato; escalas de desejabilidade; formulação neutra.}
+  - {id: amostra-de-conveniencia, tipo: externa, descricao: Amostra online/conveniência não representa a população., mitigacao: Amostragem probabilística ou por cotas; descrever claramente os limites de generalização.}
+  - {id: validade-do-instrumento, tipo: construto, descricao: Itens não medem o construto pretendido., mitigacao: Análise fatorial confirmatória; alfa/ômega; adaptação transcultural.}
+diretriz_relato: CROSS
+ferramenta_vies: JBI (estudos transversais analíticos)
+analise_tipica: [estatistica-descritiva, analise-fatorial, modelagem-de-equacoes-estruturais, regressao]
+etica: [cep, tcle]
+referencias:
+  - "Dillman D. A.; Smyth J. D.; Christian L. M. Internet, Phone, Mail, and Mixed-Mode Surveys. 4. ed. Wiley, 2014."
+  - "Sharma A. et al. A consensus-based checklist for reporting of survey studies (CROSS). J Gen Intern Med, 2021."
