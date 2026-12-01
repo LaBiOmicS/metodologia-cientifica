@@ -219,24 +219,21 @@ para as skills e o hook de início de sessão que informa o estado do projeto.
 
 ## Como o plugin é testado
 
-Quatro camadas, da mais barata à mais cara:
+O teste principal é de ponta a ponta: um aluno fictício começa numa pasta vazia e conversa com a IA (`claude -p
+--plugin-dir` no Claude Code; `agy -p --sandbox` no Antigravity, que deixa o agente rodar os scripts sem pedir
+permissão a cada comando). Confere-se qual skill foi seguida, quais scripts rodaram e, no fim, os arquivos gerados são
+reconferidos pelos validadores fora da conversa. Já foram feitos três estudos: um quase-experimento com conglomerados
+e congelamento com desvio, um qualitativo com entrevistas e um transversal no Antigravity com modelo Gemini. Cada
+problema achado vira correção e, quando possível, teste.
 
-1. **Testes unitários** (`pytest`, roda no CI em Python 3.10 e 3.12): validadores, cálculo amostral contra valores
-   de referência publicados, ética, congelamento e desvios, estado do projeto, manifestos e coerência entre skills e
-   scripts.
-2. **Projeto de exemplo**: `exemplos/coorte-tela-adolescentes` tem de passar por todos os validadores, do desenho ao
-   congelamento, também no CI.
-3. **Ponta a ponta com sessões reais**: `claude -p --plugin-dir` numa pasta vazia, com um roteiro de mensagens de um
-   aluno fictício. Confere-se qual skill foi acionada, quais comandos rodaram e, no fim, os arquivos gerados são
-   reconferidos pelos validadores de forma independente. Cada problema achado vira correção e, quando possível, teste.
-4. **Manifesto do Antigravity**: `agy plugin validate --strict`, instalação e uma pergunta em `--mode plan`.
+A cada mudança, o CI roda em Linux, Windows e macOS os testes unitários (`pytest`: validadores, cálculo amostral
+contra valores de referência publicados, ética, congelamento, estado, manifestos e coerência entre skills e
+scripts), o projeto de exemplo em todas as fases e o hook de início de sessão. O manifesto do Antigravity passa em
+`agy plugin validate --strict`, e o site é conferido com Playwright (três idiomas, tema claro e escuro, larguras de
+320 a 1280 px).
 
-O site é conferido com Playwright (Chromium sem janela): três idiomas, tema claro e escuro, largura de celular,
-âncoras, rolagem horizontal e a animação do fluxo.
-
-O que ainda não é testado: `agy` executando os scripts sem janela (o modo `-p` exige uma regra de permissão de
-comando em `settings.json`), Windows e macOS, e a qualidade do texto produzido pelo modelo, que fica para os testes de
-pressão e evals da v0.5.
+A qualidade científica do texto escrito pelo modelo não é medida por esses testes; ela fica com o pesquisador e o
+orientador, e com os testes de pressão e evals previstos para a v0.5.
 
 ## Questões em aberto
 

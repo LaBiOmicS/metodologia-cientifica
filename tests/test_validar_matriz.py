@@ -156,7 +156,7 @@ def test_tabela_marca_lacunas(matriz_exemplo):
 
 def _cli(*args):
     return subprocess.run([sys.executable, str(RAIZ / "scripts" / "validar_matriz.py"), *args],
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, encoding="utf-8")
 
 
 def test_cli_codigos_de_saida(tmp_path):

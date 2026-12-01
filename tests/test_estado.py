@@ -64,11 +64,11 @@ def test_exemplo_sem_desenho(projeto_exemplo, catalogo):
 
 def test_hook_silencioso_fora_de_projeto(tmp_path):
     r = subprocess.run([sys.executable, str(RAIZ / "scripts" / "estado.py"), str(tmp_path), "--hook"],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 0 and r.stdout == ""
 
 
 def test_hook_em_projeto(projeto_exemplo):
     r = subprocess.run([sys.executable, str(RAIZ / "scripts" / "estado.py"), str(projeto_exemplo), "--hook"],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 0 and "Próxima fase" in r.stdout

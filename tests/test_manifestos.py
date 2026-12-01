@@ -35,16 +35,13 @@ def test_todas_as_skills_tem_nome_igual_a_pasta_e_descricao():
         assert re.search(r"^description: ", texto, re.M), skill.name
 
 
-def test_numero_de_testes_divulgado_bate_com_a_coleta():
-    # O site e os READMEs citam quantos testes existem; o número não pode envelhecer.
+def test_numero_de_testes_no_readme_bate_com_a_coleta():
+    # Os READMEs citam quantos testes existem; o número não pode envelhecer.
     import subprocess
     import sys
     saida = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", str(RAIZ / "tests")],
-                           capture_output=True, text=True, cwd=RAIZ).stdout
+                           capture_output=True, text=True, encoding="utf-8", cwd=RAIZ).stdout
     total = int(re.search(r"(\d+) tests? collected", saida).group(1))
-    site = (RAIZ / "site" / "index.html").read_text(encoding="utf-8")
-    secao = site[site.index('id="testes"'):]
-    assert int(re.search(r'class="big">(\d+)<', secao).group(1)) == total
     for nome, frase in (("README.md", "testes"), ("README.en.md", "tests"), ("README.es.md", "pruebas")):
         texto = (RAIZ / nome).read_text(encoding="utf-8")
         assert f"`pytest`, {total} {frase}" in texto, nome

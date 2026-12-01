@@ -281,21 +281,32 @@ Leiverkus, MIT), mas foi escrito do zero, com foco geral e no contexto acadêmic
 
 ## Testes e validação
 
-O que foi verificado na v0.2.2, em Linux:
+O plugin foi testado como um aluno o usaria: três alunos fictícios começaram do zero, numa pasta vazia, conversando
+com a IA e aprovando as propostas. No fim, os arquivos gerados foram reconferidos pelos validadores, fora da conversa.
 
-| Camada | Como | Resultado |
-|---|---|---|
-| Testes automáticos | `pytest`, 129 testes: validadores, cálculo amostral contra valores de referência publicados (Cochran 385; duas médias com d = 0,5, 64 por grupo; duas proporções, Fleiss; correlação r = 0,3, 85), ética, congelamento e desvios, estado do projeto, manifestos, coerência entre skills e scripts | passam; o CI roda a cada mudança em Python 3.10 e 3.12 |
-| Projeto de exemplo | `exemplos/coorte-tela-adolescentes` passa por todos os validadores, do problema ao congelamento | 0 erros, 0 avisos |
-| Ponta a ponta, estudo quantitativo | sessões reais do Claude Code com o zip da release v0.2.0, numa pasta vazia: um aluno fictício vai do tema ao plano congelado e depois pede um desvio exigido pelo CEP; os arquivos gerados foram reconferidos pelos validadores | skills certas acionadas em cada fase, aprovação pedida antes de congelar, desvio registrado; 2 problemas corrigidos na 0.2.1 |
-| Ponta a ponta, estudo qualitativo | sessões reais do Claude Code com o código da 0.2.2: uma mestranda fictícia em enfermagem estuda, por entrevistas, o luto de enfermeiras de UTI, do tema ao plano ético (6 turnos); os arquivos gerados foram reconferidos pelos validadores | skill certa nos 6 turnos; saturação com critério definido antes da coleta, pressupostos no lugar de hipóteses, análise temática reflexiva sem concordância entre codificadores (coerente com a abordagem), TCLE e plano de gestão de dados gerados; 0 erros e 1 aviso (campos do TCLE que só a aluna pode preencher); nenhum problema novo |
-| Instalação | `claude plugin install metodologia-cientifica@labiomics` a partir do GitHub, e hook de início de sessão numa sessão nova | funciona; o marketplace dos outros plugins LaBiOmicS passou a listar este |
-| Antigravity | `agy plugin validate --strict`, instalação e pergunta em `--mode plan` | manifesto aprovado (depois de reduzir as sugestões de prompt para 3), 8 skills carregadas, skill certa lida e explicada |
-| Site | Playwright com Chromium sem janela: três idiomas, tema claro e escuro, largura de celular, âncoras, rolagem horizontal, animação do fluxo | sem erros depois de corrigir a animação |
+| Estudo | Onde | O que o plugin fez | Conferência independente |
+|---|---|---|---|
+| Quase-experimento: ensino híbrido e desempenho em matemática no ensino médio (mestrado) | Claude Code | as sete fases, do tema ao plano congelado; efeito mínimo detectável com escolas como conglomerados; dispensa do TCLE e do TALE justificada para dados secundários de menores; congelamento só depois da aprovação; mudança exigida pelo CEP registrada como desvio | 0 erros; 2 problemas achados e corrigidos na 0.2.1 |
+| Qualitativo: o luto de enfermeiras de UTI, por entrevistas (mestrado) | Claude Code | pressupostos no lugar de hipóteses; amostra intencional com critério de saturação definido antes da coleta; análise temática reflexiva sem concordância entre codificadores, coerente com o método; TCLE e plano de gestão de dados | 0 erros, 1 aviso (campos do TCLE que só a aluna pode preencher) |
+| Transversal: ansiedade em estudantes de medicina (TCC) | Antigravity, modelo Gemini | estudo descritivo sem hipótese forçada; amostra para prevalência com população finita (600 alunos) e perdas, 235 participantes; sorteio estratificado por ciclo; TCLE de questionário anônimo on-line; aviso de que falta a validação do GAD-7 | 0 erros, avisos legítimos (validação do GAD-7, campos do TCLE) |
 
-Ainda **não** testado: o Antigravity executando os scripts sem janela (`agy -p` exige uma regra de permissão de
-comando em `settings.json`), Windows e macOS, e a qualidade do texto produzido pelo modelo, que fica para os testes
-de pressão e evals da v0.5. Os problemas encontrados e as correções estão no [CHANGELOG](CHANGELOG.md).
+Em todos os estudos o assistente seguiu a etapa certa a cada mensagem, rodou o validador antes de avançar, pediu
+aprovação antes de congelar e apontou pendências sem inventar dados. No Antigravity o teste roda com
+`agy -p --sandbox`, que permite ao agente executar os scripts do plugin sem pedir permissão a cada comando.
+
+Além disso, a cada mudança no código:
+
+- `pytest`, 137 testes: validadores, cálculo amostral contra valores de referência publicados (Cochran 385; duas
+  médias com d = 0,5, 64 por grupo; correlação r = 0,3, 85), ética, congelamento e desvios, estado do projeto,
+  manifestos e coerência entre skills e scripts;
+- o CI roda os testes, o projeto de exemplo em todas as fases e o hook de início de sessão em **Linux, Windows e
+  macOS**;
+- `agy plugin validate --strict` aprova o manifesto do Antigravity;
+- o site é conferido com Playwright em três idiomas, tema claro e escuro e larguras de 320 a 1280 px.
+
+Os problemas encontrados por esses testes e as correções estão no [CHANGELOG](CHANGELOG.md). Os testes mostram que o
+plugin conduz o projeto e confere a coerência; a qualidade científica do texto continua com o pesquisador e o
+orientador.
 
 ## Limitações
 
@@ -360,7 +371,7 @@ Se usar o `metodologia-cientifica` na sua pesquisa, cite-o assim:
 @software{metodologia_cientifica,
   author  = {{LaBiOmicS -- Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes}},
   title   = {{metodologia-cientifica}: AI-assisted scientific methodology, from research problem to a preregistered study plan},
-  version = {0.2.2},
+  version = {0.2.3},
   year    = {2026},
   url     = {https://github.com/LaBiOmicS/metodologia-cientifica}
 }

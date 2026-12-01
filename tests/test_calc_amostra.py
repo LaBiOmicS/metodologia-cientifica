@@ -84,12 +84,12 @@ def test_comando_reproduz_o_calculo():
     r = calcular("duas-proporcoes", p1=0.08, rr=1.8, perdas=0.2, deff=1.5)
     cmd = comando(r).split()[1:]
     saida = subprocess.run([sys.executable, str(RAIZ / "scripts" / "calc_amostra.py"), *cmd, "--formato", "json"],
-                           capture_output=True, text=True, check=True).stdout
+                           capture_output=True, text=True, encoding="utf-8", check=True).stdout
     assert f'"n_total": {r["n_total"]}' in saida
 
 
 def test_cli_parametro_invalido_sai_com_2():
-    r = subprocess.run([sys.executable, str(RAIZ / "scripts" / "calc_amostra.py"), "proporcao"], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(RAIZ / "scripts" / "calc_amostra.py"), "proporcao"], capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 2 and "--margem" in r.stderr
 
 
@@ -137,7 +137,7 @@ def test_skill_planejar_coleta_documenta_todas_as_opcoes():
     # e 'correlacao' porque a skill não as trazia. Toda opção do script tem de estar lá.
     import re
     ajuda = subprocess.run([sys.executable, str(RAIZ / "scripts" / "calc_amostra.py"), "--help"],
-                           capture_output=True, text=True, check=True).stdout
+                           capture_output=True, text=True, encoding="utf-8", check=True).stdout
     opcoes = set(re.findall(r"--[a-z0-9]+", ajuda)) - {"--help", "--formato"}
     skill = (RAIZ / "skills" / "planejar-coleta" / "SKILL.md").read_text(encoding="utf-8")
     faltando = sorted(o for o in opcoes if f"`{o}" not in skill)

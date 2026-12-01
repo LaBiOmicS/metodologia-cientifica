@@ -288,21 +288,33 @@ MIT), pero se escribió desde cero, con alcance general y foco en el contexto ac
 
 ## Pruebas y validación
 
-Lo que se verificó en la v0.2.2, en Linux:
+El plugin se probó como lo usaría un estudiante: tres estudiantes ficticios empezaron desde cero, en una carpeta vacía,
+conversando con la IA y aprobando sus propuestas. Al final, los archivos generados se verificaron de nuevo con los
+validadores, fuera de la conversación.
 
-| Capa | Cómo | Resultado |
-|---|---|---|
-| Pruebas automáticas | `pytest`, 129 pruebas: validadores, cálculo de muestra contra valores de referencia publicados (Cochran 385; dos medias con d = 0,5, 64 por grupo; dos proporciones, Fleiss; correlación r = 0,3, 85), ética, congelamiento y desvíos, estado del proyecto, manifiestos, coherencia entre skills y scripts | pasan; el CI corre en cada cambio en Python 3.10 y 3.12 |
-| Proyecto de ejemplo | `exemplos/coorte-tela-adolescentes` pasa por todos los validadores, del problema al congelamiento | 0 errores, 0 avisos |
-| De punta a punta, estudio cuantitativo | sesiones reales de Claude Code con el zip de la release v0.2.0, en una carpeta vacía: un estudiante ficticio va del tema al plan congelado y luego pide un desvío exigido por el comité de ética; los archivos generados se verificaron de nuevo con los validadores | la skill correcta en cada fase, aprobación pedida antes de congelar, desvío registrado; 2 problemas corregidos en la 0.2.1 |
-| De punta a punta, estudio cualitativo | sesiones reales de Claude Code con el código de la 0.2.2: una estudiante ficticia de maestría en enfermería estudia, con entrevistas, el duelo de enfermeras de UCI, del tema al plan ético (6 turnos); los archivos generados se verificaron de nuevo con los validadores | la skill correcta en los 6 turnos; saturación con criterio definido antes de la recolección, supuestos en lugar de hipótesis, análisis temático reflexivo sin concordancia entre codificadores (coherente con el enfoque), consentimiento y plan de gestión de datos generados; 0 errores y 1 aviso (campos del consentimiento que solo la estudiante puede llenar); ningún problema nuevo |
-| Instalación | `claude plugin install metodologia-cientifica@labiomics` desde GitHub, y el hook de inicio de sesión en una sesión nueva | funciona; el marketplace de los demás plugins LaBiOmicS ahora lista este |
-| Antigravity | `agy plugin validate --strict`, instalación y una pregunta en `--mode plan` | manifiesto aprobado (después de reducir las sugerencias de prompt a 3), 8 skills cargadas, la skill correcta leída y explicada |
-| Sitio | Playwright con Chromium sin ventana: tres idiomas, tema claro y oscuro, ancho de celular, anclas, desplazamiento horizontal, animación del flujo | sin errores después de corregir la animación |
+| Estudio | Dónde | Qué hizo el plugin | Verificación independiente |
+|---|---|---|---|
+| Cuasiexperimento: enseñanza híbrida y desempeño en matemáticas en la secundaria (maestría) | Claude Code | las siete fases, del tema al plan congelado; efecto mínimo detectable con escuelas como conglomerados; dispensa del consentimiento y del asentimiento justificada para datos secundarios de menores; congelamiento solo después de la aprobación; cambio exigido por el comité de ética registrado como desvío | 0 errores; 2 problemas encontrados y corregidos en la 0.2.1 |
+| Cualitativo: el duelo de enfermeras de UCI, con entrevistas (maestría) | Claude Code | supuestos en lugar de hipótesis; muestra intencional con criterio de saturación definido antes de la recolección; análisis temático reflexivo sin concordancia entre codificadores, coherente con el método; consentimiento y plan de gestión de datos | 0 errores, 1 aviso (campos del consentimiento que solo la estudiante puede llenar) |
+| Transversal: ansiedad en estudiantes de medicina (trabajo de grado) | Antigravity, modelo Gemini | estudio descriptivo sin hipótesis forzada; muestra para prevalencia con población finita (600 alumnos) y pérdidas, 235 participantes; sorteo estratificado por ciclo; consentimiento para un cuestionario anónimo en línea; aviso de que falta la validación del GAD-7 | 0 errores, avisos legítimos (validación del GAD-7, campos del consentimiento) |
 
-**Aún no** se probó: Antigravity ejecutando los scripts sin ventana (`agy -p` exige una regla de permiso de comando en
-`settings.json`), Windows y macOS, y la calidad del texto que escribe el modelo, que queda para las pruebas de presión y
-evals de la v0.5. Los problemas encontrados y sus correcciones están en el [CHANGELOG](CHANGELOG.md).
+En todos los estudios el asistente siguió la etapa correcta en cada mensaje, corrió el validador antes de avanzar,
+pidió aprobación antes de congelar y señaló pendientes sin inventar datos. En Antigravity la prueba corre con
+`agy -p --sandbox`, que permite al agente ejecutar los scripts del plugin sin pedir permiso en cada comando.
+
+Además, en cada cambio del código:
+
+- `pytest`, 137 pruebas: validadores, cálculo de muestra contra valores de referencia publicados (Cochran 385; dos
+  medias con d = 0,5, 64 por grupo; correlación r = 0,3, 85), ética, congelamiento y desvíos, estado del proyecto,
+  manifiestos y coherencia entre skills y scripts;
+- el CI corre las pruebas, el proyecto de ejemplo en todas las fases y el hook de inicio de sesión en **Linux, Windows
+  y macOS**;
+- `agy plugin validate --strict` aprueba el manifiesto de Antigravity;
+- el sitio se verifica con Playwright en tres idiomas, tema claro y oscuro y anchos de 320 a 1280 px.
+
+Los problemas encontrados por estas pruebas y sus correcciones están en el [CHANGELOG](CHANGELOG.md). Las pruebas
+muestran que el plugin conduce el proyecto y verifica su coherencia; la calidad científica del texto sigue con el
+investigador y el director.
 
 ## Limitaciones
 
@@ -369,7 +381,7 @@ Si usa `metodologia-cientifica` en su investigación, cítelo así:
 @software{metodologia_cientifica,
   author  = {{LaBiOmicS -- Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes}},
   title   = {{metodologia-cientifica}: AI-assisted scientific methodology, from research problem to a preregistered study plan},
-  version = {0.2.2},
+  version = {0.2.3},
   year    = {2026},
   url     = {https://github.com/LaBiOmicS/metodologia-cientifica}
 }

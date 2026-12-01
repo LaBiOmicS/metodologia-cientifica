@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "metodologia-cientifica"
-version = "0.2.2"
+version = "0.2.3"
 description = "Especialista em metodologia científica (Claude Code e Antigravity): do tema ao plano congelado, com matriz de amarração validada por script, catálogo de desenhos, cálculo amostral, plano de análise, ética (CEP, TCLE, LGPD) e pré-registro"
 readme = "README.md"
 requires-python = ">=3.10"

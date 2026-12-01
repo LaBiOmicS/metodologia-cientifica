@@ -289,21 +289,33 @@ Leiverkus, MIT), but was written from scratch, with a general scope and a focus 
 
 ## Testing and validation
 
-What was checked in v0.2.2, on Linux:
+The plugin was tested the way a student would use it: three fictional students started from scratch, in an empty
+folder, talking to the AI and approving its proposals. At the end, the generated files were checked again by the
+validators, outside the conversation.
 
-| Layer | How | Result |
-|---|---|---|
-| Automated tests | `pytest`, 129 tests: validators, sample size calculator against published reference values (Cochran 385; two means with d = 0.5, 64 per group; two proportions, Fleiss; correlation r = 0.3, 85), ethics, freezing and deviations, project state, manifests, consistency between skills and scripts | pass; CI runs on every change on Python 3.10 and 3.12 |
-| Example project | `exemplos/coorte-tela-adolescentes` passes every validator, from the problem to freezing | 0 errors, 0 warnings |
-| End to end, quantitative study | real Claude Code sessions with the v0.2.0 release zip, in an empty folder: a fictional student goes from topic to frozen plan and then asks for a deviation required by the ethics committee; the generated files were checked again by the validators | the right skill at each phase, approval asked before freezing, deviation logged; 2 problems fixed in 0.2.1 |
-| End to end, qualitative study | real Claude Code sessions with the 0.2.2 code: a fictional nursing master's student studies, through interviews, the grief of ICU nurses, from topic to ethics plan (6 turns); the generated files were checked again by the validators | the right skill in all 6 turns; saturation with a criterion set before collection, assumptions instead of hypotheses, reflexive thematic analysis without inter-coder agreement (consistent with the approach), consent form and data management plan generated; 0 errors and 1 warning (consent form fields only the student can fill in); no new problems |
-| Installation | `claude plugin install metodologia-cientifica@labiomics` from GitHub, and the session-start hook in a new session | works; the marketplace of the other LaBiOmicS plugins now lists this one |
-| Antigravity | `agy plugin validate --strict`, install and a question in `--mode plan` | manifest passes (after reducing the suggested prompts to 3), 8 skills loaded, the right skill read and explained |
-| Site | Playwright with headless Chromium: three languages, light and dark theme, phone width, anchors, horizontal scroll, flow animation | no errors after fixing the animation |
+| Study | Where | What the plugin did | Independent check |
+|---|---|---|---|
+| Quasi-experiment: blended learning and maths performance in secondary school (master's) | Claude Code | all seven phases, from topic to frozen plan; minimum detectable effect with schools as clusters; waiver of consent and assent justified for secondary data on minors; freezing only after approval; change required by the ethics committee logged as a deviation | 0 errors; 2 problems found and fixed in 0.2.1 |
+| Qualitative: grief among ICU nurses, through interviews (master's) | Claude Code | assumptions instead of hypotheses; purposive sample with a saturation criterion set before collection; reflexive thematic analysis without inter-coder agreement, consistent with the method; consent form and data management plan | 0 errors, 1 warning (consent form fields only the student can fill in) |
+| Cross-sectional: anxiety in medical students (undergraduate thesis) | Antigravity, Gemini model | descriptive study with no forced hypothesis; prevalence sample with a finite population (600 students) and losses, 235 participants; random sampling stratified by course stage; consent form for an anonymous online questionnaire; warning that the GAD-7 validation is missing | 0 errors, legitimate warnings (GAD-7 validation, consent form fields) |
 
-**Not** tested yet: Antigravity running the scripts headless (`agy -p` needs a command permission rule in
-`settings.json`), Windows and macOS, and the quality of the text the model writes, which is left to the pressure tests
-and evals of v0.5. Problems found and their fixes are in the [CHANGELOG](CHANGELOG.md).
+In every study the assistant followed the right step at each message, ran the validator before moving on, asked for
+approval before freezing and flagged open items without making up data. In Antigravity the test runs with
+`agy -p --sandbox`, which lets the agent run the plugin's scripts without asking permission for each command.
+
+In addition, on every code change:
+
+- `pytest`, 137 tests: validators, sample size calculator against published reference values (Cochran 385; two means
+  with d = 0.5, 64 per group; correlation r = 0.3, 85), ethics, freezing and deviations, project state, manifests and
+  consistency between skills and scripts;
+- CI runs the tests, the example project through every phase and the session-start hook on **Linux, Windows and
+  macOS**;
+- `agy plugin validate --strict` passes the Antigravity manifest;
+- the site is checked with Playwright in three languages, light and dark theme and widths from 320 to 1280 px.
+
+Problems found by these tests and their fixes are in the [CHANGELOG](CHANGELOG.md). The tests show that the plugin
+guides the project and checks its consistency; the scientific quality of the text remains with the researcher and the
+supervisor.
 
 ## Limitations
 
@@ -372,7 +384,7 @@ If you use `metodologia-cientifica` in your research, please cite it as:
 @software{metodologia_cientifica,
   author  = {{LaBiOmicS -- Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes}},
   title   = {{metodologia-cientifica}: AI-assisted scientific methodology, from research problem to a preregistered study plan},
-  version = {0.2.2},
+  version = {0.2.3},
   year    = {2026},
   url     = {https://github.com/LaBiOmicS/metodologia-cientifica}
 }

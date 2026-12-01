@@ -3,12 +3,21 @@
 Todas as mudanças relevantes deste plugin. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e as versões seguem o [SemVer](https://semver.org/lang/pt-BR/).
 
-## [Não lançado]
+## [0.2.3] — 2026-12-01
+
+### Corrigido
+- **Windows:** com o console em cp1252, 6 dos 8 scripts paravam com `UnicodeEncodeError` ao imprimir símbolos
+  (→, ℹ, ⚠, ₁). A saída agora é sempre UTF-8, e um teste simula esse console.
+- Hook de início de sessão: usa `python` quando não há `python3` (comum no Windows).
 
 ### Adicionado
-- Site: seção "Testes" (com link no menu), com os números da bateria, o que os testes encontraram e foi corrigido, e o
-  que ainda não foi testado.
-- Teste que reprova se o número de testes citado no site e nos READMEs divergir da contagem real.
+- CI em Linux, Windows e macOS, com o hook de início de sessão.
+- Teste de ponta a ponta no Antigravity com `agy -p --sandbox` e modelo Gemini (estudo transversal do zero até a
+  ética), além dos dois estudos no Claude Code.
+- Site: seção "Testes" (com link no menu), com os três estudos de ponta a ponta, o que foi conferido em cada sessão e
+  onde o plugin roda. A pergunta "Como o plugin foi testado?" saiu do FAQ.
+- README (PT, EN, ES) e `docs/arquitetura.md`: seção de testes reescrita a partir dos estudos de ponta a ponta.
+- Teste que reprova se o número de testes citado nos READMEs divergir da contagem real.
 
 ## [0.2.2] — 2026-12-01
 
