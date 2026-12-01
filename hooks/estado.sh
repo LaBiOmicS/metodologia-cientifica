@@ -6,7 +6,9 @@ DIR="${CLAUDE_PROJECT_DIR:-.}"
 SCRIPT="$(dirname "$0")/../scripts/estado.py"
 if command -v uv >/dev/null 2>&1; then
     uv run --quiet "$SCRIPT" "$DIR" --hook 2>/dev/null || true
-else
+elif command -v python3 >/dev/null 2>&1; then
     python3 "$SCRIPT" "$DIR" --hook 2>/dev/null || true
+else
+    python "$SCRIPT" "$DIR" --hook 2>/dev/null || true  # Windows costuma ter só 'python'
 fi
 exit 0
