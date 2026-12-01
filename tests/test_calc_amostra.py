@@ -130,3 +130,22 @@ def test_validador_reconfere_calculo_com_icc(matriz_exemplo, catalogo):
     assert "C-N-INSUFICIENTE" in rel.codigos("erro")
     matriz_exemplo["amostra"]["tamanho"]["n"] = 4474
     assert ValidadorMatriz(matriz_exemplo, catalogo).validar("coleta").aprovado
+
+
+def test_skill_planejar_coleta_documenta_todas_as_opcoes():
+    # No teste com o Antigravity, o agente não listou as opções de 'proporcao', 'media'
+    # e 'correlacao' porque a skill não as trazia. Toda opção do script tem de estar lá.
+    import re
+    ajuda = subprocess.run([sys.executable, str(RAIZ / "scripts" / "calc_amostra.py"), "--help"],
+                           capture_output=True, text=True, check=True).stdout
+    opcoes = set(re.findall(r"--[a-z0-9]+", ajuda)) - {"--help", "--formato"}
+    skill = (RAIZ / "skills" / "planejar-coleta" / "SKILL.md").read_text(encoding="utf-8")
+    faltando = sorted(o for o in opcoes if f"`{o}" not in skill)
+    assert not faltando, f"opções sem menção na skill: {faltando}"
+
+
+def test_conglomerado_inteiro_sem_casa_decimal():
+    from calc_amostra import frase
+    r = calcular("duas-medias", d=0.4, icc=0.02, m=25.0)
+    assert comando(r).endswith("--m 25")
+    assert "25 participantes por conglomerado" in frase(r)

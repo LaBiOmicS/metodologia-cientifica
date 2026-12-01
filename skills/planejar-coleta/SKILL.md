@@ -64,9 +64,20 @@ aprovado. Se não, volte para `escolher-desenho`.
      $PY "{plugin_dir}/scripts/calc_amostra.py" duas-proporcoes --p1 0.08 --rr 1.8 --perdas 0.2 --deff 1.5
      $PY "{plugin_dir}/scripts/calc_amostra.py" <tipo> ... --formato yaml   # bloco para a matriz
      ```
-     Tipos: `proporcao`, `media` (estimar com margem de erro),
-     `duas-proporcoes` (p2, RR ou OR), `duas-medias` (diferença e DP, ou d),
-     `correlacao`. Conglomerados (escolas, unidades de saúde): `--icc` e
+     Opções por tipo (proporções, margens e perdas em fração, 0.05 = 5%):
+
+     | Tipo | Opções obrigatórias |
+     |---|---|
+     | `proporcao` (estimar com margem de erro) | `--p` (0.5 se desconhecida) `--margem` |
+     | `media` (estimar com margem de erro) | `--dp` `--margem` (na unidade da variável) |
+     | `duas-proporcoes` | `--p1` e um de `--p2`, `--rr`, `--or` |
+     | `duas-medias` | `--d` (Cohen), ou `--diferenca` e `--dp` |
+     | `correlacao` | `--r` |
+
+     Comuns: `--alfa` (0.05), `--poder` (0.8), `--unilateral`, `--perdas`,
+     `--deff`. Só em `proporcao` e `media`: `--populacao` (correção para
+     população finita). Só nos de dois grupos: `--razao` (tamanho do grupo 2
+     ÷ grupo 1). Conglomerados (escolas, unidades de saúde): `--icc` e
      `--m` (tamanho médio do conglomerado) calculam o efeito de desenho; sem
      ICC com fonte, mostre cenários e registre que será estimado antes do
      pré-registro. Ajuste pela linha de base em duas médias (ANCOVA): `--r2`.

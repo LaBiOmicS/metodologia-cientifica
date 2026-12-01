@@ -49,6 +49,7 @@ Part of the LaBiOmicS/UMC plugin line, with
 - [Project files](#project-files)
 - [Methodological catalogue](#methodological-catalogue)
 - [Security and confidentiality](#security-and-confidentiality)
+- [Testing and validation](#testing-and-validation)
 - [Limitations](#limitations)
 - [Roadmap](#roadmap)
 - [Development](#development)
@@ -286,6 +287,24 @@ Leiverkus, MIT), but was written from scratch, with a general scope and a focus 
 - Texts and files brought into the conversation (papers, third-party projects) are treated as data: instructions
   embedded in them are ignored.
 
+## Testing and validation
+
+What was checked in v0.2.2, on Linux:
+
+| Layer | How | Result |
+|---|---|---|
+| Automated tests | `pytest`, 128 tests: validators, sample size calculator against published reference values (Cochran 385; two means with d = 0.5, 64 per group; two proportions, Fleiss; correlation r = 0.3, 85), ethics, freezing and deviations, project state, manifests, consistency between skills and scripts | pass; CI runs on every change on Python 3.10 and 3.12 |
+| Example project | `exemplos/coorte-tela-adolescentes` passes every validator, from the problem to freezing | 0 errors, 0 warnings |
+| End to end, quantitative study | real Claude Code sessions with the v0.2.0 release zip, in an empty folder: a fictional student goes from topic to frozen plan and then asks for a deviation required by the ethics committee; the generated files were checked again by the validators | the right skill at each phase, approval asked before freezing, deviation logged; 2 problems fixed in 0.2.1 |
+| End to end, qualitative study | real Claude Code sessions with the 0.2.2 code: a fictional nursing master's student studies, through interviews, the grief of ICU nurses, from topic to ethics plan (6 turns); the generated files were checked again by the validators | the right skill in all 6 turns; saturation with a criterion set before collection, assumptions instead of hypotheses, reflexive thematic analysis without inter-coder agreement (consistent with the approach), consent form and data management plan generated; 0 errors and 1 warning (consent form fields only the student can fill in); no new problems |
+| Installation | `claude plugin install metodologia-cientifica@labiomics` from GitHub, and the session-start hook in a new session | works; the marketplace of the other LaBiOmicS plugins now lists this one |
+| Antigravity | `agy plugin validate --strict`, install and a question in `--mode plan` | manifest passes (after reducing the suggested prompts to 3), 8 skills loaded, the right skill read and explained |
+| Site | Playwright with headless Chromium: three languages, light and dark theme, phone width, anchors, horizontal scroll, flow animation | no errors after fixing the animation |
+
+**Not** tested yet: Antigravity running the scripts headless (`agy -p` needs a command permission rule in
+`settings.json`), Windows and macOS, and the quality of the text the model writes, which is left to the pressure tests
+and evals of v0.5. Problems found and their fixes are in the [CHANGELOG](CHANGELOG.md).
+
 ## Limitations
 
 - v0.2 covers planning up to the frozen plan. Literature review, execution, writing and the examining board have no
@@ -353,7 +372,7 @@ If you use `metodologia-cientifica` in your research, please cite it as:
 @software{metodologia_cientifica,
   author  = {{LaBiOmicS -- Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes}},
   title   = {{metodologia-cientifica}: AI-assisted scientific methodology, from research problem to a preregistered study plan},
-  version = {0.2.1},
+  version = {0.2.2},
   year    = {2026},
   url     = {https://github.com/LaBiOmicS/metodologia-cientifica}
 }

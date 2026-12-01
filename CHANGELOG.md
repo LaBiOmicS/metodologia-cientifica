@@ -3,6 +3,26 @@
 Todas as mudanças relevantes deste plugin. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e as versões seguem o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.2.2] — 2026-12-01
+
+Correções da bateria completa de testes (Antigravity, site, segundo teste de ponta a ponta) e documentação dos testes.
+
+### Corrigido
+- `plugin.json` (Antigravity): `agy plugin validate --strict` reprovava o manifesto, que tinha 5 sugestões de prompt
+  para um limite de 3. Ficaram as três de entrada: delimitar o problema, cálculo amostral e CEP/TCLE.
+- `planejar-coleta`: a skill não trazia as opções de `proporcao`, `media` e `correlacao`, e o agente, no teste com o
+  Antigravity, se recusou a adivinhá-las. Agora há uma tabela com as opções de cada tipo de cálculo.
+- Site: a animação do fluxo parava na sexta etapa ("Plano"), porque a lista de tempos tinha só cinco valores.
+- Site: em celulares estreitos (320 a 390 px) a tabela de desenhos não quebrava palavras longas e a página rolava para
+  o lado, sobretudo em espanhol.
+- `calc_amostra.py`: `--m 25` aparecia como "25,0 participantes por conglomerado" na frase e `--m 25.0` no comando.
+
+### Adicionado
+- `tests/test_manifestos.py`: versão igual em todos os manifestos, no máximo 3 sugestões de prompt no Antigravity,
+  marketplace apontando para o próprio repositório, nome de cada skill igual ao da pasta.
+- Teste que exige que toda opção de `calc_amostra.py` apareça na skill `planejar-coleta`.
+- README (PT, EN, ES) e site: seção "Testes e validação", com o que foi testado, como, e o que ainda não foi.
+
 ## [0.2.1] — 2026-12-01
 
 Correções encontradas no teste de ponta a ponta (sessões reais do Claude Code com o zip da release v0.2.0, do início

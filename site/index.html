@@ -277,7 +277,7 @@ table.comp th, table.comp td { text-align: left; padding: 11px 14px; border-bott
 table.comp th { font: 500 .74rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--surface-2); }
 table.comp tr:last-child td { border-bottom: 0; }
 table.comp td:first-child { font-family: var(--mono); white-space: nowrap; }
-@media (max-width: 380px) { table.comp th, table.comp td { padding: 9px 10px; } table.comp th { letter-spacing: 0; } }
+@media (max-width: 480px) { table.comp th, table.comp td { padding: 9px 10px; hyphens: auto; } table.comp th { letter-spacing: 0; } table.comp td:first-child { white-space: normal; width: 42%; } }
 
 /* Calibration */
 .cal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -434,7 +434,7 @@ p, li, .lede, .file span, .needs span, .tip, .beta-note span, .role-card p, .cal
         <span lang="pt">A ferramenta está em versão beta e pode errar. Ela <strong>não decide o método</strong> nem substitui o orientador: discuta cada escolha com ele e <a href="https://github.com/LaBiOmicS/metodologia-cientifica/issues">relate problemas</a>.</span>
         <span lang="en">The tool is in beta and can be wrong. It <strong>does not decide the method</strong> and does not replace your supervisor: discuss every choice with them and <a href="https://github.com/LaBiOmicS/metodologia-cientifica/issues">report problems</a>.</span>
         <span lang="es">La herramienta está en versión beta y puede equivocarse. <strong>No decide el método</strong> ni sustituye al director: discuta cada elección con él y <a href="https://github.com/LaBiOmicS/metodologia-cientifica/issues">informe los problemas</a>.</span></div>
-      <div class="meta-row"><span class="tag beta">BETA</span><span class="tag">v0.2.1</span><span class="tag">MIT</span><span class="tag">Windows · macOS · Linux</span><span class="tag">PT · EN · ES</span></div>
+      <div class="meta-row"><span class="tag beta">BETA</span><span class="tag">v0.2.2</span><span class="tag">MIT</span><span class="tag">Windows · macOS · Linux</span><span class="tag">PT · EN · ES</span></div>
     </div>
     <div class="term" id="term" aria-label="Exemplo de uso no terminal">
       <div class="bar"><i></i><i></i><i></i><span>~/Documentos/dissertacao — claude</span><button class="replay" type="button" data-replay="term" aria-label="Replay" title="Replay">↻</button></div>
@@ -608,10 +608,10 @@ p, li, .lede, .file span, .needs span, .tip, .beta-note span, .role-card p, .cal
           <p class="ai-claude" lang="pt" style="margin-top:12px">Depois digite <code>/exit</code>. O plugin passa a funcionar na próxima vez que você abrir o Claude Code. Se você já usa outro plugin LaBiOmicS, a primeira linha mostra o erro <code>Cannot add marketplace "labiomics"</code>: no lugar dela, use <code>/plugin marketplace update labiomics</code> e siga para a segunda.</p>
           <p class="ai-claude" lang="en" style="margin-top:12px">Then type <code>/exit</code>. The plugin works the next time you open Claude Code. If you already use another LaBiOmicS plugin, the first line shows the error <code>Cannot add marketplace "labiomics"</code>: use <code>/plugin marketplace update labiomics</code> instead and go on to the second.</p>
           <p class="ai-claude" lang="es" style="margin-top:12px">Luego escriba <code>/exit</code>. El plugin funciona la próxima vez que abra Claude Code. Si ya usa otro plugin de LaBiOmicS, la primera línea muestra el error <code>Cannot add marketplace "labiomics"</code>: en su lugar, use <code>/plugin marketplace update labiomics</code> y siga con la segunda.</p>
-          <p class="ai-agy" lang="pt">Baixe o plugin em <a href="https://github.com/LaBiOmicS/metodologia-cientifica/archive/refs/tags/v0.2.1.zip">metodologia-cientifica-0.2.1.zip</a> e extraia o arquivo (clique direito → <b>Extrair tudo</b> no Windows; dois cliques no Mac). No terminal, fora do assistente, digite <code>agy plugin install </code> com um espaço no final, <b>arraste a pasta extraída para a janela</b> e aperte <kbd>Enter</kbd>. Depois ative o plugin:</p>
-          <p class="ai-agy" lang="en">Download the plugin from <a href="https://github.com/LaBiOmicS/metodologia-cientifica/archive/refs/tags/v0.2.1.zip">metodologia-cientifica-0.2.1.zip</a> and extract it (right-click → <b>Extract all</b> on Windows; double-click on a Mac). In the terminal, outside the assistant, type <code>agy plugin install </code> with a trailing space, <b>drag the extracted folder into the window</b> and press <kbd>Enter</kbd>. Then enable the plugin:</p>
-          <p class="ai-agy" lang="es">Descargue el plugin en <a href="https://github.com/LaBiOmicS/metodologia-cientifica/archive/refs/tags/v0.2.1.zip">metodologia-cientifica-0.2.1.zip</a> y extraiga el archivo (clic derecho → <b>Extraer todo</b> en Windows; doble clic en Mac). En la terminal, fuera del asistente, escriba <code>agy plugin install </code> con un espacio al final, <b>arrastre la carpeta extraída a la ventana</b> y presione <kbd>Enter</kbd>. Luego active el plugin:</p>
-          <div class="code ai-agy"><button class="copy" type="button">copy</button><pre>agy plugin install <span class="ph os-win">C:\Users\Ana\Downloads\metodologia-cientifica-0.2.1</span><span class="ph os-mac">/Users/ana/Downloads/metodologia-cientifica-0.2.1</span><span class="ph os-linux">/home/ana/Downloads/metodologia-cientifica-0.2.1</span>
+          <p class="ai-agy" lang="pt">Baixe o plugin em <a href="https://github.com/LaBiOmicS/metodologia-cientifica/archive/refs/tags/v0.2.2.zip">metodologia-cientifica-0.2.2.zip</a> e extraia o arquivo (clique direito → <b>Extrair tudo</b> no Windows; dois cliques no Mac). No terminal, fora do assistente, digite <code>agy plugin install </code> com um espaço no final, <b>arraste a pasta extraída para a janela</b> e aperte <kbd>Enter</kbd>. Depois ative o plugin:</p>
+          <p class="ai-agy" lang="en">Download the plugin from <a href="https://github.com/LaBiOmicS/metodologia-cientifica/archive/refs/tags/v0.2.2.zip">metodologia-cientifica-0.2.2.zip</a> and extract it (right-click → <b>Extract all</b> on Windows; double-click on a Mac). In the terminal, outside the assistant, type <code>agy plugin install </code> with a trailing space, <b>drag the extracted folder into the window</b> and press <kbd>Enter</kbd>. Then enable the plugin:</p>
+          <p class="ai-agy" lang="es">Descargue el plugin en <a href="https://github.com/LaBiOmicS/metodologia-cientifica/archive/refs/tags/v0.2.2.zip">metodologia-cientifica-0.2.2.zip</a> y extraiga el archivo (clic derecho → <b>Extraer todo</b> en Windows; doble clic en Mac). En la terminal, fuera del asistente, escriba <code>agy plugin install </code> con un espacio al final, <b>arrastre la carpeta extraída a la ventana</b> y presione <kbd>Enter</kbd>. Luego active el plugin:</p>
+          <div class="code ai-agy"><button class="copy" type="button">copy</button><pre>agy plugin install <span class="ph os-win">C:\Users\Ana\Downloads\metodologia-cientifica-0.2.2</span><span class="ph os-mac">/Users/ana/Downloads/metodologia-cientifica-0.2.2</span><span class="ph os-linux">/home/ana/Downloads/metodologia-cientifica-0.2.2</span>
 agy plugin enable metodologia-cientifica</pre></div>
         </div>
       </li>
@@ -1035,6 +1035,8 @@ agy plugin enable metodologia-cientifica</pre></div>
         <div><p lang="pt">Desde a v0.2, cada uma tem skill própria: <code>planejar-coleta</code> (com cálculo amostral), <code>planejar-analise</code>, <code>etica-e-dados</code> (CEP/CONEP, TCLE, TALE, LGPD e plano de gestão de dados) e <code>pre-registrar</code> (OSF, AsPredicted, PROSPERO, ReBEC). O plano ético é conferido quanto à coerência e não substitui o parecer do comitê. Para a submissão ao CEP da UMC, use o <a href="https://labiomics.github.io/cep-umc-tutor/">cep-umc-tutor</a>.</p><p lang="en">Since v0.2, each has its own skill: <code>planejar-coleta</code> (with sample size), <code>planejar-analise</code>, <code>etica-e-dados</code> (Brazilian ethics review, consent and assent forms, LGPD and data management plan) and <code>pre-registrar</code> (OSF, AsPredicted, PROSPERO, ReBEC). The ethics plan is checked for consistency and does not replace the committee's opinion. For submission to the UMC ethics committee, use <a href="https://labiomics.github.io/cep-umc-tutor/">cep-umc-tutor</a>.</p><p lang="es">Desde la v0.2, cada una tiene su propia skill: <code>planejar-coleta</code> (con cálculo de muestra), <code>planejar-analise</code>, <code>etica-e-dados</code> (comités de ética brasileños, consentimiento, asentimiento, LGPD y plan de gestión de datos) y <code>pre-registrar</code> (OSF, AsPredicted, PROSPERO, ReBEC). El plan ético se verifica en cuanto a su coherencia y no sustituye el dictamen del comité. Para el envío al comité de ética de la UMC, use <a href="https://labiomics.github.io/cep-umc-tutor/">cep-umc-tutor</a>.</p></div></details>
       <details><summary><span lang="pt">Meu projeto fica guardado em algum lugar?</span><span lang="en">Is my project stored anywhere?</span><span lang="es">¿Mi proyecto queda guardado en algún lugar?</span></summary>
         <div><p lang="pt">Os arquivos ficam só no seu computador, na pasta do projeto. O texto da conversa é enviado ao serviço de IA que você usa, nos termos da sua conta. Projetos são inéditos: para trabalhar com o de outra pessoa, peça autorização.</p><p lang="en">Files stay on your computer, in the project folder. The conversation text is sent to the AI service you use, under your account's terms. Projects are unpublished: ask permission before working on someone else's.</p><p lang="es">Los archivos quedan solo en su computadora, en la carpeta del proyecto. El texto de la conversación se envía al servicio de IA que usa, según los términos de su cuenta. Los proyectos son inéditos: para trabajar con el de otra persona, pida autorización.</p></div></details>
+      <details><summary><span lang="pt">Como o plugin foi testado?</span><span lang="en">How was the plugin tested?</span><span lang="es">¿Cómo se probó el plugin?</span></summary>
+        <div><p lang="pt">Em quatro camadas. <b>Testes automáticos</b> (mais de 120, a cada mudança, em Python 3.10 e 3.12) conferem os validadores, o cálculo amostral contra valores de referência publicados, a ética e o congelamento. Um <b>projeto de exemplo</b> completo passa por todos os validadores. Em <b>sessões reais</b> do Claude Code, um aluno fictício levou um estudo quantitativo e um qualitativo do tema ao plano, e os arquivos gerados foram reconferidos; cada problema encontrado foi corrigido. No <b>Antigravity</b>, o manifesto passa na validação estrita e as skills são carregadas. Ainda não foram testados: o Antigravity rodando os scripts sem janela, Windows e macOS. Detalhes no <a href="https://github.com/LaBiOmicS/metodologia-cientifica#testes-e-validação">README</a>.</p><p lang="en">In four layers. <b>Automated tests</b> (over 120, on every change, on Python 3.10 and 3.12) check the validators, the sample size calculator against published reference values, ethics and freezing. A complete <b>example project</b> passes every validator. In <b>real Claude Code sessions</b>, a fictional student took a quantitative and a qualitative study from topic to plan, and the generated files were checked again; every problem found was fixed. In <b>Antigravity</b>, the manifest passes strict validation and the skills load. Not yet tested: Antigravity running the scripts headless, Windows and macOS. Details in the <a href="https://github.com/LaBiOmicS/metodologia-cientifica/blob/main/README.en.md#testing-and-validation">README</a>.</p><p lang="es">En cuatro capas. <b>Pruebas automáticas</b> (más de 120, en cada cambio, en Python 3.10 y 3.12) verifican los validadores, el cálculo de muestra contra valores de referencia publicados, la ética y el congelamiento. Un <b>proyecto de ejemplo</b> completo pasa por todos los validadores. En <b>sesiones reales</b> de Claude Code, un estudiante ficticio llevó un estudio cuantitativo y uno cualitativo del tema al plan, y los archivos generados se verificaron de nuevo; cada problema encontrado se corrigió. En <b>Antigravity</b>, el manifiesto pasa la validación estricta y las skills se cargan. Aún no se probaron: Antigravity ejecutando los scripts sin ventana, Windows y macOS. Detalles en el <a href="https://github.com/LaBiOmicS/metodologia-cientifica/blob/main/README.es.md#pruebas-y-validación">README</a>.</p></div></details>
       <details><summary><span lang="pt">Como atualizo o plugin?</span><span lang="en">How do I update the plugin?</span><span lang="es">¿Cómo actualizo el plugin?</span></summary>
         <div>
         <div class="code ai-claude"><button class="copy" type="button">copy</button><pre>claude plugin marketplace update labiomics
@@ -1072,6 +1074,7 @@ uv run scripts/validar_projeto.py my-project/ --exigir-desenho
 uv run scripts/catalogo.py listar --abordagem qualitativa
 uv run scripts/catalogo.py mostrar coorte-prospectiva
 uv run scripts/calc_amostra.py duas-proporcoes --p1 0.08 --rr 1.8 --perdas 0.2 --deff 1.5
+uv run scripts/calc_amostra.py duas-medias --d 0.4 --icc 0.02 --m 25 --r2 0.3
 uv run scripts/validar_etica.py my-project/
 uv run scripts/congelar.py my-project/ --verificar
 uv run scripts/exportar_preregistro.py my-project/ --modelo osf</pre></div></div>
@@ -1119,7 +1122,7 @@ uv run scripts/exportar_preregistro.py my-project/ --modelo osf</pre></div></div
     <div class="code cite"><button class="copy" type="button">copy</button><pre>@software{metodologia_cientifica,
   author  = {{LaBiOmicS -- Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes}},
   title   = {{metodologia-cientifica}: AI-assisted scientific methodology, from research problem to a preregistered study plan},
-  version = {0.2.1},
+  version = {0.2.2},
   year    = {2026},
   url     = {https://github.com/LaBiOmicS/metodologia-cientifica}
 }</pre></div>
@@ -1251,7 +1254,7 @@ uv run scripts/exportar_preregistro.py my-project/ --modelo osf</pre></div></div
 
   var flow = document.getElementById("flow"), ft = timeline();
   var stages = Array.prototype.slice.call(flow.querySelectorAll(".step"));
-  var STAGE_MS = [2300, 2500, 3000, 2500, 2000];
+  var STAGE_MS = [2300, 2500, 3000, 2500, 2000, 2200];
   function resetFlow() {
     ft.clear();
     flow.classList.add("anim");
@@ -1266,7 +1269,7 @@ uv run scripts/exportar_preregistro.py my-project/ --modelo osf</pre></div></div
         s.classList.add("active");
       });
       each(s, ".k", function (k) { ft.at(t + (+k.dataset.t || 0), function () { k.classList.add("on"); }); });
-      t += STAGE_MS[i];
+      t += STAGE_MS[i] || 2300;  // fallback: an extra stage without its own duration must not make t NaN
     });
     ft.at(t, function () { var last = stages[stages.length - 1]; last.classList.remove("active"); last.classList.add("done"); });
   }

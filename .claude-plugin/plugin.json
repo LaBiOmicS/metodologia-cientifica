@@ -1,6 +1,6 @@
 {
   "name": "metodologia-cientifica",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Especialista em metodologia científica: conduz o projeto do tema ao plano congelado e confere, por script, a matriz de amarração (problema, pergunta estruturada, objetivos, hipóteses, variáveis, amostra, coleta e análise). Classificação da pesquisa, escolha do desenho num catálogo de 14 desenhos, ameaças à validade, diretriz de relato (CONSORT, STROBE, COREQ, PRISMA…), cálculo amostral reconferido pelo validador, plano de análise estatística ou qualitativa, ética (CEP/CEUA, TCLE/TALE, LGPD, plano de gestão de dados) e pré-registro com hash (OSF, AsPredicted, PROSPERO, ReBEC). Em português, com ABNT como padrão. A decisão metodológica é do pesquisador e do orientador.",
   "author": {
     "name": "Prof. Dr. Fabiano Bezerra Menegidio (LaBiOmicS / UMC)",

@@ -49,6 +49,7 @@ Forma parte de la línea de plugins de LaBiOmicS/UMC, con
 - [Archivos del proyecto](#archivos-del-proyecto)
 - [Catálogo metodológico](#catálogo-metodológico)
 - [Seguridad y confidencialidad](#seguridad-y-confidencialidad)
+- [Pruebas y validación](#pruebas-y-validación)
 - [Limitaciones](#limitaciones)
 - [Hoja de ruta](#hoja-de-ruta)
 - [Desarrollo](#desarrollo)
@@ -285,6 +286,24 @@ MIT), pero se escribió desde cero, con alcance general y foco en el contexto ac
 - Los textos y archivos que se traen a la conversación (artículos, proyectos de terceros) se tratan como datos: las
   instrucciones incluidas en ellos se ignoran.
 
+## Pruebas y validación
+
+Lo que se verificó en la v0.2.2, en Linux:
+
+| Capa | Cómo | Resultado |
+|---|---|---|
+| Pruebas automáticas | `pytest`, 128 pruebas: validadores, cálculo de muestra contra valores de referencia publicados (Cochran 385; dos medias con d = 0,5, 64 por grupo; dos proporciones, Fleiss; correlación r = 0,3, 85), ética, congelamiento y desvíos, estado del proyecto, manifiestos, coherencia entre skills y scripts | pasan; el CI corre en cada cambio en Python 3.10 y 3.12 |
+| Proyecto de ejemplo | `exemplos/coorte-tela-adolescentes` pasa por todos los validadores, del problema al congelamiento | 0 errores, 0 avisos |
+| De punta a punta, estudio cuantitativo | sesiones reales de Claude Code con el zip de la release v0.2.0, en una carpeta vacía: un estudiante ficticio va del tema al plan congelado y luego pide un desvío exigido por el comité de ética; los archivos generados se verificaron de nuevo con los validadores | la skill correcta en cada fase, aprobación pedida antes de congelar, desvío registrado; 2 problemas corregidos en la 0.2.1 |
+| De punta a punta, estudio cualitativo | sesiones reales de Claude Code con el código de la 0.2.2: una estudiante ficticia de maestría en enfermería estudia, con entrevistas, el duelo de enfermeras de UCI, del tema al plan ético (6 turnos); los archivos generados se verificaron de nuevo con los validadores | la skill correcta en los 6 turnos; saturación con criterio definido antes de la recolección, supuestos en lugar de hipótesis, análisis temático reflexivo sin concordancia entre codificadores (coherente con el enfoque), consentimiento y plan de gestión de datos generados; 0 errores y 1 aviso (campos del consentimiento que solo la estudiante puede llenar); ningún problema nuevo |
+| Instalación | `claude plugin install metodologia-cientifica@labiomics` desde GitHub, y el hook de inicio de sesión en una sesión nueva | funciona; el marketplace de los demás plugins LaBiOmicS ahora lista este |
+| Antigravity | `agy plugin validate --strict`, instalación y una pregunta en `--mode plan` | manifiesto aprobado (después de reducir las sugerencias de prompt a 3), 8 skills cargadas, la skill correcta leída y explicada |
+| Sitio | Playwright con Chromium sin ventana: tres idiomas, tema claro y oscuro, ancho de celular, anclas, desplazamiento horizontal, animación del flujo | sin errores después de corregir la animación |
+
+**Aún no** se probó: Antigravity ejecutando los scripts sin ventana (`agy -p` exige una regla de permiso de comando en
+`settings.json`), Windows y macOS, y la calidad del texto que escribe el modelo, que queda para las pruebas de presión y
+evals de la v0.5. Los problemas encontrados y sus correcciones están en el [CHANGELOG](CHANGELOG.md).
+
 ## Limitaciones
 
 - La v0.2 cubre la planificación hasta el plan congelado. Revisión de la literatura, ejecución, redacción y tribunal
@@ -350,7 +369,7 @@ Si usa `metodologia-cientifica` en su investigación, cítelo así:
 @software{metodologia_cientifica,
   author  = {{LaBiOmicS -- Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes}},
   title   = {{metodologia-cientifica}: AI-assisted scientific methodology, from research problem to a preregistered study plan},
-  version = {0.2.1},
+  version = {0.2.2},
   year    = {2026},
   url     = {https://github.com/LaBiOmicS/metodologia-cientifica}
 }

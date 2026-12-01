@@ -112,7 +112,9 @@ def calcular(tipo: str, **params) -> dict:
         _entre("icc", float(p["icc"]), 0, 1, inclusivo=True)
         if float(p["m"]) < 1:
             raise ErroParametro("--m deve ser ≥ 1")
-        p["deff"] = 1 + (float(p["m"]) - 1) * float(p["icc"])
+        m = float(p["m"])
+        p["m"] = int(m) if m.is_integer() else m  # 25, não 25.0, na frase e no comando
+        p["deff"] = 1 + (m - 1) * float(p["icc"])
     deff = float(p.get("deff", 1.0))
     r2 = float(p.get("r2", 0.0))
     if r2:

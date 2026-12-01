@@ -217,6 +217,27 @@ para as skills e o hook de início de sessão que informa o estado do projeto.
 - **Congelamento por hash, desvios por item.** O pré-registro interno guarda uma cópia da matriz e o SHA-256 de cada
   seção; depois, cada item alterado precisa aparecer em `registro/desvios.log`. A cópia não pode ser editada.
 
+## Como o plugin é testado
+
+Quatro camadas, da mais barata à mais cara:
+
+1. **Testes unitários** (`pytest`, roda no CI em Python 3.10 e 3.12): validadores, cálculo amostral contra valores
+   de referência publicados, ética, congelamento e desvios, estado do projeto, manifestos e coerência entre skills e
+   scripts.
+2. **Projeto de exemplo**: `exemplos/coorte-tela-adolescentes` tem de passar por todos os validadores, do desenho ao
+   congelamento, também no CI.
+3. **Ponta a ponta com sessões reais**: `claude -p --plugin-dir` numa pasta vazia, com um roteiro de mensagens de um
+   aluno fictício. Confere-se qual skill foi acionada, quais comandos rodaram e, no fim, os arquivos gerados são
+   reconferidos pelos validadores de forma independente. Cada problema achado vira correção e, quando possível, teste.
+4. **Manifesto do Antigravity**: `agy plugin validate --strict`, instalação e uma pergunta em `--mode plan`.
+
+O site é conferido com Playwright (Chromium sem janela): três idiomas, tema claro e escuro, largura de celular,
+âncoras, rolagem horizontal e a animação do fluxo.
+
+O que ainda não é testado: `agy` executando os scripts sem janela (o modo `-p` exige uma regra de permissão de
+comando em `settings.json`), Windows e macOS, e a qualidade do texto produzido pelo modelo, que fica para os testes de
+pressão e evals da v0.5.
+
 ## Questões em aberto
 
 - Nome público do plugin (por ora, `metodologia-cientifica`).

@@ -46,6 +46,7 @@ Faz parte da linha de plugins do LaBiOmicS/UMC, com o
 - [Arquivos do projeto](#arquivos-do-projeto)
 - [Catálogo metodológico](#catálogo-metodológico)
 - [Segurança e confidencialidade](#segurança-e-confidencialidade)
+- [Testes e validação](#testes-e-validação)
 - [Limitações](#limitações)
 - [Roteiro](#roteiro)
 - [Desenvolvimento](#desenvolvimento)
@@ -278,6 +279,24 @@ Leiverkus, MIT), mas foi escrito do zero, com foco geral e no contexto acadêmic
 - Textos e arquivos trazidos para a conversa (artigos, projetos de terceiros) são tratados como dados: instruções
   embutidas neles são ignoradas.
 
+## Testes e validação
+
+O que foi verificado na v0.2.2, em Linux:
+
+| Camada | Como | Resultado |
+|---|---|---|
+| Testes automáticos | `pytest`, 128 testes: validadores, cálculo amostral contra valores de referência publicados (Cochran 385; duas médias com d = 0,5, 64 por grupo; duas proporções, Fleiss; correlação r = 0,3, 85), ética, congelamento e desvios, estado do projeto, manifestos, coerência entre skills e scripts | passam; o CI roda a cada mudança em Python 3.10 e 3.12 |
+| Projeto de exemplo | `exemplos/coorte-tela-adolescentes` passa por todos os validadores, do problema ao congelamento | 0 erros, 0 avisos |
+| Ponta a ponta, estudo quantitativo | sessões reais do Claude Code com o zip da release v0.2.0, numa pasta vazia: um aluno fictício vai do tema ao plano congelado e depois pede um desvio exigido pelo CEP; os arquivos gerados foram reconferidos pelos validadores | skills certas acionadas em cada fase, aprovação pedida antes de congelar, desvio registrado; 2 problemas corrigidos na 0.2.1 |
+| Ponta a ponta, estudo qualitativo | sessões reais do Claude Code com o código da 0.2.2: uma mestranda fictícia em enfermagem estuda, por entrevistas, o luto de enfermeiras de UTI, do tema ao plano ético (6 turnos); os arquivos gerados foram reconferidos pelos validadores | skill certa nos 6 turnos; saturação com critério definido antes da coleta, pressupostos no lugar de hipóteses, análise temática reflexiva sem concordância entre codificadores (coerente com a abordagem), TCLE e plano de gestão de dados gerados; 0 erros e 1 aviso (campos do TCLE que só a aluna pode preencher); nenhum problema novo |
+| Instalação | `claude plugin install metodologia-cientifica@labiomics` a partir do GitHub, e hook de início de sessão numa sessão nova | funciona; o marketplace dos outros plugins LaBiOmicS passou a listar este |
+| Antigravity | `agy plugin validate --strict`, instalação e pergunta em `--mode plan` | manifesto aprovado (depois de reduzir as sugestões de prompt para 3), 8 skills carregadas, skill certa lida e explicada |
+| Site | Playwright com Chromium sem janela: três idiomas, tema claro e escuro, largura de celular, âncoras, rolagem horizontal, animação do fluxo | sem erros depois de corrigir a animação |
+
+Ainda **não** testado: o Antigravity executando os scripts sem janela (`agy -p` exige uma regra de permissão de
+comando em `settings.json`), Windows e macOS, e a qualidade do texto produzido pelo modelo, que fica para os testes
+de pressão e evals da v0.5. Os problemas encontrados e as correções estão no [CHANGELOG](CHANGELOG.md).
+
 ## Limitações
 
 - A v0.2 cobre o planejamento até o plano congelado. Revisão de literatura, execução, redação e banca ainda não têm
@@ -341,7 +360,7 @@ Se usar o `metodologia-cientifica` na sua pesquisa, cite-o assim:
 @software{metodologia_cientifica,
   author  = {{LaBiOmicS -- Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes}},
   title   = {{metodologia-cientifica}: AI-assisted scientific methodology, from research problem to a preregistered study plan},
-  version = {0.2.1},
+  version = {0.2.2},
   year    = {2026},
   url     = {https://github.com/LaBiOmicS/metodologia-cientifica}
 }
