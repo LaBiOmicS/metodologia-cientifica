@@ -279,6 +279,26 @@ table.comp tr:last-child td { border-bottom: 0; }
 table.comp td:first-child { font-family: var(--mono); white-space: nowrap; }
 @media (max-width: 480px) { table.comp th, table.comp td { padding: 9px 10px; hyphens: auto; } table.comp th { letter-spacing: 0; } table.comp td:first-child { white-space: normal; width: 42%; } }
 
+/* Tests */
+.proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 960px) { .proof { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .proof { grid-template-columns: 1fr; } }
+.proof-card { border-radius: var(--radius); padding: 20px 22px; border: 1px solid var(--line); background: var(--surface); }
+.proof-card .big { display: block; font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: var(--ink); margin-bottom: 8px; }
+.proof-card h3 { font-family: var(--sans); font-size: 1rem; margin-bottom: 6px; }
+.proof-card p { font-size: .9rem; color: var(--ink-2); }
+.proof-more { display: grid; grid-template-columns: 3fr 2fr; gap: 22px; margin-top: 30px; }
+@media (max-width: 860px) { .proof-more { grid-template-columns: 1fr; } }
+.proof-more > div { border-top: 2px solid var(--ink); padding-top: 14px; }
+.proof-more h3 { font-family: var(--sans); font-size: 1rem; margin-bottom: 10px; }
+.proof-more ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.proof-more li { font-size: .92rem; color: var(--ink-2); padding-left: 1.6em; position: relative; text-wrap: pretty; }
+.proof-more li::before { position: absolute; left: 0; font-weight: 700; }
+.proof-more .fixed li::before { content: "✓"; color: var(--green); }
+.proof-more .todo li::before { content: "○"; color: var(--gold); }
+.proof-more li small { font: .74rem var(--mono); color: var(--muted); margin-left: 4px; }
+.proof-note { margin-top: 22px; font-size: .9rem; color: var(--muted); }
+
 /* Calibration */
 .cal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 @media (max-width: 900px) { .cal { grid-template-columns: 1fr; } }
@@ -403,6 +423,7 @@ p, li, .lede, .file span, .needs span, .tip, .beta-note span, .role-card p, .cal
       <a href="#prompts">Prompts</a>
       <a href="#como"><span lang="pt">Como funciona</span><span lang="en">How it works</span><span lang="es">Cómo funciona</span></a>
       <a href="#catalogo"><span lang="pt">Catálogo</span><span lang="en">Catalogue</span><span lang="es">Catálogo</span></a>
+      <a href="#testes"><span lang="pt">Testes</span><span lang="en">Testing</span><span lang="es">Pruebas</span></a>
       <a href="#faq"><span lang="pt">Dúvidas</span><span lang="en">FAQ</span><span lang="es">Preguntas</span></a>
       <a href="https://github.com/LaBiOmicS/metodologia-cientifica">GitHub</a>
     </nav>
@@ -1011,8 +1032,55 @@ agy plugin enable metodologia-cientifica</pre></div>
   </div>
 </section>
 
+<!-- ================================================================ TESTS -->
+<section id="testes" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span lang="pt">Testes</span><span lang="en">Testing</span><span lang="es">Pruebas</span></div>
+      <h2 lang="pt">Testado antes de chegar até você.</h2><h2 lang="en">Tested before it reaches you.</h2><h2 lang="es">Probado antes de llegar a usted.</h2>
+      <p lang="pt">Cada versão passa por testes automáticos e por sessões reais com a IA, do jeito que um aluno usaria. O que os testes encontram vira correção, e a correção vira teste.</p>
+      <p lang="en">Every version goes through automated tests and real sessions with the AI, the way a student would use it. What the tests find becomes a fix, and the fix becomes a test.</p>
+      <p lang="es">Cada versión pasa por pruebas automáticas y por sesiones reales con la IA, como la usaría un estudiante. Lo que las pruebas encuentran se vuelve corrección, y la corrección se vuelve prueba.</p>
+    </div>
+    <div class="proof">
+      <div class="proof-card"><span class="big">129</span>
+        <h3 lang="pt">testes automáticos</h3><h3 lang="en">automated tests</h3><h3 lang="es">pruebas automáticas</h3>
+        <p lang="pt">Rodam a cada mudança, em Python 3.10 e 3.12. O cálculo amostral é comparado com valores publicados: 385 para uma proporção, 64 por grupo para d = 0,5, 85 para r = 0,3.</p><p lang="en">They run on every change, on Python 3.10 and 3.12. The sample size calculator is compared with published values: 385 for a proportion, 64 per group for d = 0.5, 85 for r = 0.3.</p><p lang="es">Corren en cada cambio, en Python 3.10 y 3.12. El cálculo de muestra se compara con valores publicados: 385 para una proporción, 64 por grupo para d = 0,5, 85 para r = 0,3.</p></div>
+      <div class="proof-card"><span class="big">2</span>
+        <h3 lang="pt">estudos de ponta a ponta</h3><h3 lang="en">end-to-end studies</h3><h3 lang="es">estudios de punta a punta</h3>
+        <p lang="pt">Sessões reais do Claude Code, numa pasta vazia: uma coorte quantitativa até o plano congelado e um desvio pedido pelo CEP, e um estudo qualitativo com entrevistas até o TCLE. Os arquivos gerados foram reconferidos por fora.</p><p lang="en">Real Claude Code sessions in an empty folder: a quantitative cohort up to the frozen plan and a deviation requested by the ethics committee, and a qualitative interview study up to the consent form. The generated files were checked again independently.</p><p lang="es">Sesiones reales de Claude Code en una carpeta vacía: una cohorte cuantitativa hasta el plan congelado y un desvío pedido por el comité de ética, y un estudio cualitativo con entrevistas hasta el consentimiento. Los archivos generados se verificaron de nuevo por fuera.</p></div>
+      <div class="proof-card"><span class="big">0</span>
+        <h3 lang="pt">erros no projeto de exemplo</h3><h3 lang="en">errors in the example project</h3><h3 lang="es">errores en el proyecto de ejemplo</h3>
+        <p lang="pt">Um projeto completo passa por todos os validadores, do problema ao plano congelado, a cada mudança no código.</p><p lang="en">A complete project passes every validator, from the problem to the frozen plan, on every code change.</p><p lang="es">Un proyecto completo pasa por todos los validadores, del problema al plan congelado, en cada cambio del código.</p></div>
+      <div class="proof-card"><span class="big">2</span>
+        <h3 lang="pt">assistentes de IA</h3><h3 lang="en">AI assistants</h3><h3 lang="es">asistentes de IA</h3>
+        <p lang="pt">Instalado pelo marketplace no Claude Code. No Antigravity, o plugin passa na validação estrita e as 8 skills são carregadas. O site é testado em três idiomas, tema claro e escuro, e no celular.</p><p lang="en">Installed from the marketplace in Claude Code. In Antigravity, the plugin passes strict validation and all 8 skills load. The site is tested in three languages, light and dark theme, and on phones.</p><p lang="es">Instalado desde el marketplace en Claude Code. En Antigravity, el plugin pasa la validación estricta y se cargan las 8 skills. El sitio se prueba en tres idiomas, tema claro y oscuro, y en el celular.</p></div>
+    </div>
+    <div class="proof-more">
+      <div class="fixed"><h3 lang="pt">Encontrado pelos testes e corrigido</h3><h3 lang="en">Found by the tests and fixed</h3><h3 lang="es">Encontrado por las pruebas y corregido</h3>
+        <ul>
+          <li><span lang="pt">Projeto recém-criado reprovado por engano</span><span lang="en">A freshly created project wrongly failed</span><span lang="es">Proyecto recién creado reprobado por error</span><small>0.2.1</small></li>
+          <li><span lang="pt">Faltava o cálculo com conglomerados (correlação intraclasse) e o ajuste pela linha de base</span><span lang="en">Cluster calculation (intraclass correlation) and baseline adjustment were missing</span><span lang="es">Faltaba el cálculo con conglomerados (correlación intraclase) y el ajuste por la línea de base</span><small>0.2.1</small></li>
+          <li><span lang="pt">O marketplace dos plugins LaBiOmicS não listava este plugin</span><span lang="en">The LaBiOmicS plugin marketplace did not list this plugin</span><span lang="es">El marketplace de los plugins LaBiOmicS no listaba este plugin</span><small>0.2.1</small></li>
+          <li><span lang="pt">Manifesto reprovado na validação estrita do Antigravity</span><span lang="en">Manifest failed Antigravity's strict validation</span><span lang="es">Manifiesto reprobado en la validación estricta de Antigravity</span><small>0.2.2</small></li>
+          <li><span lang="pt">A skill de coleta não trazia as opções do cálculo amostral</span><span lang="en">The data collection skill lacked the sample size options</span><span lang="es">La skill de recolección no traía las opciones del cálculo de muestra</span><small>0.2.2</small></li>
+          <li><span lang="pt">Site rolando para o lado no celular</span><span lang="en">Site scrolling sideways on phones</span><span lang="es">Sitio desplazándose hacia el lado en el celular</span><small>0.2.2</small></li>
+        </ul></div>
+      <div class="todo"><h3 lang="pt">Ainda não testado</h3><h3 lang="en">Not tested yet</h3><h3 lang="es">Aún no probado</h3>
+        <ul>
+          <li><span lang="pt">Antigravity rodando os scripts sem janela</span><span lang="en">Antigravity running the scripts headless</span><span lang="es">Antigravity ejecutando los scripts sin ventana</span></li>
+          <li><span lang="pt">Windows e macOS (os testes rodam em Linux)</span><span lang="en">Windows and macOS (tests run on Linux)</span><span lang="es">Windows y macOS (las pruebas corren en Linux)</span></li>
+          <li><span lang="pt">A qualidade do texto que a IA escreve: confira com o orientador</span><span lang="en">The quality of the text the AI writes: check it with your supervisor</span><span lang="es">La calidad del texto que escribe la IA: revísela con su director</span></li>
+        </ul></div>
+    </div>
+    <p class="proof-note" lang="pt">Os testes conferem estrutura e coerência, não o mérito científico. Como cada teste foi feito está no <a href="https://github.com/LaBiOmicS/metodologia-cientifica#testes-e-validação">README</a>, e cada correção no <a href="https://github.com/LaBiOmicS/metodologia-cientifica/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
+    <p class="proof-note" lang="en">The tests check structure and consistency, not scientific merit. How each test was done is in the <a href="https://github.com/LaBiOmicS/metodologia-cientifica/blob/main/README.en.md#testing-and-validation">README</a>, and every fix in the <a href="https://github.com/LaBiOmicS/metodologia-cientifica/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
+    <p class="proof-note" lang="es">Las pruebas verifican estructura y coherencia, no el mérito científico. Cómo se hizo cada prueba está en el <a href="https://github.com/LaBiOmicS/metodologia-cientifica/blob/main/README.es.md#pruebas-y-validación">README</a>, y cada corrección en el <a href="https://github.com/LaBiOmicS/metodologia-cientifica/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
+  </div>
+</section>
+
 <!-- ================================================================ FAQ -->
-<section id="faq" class="alt">
+<section id="faq">
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow"><span lang="pt">Dúvidas</span><span lang="en">FAQ</span><span lang="es">Preguntas</span></div>
@@ -1047,7 +1115,7 @@ claude plugin update metodologia-cientifica@labiomics</pre></div>
 </section>
 
 <!-- ================================================================ ADVANCED -->
-<section id="instalar">
+<section id="instalar" class="alt">
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow"><span lang="pt">Avançado</span><span lang="en">Advanced</span><span lang="es">Avanzado</span></div>
@@ -1081,7 +1149,7 @@ uv run scripts/exportar_preregistro.py my-project/ --modelo osf</pre></div></div
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow"><span lang="pt">Uso responsável</span><span lang="en">Responsible use</span><span lang="es">Uso responsable</span></div>

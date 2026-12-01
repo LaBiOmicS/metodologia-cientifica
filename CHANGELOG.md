@@ -3,6 +3,13 @@
 Todas as mudanças relevantes deste plugin. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e as versões seguem o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Adicionado
+- Site: seção "Testes" (com link no menu), com os números da bateria, o que os testes encontraram e foi corrigido, e o
+  que ainda não foi testado.
+- Teste que reprova se o número de testes citado no site e nos READMEs divergir da contagem real.
+
 ## [0.2.2] — 2026-12-01
 
 Correções da bateria completa de testes (Antigravity, site, segundo teste de ponta a ponta) e documentação dos testes.
