@@ -14,8 +14,9 @@
 > every decision with your supervisor. It **does not replace** the supervisor or the examining board.
 
 Plugin for **Claude Code** and **Antigravity (`agy`)** that works as a **scientific methodology specialist**. It takes
-a research project from the topic to the study design and checks, **with a script**, that the project holds together:
-each objective with its variables, each variable with its instrument, each hypothesis with its analysis.
+a research project from the topic to the frozen plan (design, sample, analysis, ethics and pre-registration) and
+checks, **with a script**, that the project holds together: each objective with its variables, each variable with its
+instrument, each hypothesis with its analysis, each sample with its calculation.
 
 The plugin is built around the **alignment matrix** (*matriz de amarração*, `matriz.yaml`):
 
@@ -62,6 +63,10 @@ Part of the LaBiOmicS/UMC plugin line, with
 | `iniciar-projeto` | Creates the project structure and `projeto.yaml` (area, level, citation standard, language) in six questions. | `validar_projeto.py` reports no errors |
 | `delimitar-problema` | Topic → scope → problem → structured question → justification → general and specific objectives → hypotheses. | `validar_matriz.py --fase problema` reports no errors and the user approves |
 | `escolher-desenho` | Research classification, comparison of 2 or 3 designs from the catalogue, operationalized variables, threats to validity with mitigation, reporting guideline. | `validar_projeto.py --exigir-desenho` and `validar_matriz.py --fase desenho` report no errors and the user approves |
+| `planejar-coleta` | Population, eligibility criteria, sampling technique, sample size (calculated by `calc_amostra.py` or by saturation), instruments with validity evidence and procedures. | `validar_matriz.py --fase coleta` reports no errors (the calculation is redone) and the user approves |
+| `planejar-analise` | One analysis per objective and hypothesis; statistical plan (alpha, multiplicity, missing data, sensitivity, effect size) or qualitative plan (method, coding, rigour criteria); integration in mixed methods. | `validar_matriz.py --fase analise` reports no errors and the user approves |
+| `etica-e-dados` | Research ethics committee (CEP), animal ethics committee (CEUA) or exemption with a legal basis; risks; informed consent (TCLE) and assent (TALE) from templates; LGPD; data management plan; clinical trial registration. | `validar_etica.py` reports no errors and the user approves |
+| `pre-registrar` | Freezes the plan with a SHA-256 hash, drafts the registration for OSF, AsPredicted, PROSPERO or ReBEC and later checks that every change was logged as a deviation. | explicit approval; `congelar.py --verificar` reports no errors |
 
 The assistant acts as a **co-supervisor**: it asks one thing at a time, proposes alternatives with pros and cons, points
 out inconsistencies (a causal question with a cross-sectional design, an objective that is really a task, a hypothesis
@@ -76,8 +81,20 @@ warnings go to the project's log.
   hypothesis without a null hypothesis or falsification criterion, a hypothesis not linked to any objective.
 - **Design:** an objective without variables, a variable without an operational definition or with an invalid role or
   scale, a confirmatory hypothesis without a dependent or independent variable, a variable nobody uses.
-- **Data collection:** a variable without an instrument, a scale or questionnaire without validity evidence.
-- **Analysis:** an objective or confirmatory hypothesis that no analysis answers.
+- **Data collection:** a sample without a population, inclusion criterion, sampling technique or sample-size method; an
+  `n` smaller than the one recalculated from the recorded parameters; a calculation without attrition or, for cluster
+  samples, without a design effect; saturation without a criterion; a variable without an instrument; a scale without
+  validity evidence; an instrument without a procedure.
+- **Analysis:** an objective or confirmatory hypothesis without an analysis; a confirmatory analysis without an effect
+  size; several confirmatory tests without multiplicity control; a plan without a missing-data strategy or without
+  sensitivity analysis; a confirmatory hypothesis without a sample-size calculation; a qualitative plan without a named
+  method, coding, rigour criteria or reflexivity; a mixed-methods study without a point of integration.
+- **Ethics:** research with human participants without CEP review or an exemption with a legal basis; animals without
+  CEUA; "no risk"; minors without assent (TALE); a consent form (TCLE) missing the elements of Res. 466/2012; personal
+  data without an LGPD legal basis or without pseudonymization; data kept for less than 5 years; a clinical trial
+  without registration.
+- **Pre-registration:** a change to the frozen plan without a matching line in `registro/desvios.log`; an edited frozen
+  copy; a confirmatory hypothesis changed after the freeze.
 - **Consistency with the approach:** a confirmatory hypothesis in qualitative research, quantitative research without
   hypotheses, a design whose usual approach differs from the declared one, typical threats of the design left
   untreated.
@@ -95,7 +112,17 @@ flowchart LR
     VP -->|ok| D["3 · escolher-desenho<br/>classification, design,<br/>variables, threats,<br/>reporting guideline"]
     D --> VD{"validar_projeto +<br/>validar_matriz<br/>--fase desenho"}
     VD -->|gaps| D
-    VD -->|ok| N["Next phases<br/>(v0.2: collection, analysis,<br/>ethics, pre-registration)"]
+    VD -->|ok| C["4 · planejar-coleta<br/>sample, calculation,<br/>instruments"]
+    C --> VC{"validar_matriz<br/>--fase coleta"}
+    VC -->|gaps| C
+    VC -->|ok| A["5 · planejar-analise<br/>statistical or<br/>qualitative plan"]
+    A --> VA{"validar_matriz<br/>--fase analise"}
+    VA -->|gaps| A
+    VA -->|ok| E["6 · etica-e-dados<br/>CEP, consent, LGPD,<br/>data management"]
+    E --> VE{"validar_etica"}
+    VE -->|gaps| E
+    VE -->|ok| R["7 · pre-registrar<br/>freeze with hash,<br/>OSF, PROSPERO, ReBEC"]
+    R --> N["Next phases<br/>(review, execution,<br/>writing, examining board)"]
 ```
 
 The validators, the catalogue and the project state are deterministic programs covered by tests: the same matrix always
@@ -148,6 +175,10 @@ Ask in plain language, in the project folder (Portuguese or English):
 - "Which study design answers my question? Compare the alternatives"
 - "How do I classify my research by objectives and procedures?"
 - "Check whether my alignment matrix holds together"
+- "How many participants do I need? I want to detect a relative risk of 1.5"
+- "Which statistical test answers my hypothesis?"
+- "Do I need ethics committee approval? Help me with the consent form"
+- "I want to pre-register on OSF before collecting data"
 - "Where am I in the project and what comes next?"
 
 In Claude Code, when a session opens inside a project, a hook tells the assistant the current phase and the pending
@@ -162,7 +193,19 @@ uv run scripts/validar_projeto.py my-project/ --exigir-desenho
 uv run scripts/catalogo.py listar --abordagem qualitativa
 uv run scripts/catalogo.py mostrar coorte-prospectiva
 uv run scripts/catalogo.py vocab procedimentos
+uv run scripts/calc_amostra.py duas-proporcoes --p1 0.08 --rr 1.8 --perdas 0.2 --deff 1.5
+uv run scripts/calc_amostra.py duas-medias --d 0.5 --poder 0.9 --formato yaml   # block for the matrix
+uv run scripts/validar_etica.py my-project/
+uv run scripts/congelar.py my-project/ --aprovado-por "Researcher and supervisor"
+uv run scripts/congelar.py my-project/ --verificar                    # deviations since the freeze
+uv run scripts/exportar_preregistro.py my-project/ --modelo osf
 ```
+
+`calc_amostra.py` uses only the standard library and covers estimating a proportion or a mean (with finite population
+correction), comparing two proportions (by p2, relative risk or odds ratio, Fleiss formula), comparing two means
+(difference and standard deviation or Cohen's d, with the Guenther correction) and correlation (Fisher's z), with
+attrition, design effect and unequal group sizes. The output includes a ready-to-use sentence for the methods chapter
+and the command that reproduces the calculation.
 
 | Option | Use |
 |---|---|
@@ -180,14 +223,17 @@ Exit code: `0` approved, `1` errors found, `2` missing file or invalid YAML.
 | File | Content | Phase |
 |---|---|---|
 | `projeto.yaml` | Title, area, level, citation standard, language, institution, deadline. | iniciar-projeto |
-| `matriz.yaml` | Alignment matrix: problem → question → objectives → hypotheses → variables → collection → analysis. | all |
+| `matriz.yaml` | Alignment matrix: problem → question → objectives → hypotheses → variables → sample and collection → analysis and plans. | all |
 | `desenho.yaml` | Classification, chosen design and discarded alternatives, threats to validity with mitigation, reporting guideline, accepted limitations. | escolher-desenho |
 | `registro/diario.md` | Methodological decisions, with the reason and the alternatives. | all |
-| `registro/desvios.log` | Deviations from the approved plan. | after pre-registration |
-| `planejamento/`, `fontes/`, `dados/`, `analise/`, `texto/` | Folders for the next phases. | — |
+| `planejamento/etica/` | `etica.yaml`, drafts of the consent form (TCLE), assent form (TALE) and data management plan. | etica-e-dados |
+| `pre-registro/` | `matriz-congelada.yaml`, `congelamento.yaml` (hashes, approval, public registration) and pre-registration drafts. | pre-registrar |
+| `registro/desvios.log` | Deviations from the frozen plan, one item per line. | after pre-registration |
+| `fontes/`, `dados/`, `analise/`, `texto/` | Folders for the next phases. | — |
 
 A complete example project (a cohort on screen time and depressive symptoms in adolescents) is in
-`exemplos/coorte-tela-adolescentes/` and passes every phase.
+`exemplos/coorte-tela-adolescentes/` and passes every phase, from the problem to the frozen plan, with a sample-size
+calculation, analysis plan, consent and assent forms, data management plan and an OSF pre-registration draft.
 
 ## Methodological catalogue
 
@@ -196,10 +242,12 @@ The assistant does not pick designs from memory: they come from `catalogo/`, in 
 | File | Content |
 |---|---|
 | `desenhos/*.yaml` | 14 designs: randomized controlled trial, quasi-experiment, cohort, case-control, cross-sectional, survey, case study, qualitative interview study, grounded theory, action research, design science, computational experiment, systematic review, sequential mixed methods. |
-| `classificacao.yaml` | Nature, approach, objectives and procedures; validity types; variable roles and scales; question structures; hypothesis types. |
+| `classificacao.yaml` | Nature, approach, objectives and procedures; validity types; variable roles and scales; question structures; hypothesis types; sampling techniques; methods for sample size, multiplicity and missing data; qualitative analysis methods; rigour criteria. |
 | `verbos-objetivos.yaml` | Verbs by level of the revised Bloom taxonomy and vague verbs, with the alternative. |
 | `diretrizes/indice.yaml` | 12 reporting guidelines (CONSORT, TREND, STROBE, CROSS, CHERRIES, COREQ, SRQR, GRAMMS, PRISMA, PRISMA-ScR, ACM SIGSOFT, CARE). |
 | `perfis/geral.yaml` | Search databases, standards (ABNT, APA, Vancouver) and Brazilian ethics requirements. |
+| `etica/brasil.yaml` | Paraphrases of the Brazilian rules: committees, exemption grounds under Res. 510/2016, risk levels, forms of consent, vulnerable groups, elements of the consent form (TCLE), LGPD legal bases, minimum retention period. |
+| `pre-registro/*.yaml` | OSF, AsPredicted, PROSPERO and ReBEC templates: the questions (paraphrased) and where each answer comes from in the project files. |
 
 ### How it was built
 
@@ -239,9 +287,16 @@ Leiverkus, MIT), but was written from scratch, with a general scope and a focus 
 
 ## Limitations
 
-- v0.1 covers research design up to the choice of the study design. Data collection, analysis, ethics and
-  pre-registration have no skill of their own yet: the assistant says so and leads the step by hand, validating the
-  matrix with `--fase coleta` and `--fase analise`.
+- v0.2 covers planning up to the frozen plan. Literature review, execution, writing and the examining board have no
+  skill of their own yet.
+- The sample-size calculation covers the most common cases, using the normal approximation. For ANOVA, multiple
+  regression, survival or multilevel models, use G*Power or an equivalent and declare `calculo: {tipo: externo}`; the
+  validator does not recheck it.
+- The ethics plan is checked for consistency; it **does not replace the opinion** of the CEP or the CEUA. The rules
+  are paraphrased in the catalogue; check the official text and the consent form template required by your
+  institution.
+- The pre-registration templates are paraphrases of the forms; the plugin drafts the registration but submits
+  nothing.
 - The validator checks **structure and consistency**, not merit: a complete matrix can still hold a weak design. The
   judgement stays with the researcher, the supervisor and the examining board.
 - Only the `geral` profile exists; area profiles (health, social sciences and humanities, exact sciences and
@@ -253,8 +308,8 @@ Leiverkus, MIT), but was written from scratch, with a general scope and a focus 
 
 | Version | Delivery |
 |---|---|
-| v0.1 | Design core: `orientar`, `iniciar-projeto`, `delimitar-problema`, `escolher-desenho`, matrix and validators, catalogue with 14 designs. |
-| v0.2 | `planejar-coleta` (with sample size), `planejar-analise`, `etica-e-dados` (Brazilian ethics committees, consent, LGPD, data management plan), `pre-registrar` (OSF, PROSPERO, ReBEC). |
+| v0.1 ✓ | Design core: `orientar`, `iniciar-projeto`, `delimitar-problema`, `escolher-desenho`, matrix and validators, catalogue with 14 designs. |
+| v0.2 ✓ | `planejar-coleta` (with sample size), `planejar-analise`, `etica-e-dados` (Brazilian ethics committees, consent, LGPD, data management plan), `pre-registrar` (OSF, PROSPERO, ReBEC). |
 | v0.3 | `revisao-de-literatura` with a PRISMA protocol, double screening with kappa, risk of bias and flow diagram. |
 | v0.4 | `executar`, `redigir` (ABNT, Quarto), `auditar` and a simulated examining board. |
 | v0.5 | Area profiles, guideline checklists, pressure tests for the skills. |
@@ -275,10 +330,12 @@ Layout:
 .claude-plugin/          manifests (Claude Code) and the labiomics marketplace
 plugin.json              manifest (Antigravity)
 rules/AGENTS.md          assistant rules
-skills/                  orientar, iniciar-projeto, delimitar-problema, escolher-desenho
-scripts/                 validators, state and catalogue (PyYAML)
-catalogo/                designs, classification, verbs, guidelines, profiles
+skills/                  orientar, iniciar-projeto, delimitar-problema, escolher-desenho,
+                         planejar-coleta, planejar-analise, etica-e-dados, pre-registrar
+scripts/                 validators, state, catalogue, sample size, freezing and pre-registration
+catalogo/                designs, classification, verbs, guidelines, profiles, ethics, pre-registration templates
 templates/projeto/       project template
+templates/documentos/    consent (TCLE), assent (TALE) and data management plan templates
 exemplos/                complete example project
 hooks/                   session-start hook (Claude Code)
 docs/                    architecture and roadmap
@@ -294,8 +351,8 @@ If you use `metodologia-cientifica` in your research, please cite it as:
 ```bibtex
 @software{metodologia_cientifica,
   author  = {{LaBiOmicS -- Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes}},
-  title   = {{metodologia-cientifica}: AI-assisted scientific methodology, from research problem to study design},
-  version = {0.1.0},
+  title   = {{metodologia-cientifica}: AI-assisted scientific methodology, from research problem to a preregistered study plan},
+  version = {0.2.0},
   year    = {2026},
   url     = {https://github.com/LaBiOmicS/metodologia-cientifica}
 }

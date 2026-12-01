@@ -41,7 +41,51 @@ variaveis: []
 #    definicao_operacional: ""
 #    coleta: []               # preenchido na fase de coleta
 
-# --- fase: coleta (v0.2) ---
+# --- fase: coleta (skill planejar-coleta) ---
+amostra:
+  populacao: ""              # população-alvo e população acessível
+  elegibilidade:
+    inclusao: []
+    exclusao: []
+  amostragem:
+    tipo: ""                 # ver: catalogo.py vocab tipos_amostragem
+    descricao: ""
+  tamanho:
+    metodo: ""               # calculo | saturacao | censo | viabilidade | corpus
+    n: null
+    calculo: {}              # gere com: calc_amostra.py <tipo> ... --formato yaml (ou tipo: externo)
+    comando: ""
+    criterio_saturacao: ""   # só em saturação
+    justificativa: ""        # de onde vieram os parâmetros
+  recrutamento: ""
 coleta: []
-# --- fase: analise (v0.2) ---
+#  - id: C1
+#    tecnica: questionario    # questionario | escala | entrevista | grupo-focal | observacao | prontuario | base-secundaria | experimento…
+#    instrumento: ""
+#    evidencia_validade: ""
+#    procedimento: ""         # quem aplica, quando, onde, como
+
+# --- fase: analise (skill planejar-analise) ---
 analise: []
+#  - id: A1
+#    tecnica: ""
+#    responde_a: []           # OE e H
+#    variaveis: []
+#    confirmatoria: false     # true só para hipótese confirmatória
+#    tamanho_efeito: ""       # obrigatório se confirmatoria: true
+#    pressupostos: ""
+plano_analise: {}             # quantitativa e mista
+#  software: ""
+#  alfa: 0.05
+#  multiplicidade: {metodo: "", justificativa: ""}     # catalogo.py vocab metodos_multiplicidade
+#  dados_faltantes: {estrategia: "", justificativa: ""} # catalogo.py vocab estrategias_dados_faltantes
+#  sensibilidade: []
+#  outliers: ""
+#  exploratorias: ""
+plano_qualitativo: {}         # qualitativa e mista
+#  metodo: ""                 # catalogo.py vocab analises_qualitativas
+#  codificacao: ""
+#  criterios_rigor: {credibilidade: "", transferibilidade: "", dependabilidade: "", confirmabilidade: ""}
+#  reflexividade: ""
+#  software: ""
+integracao: ""                # métodos mistos: como e quando os dados se integram

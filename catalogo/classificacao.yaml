@@ -80,3 +80,68 @@ tipos_hipotese:
   confirmatoria: Pré-especificada, com critério de falsificação; testada na análise confirmatória.
   exploratoria: Levantada para investigação; os resultados são geradores de hipótese.
   pressuposto: Proposição orientadora de pesquisa qualitativa; não é testada estatisticamente.
+
+# --- v0.2: coleta e análise ------------------------------------------------
+
+# Técnicas de amostragem (Cochran, 1977; Bolfarine & Bussab, 2005; Patton, 2015).
+# 'probabilistica: true' permite inferência para a população por desenho.
+tipos_amostragem:
+  aleatoria-simples: {probabilistica: true, uso: "Cada elemento da população tem a mesma chance de ser sorteado."}
+  sistematica: {probabilistica: true, uso: "Sorteia o primeiro elemento e segue um intervalo fixo numa lista ordenada."}
+  estratificada: {probabilistica: true, uso: "Sorteio dentro de estratos (sexo, região…); exige o tamanho de cada estrato."}
+  conglomerados: {probabilistica: true, uso: "Sorteia grupos (escolas, unidades de saúde) e estuda os elementos deles; exige efeito de desenho."}
+  multiestagio: {probabilistica: true, uso: "Combina etapas de sorteio (conglomerados e, dentro deles, elementos)."}
+  censo: {probabilistica: true, uso: "Toda a população acessível é estudada."}
+  consecutiva: {probabilistica: false, uso: "Todos os elegíveis que chegam num período (comum em serviços de saúde)."}
+  conveniencia: {probabilistica: false, uso: "Os elementos disponíveis; não sustenta generalização estatística."}
+  quotas: {probabilistica: false, uso: "Conveniência com cotas que imitam a composição da população."}
+  intencional: {probabilistica: false, uso: "Escolha deliberada de casos ricos em informação (pesquisa qualitativa)."}
+  bola-de-neve: {probabilistica: false, uso: "Participantes indicam outros; útil para populações de difícil acesso."}
+  teorica: {probabilistica: false, uso: "Amostragem guiada pelas categorias emergentes (teoria fundamentada)."}
+  nao-se-aplica: {probabilistica: false, uso: "Sem participantes (experimento computacional, revisão, documentos); descreva o corpus."}
+
+# Como o tamanho da amostra foi definido.
+metodos_tamanho_amostra:
+  calculo: Cálculo amostral com parâmetros declarados (calc_amostra.py ou software equivalente).
+  saturacao: Saturação ou poder de informação (pesquisa qualitativa), com critério definido a priori.
+  censo: Toda a população acessível; informe o tamanho dela.
+  viabilidade: Amostra limitada pelo acesso ou pelo prazo; exige justificativa e o efeito mínimo detectável.
+  corpus: Conjunto de documentos, estudos ou dados definido por critérios (revisão, documental, computacional).
+
+# Controle da multiplicidade (erro tipo I com vários testes confirmatórios).
+metodos_multiplicidade:
+  bonferroni: α dividido pelo número de testes; conservador.
+  holm: Bonferroni sequencial; mais poder com o mesmo controle do erro familiar.
+  hochberg: Sequencial ascendente; supõe dependência positiva entre os testes.
+  fdr: Controle da taxa de falsas descobertas (Benjamini-Hochberg); para muitos testes.
+  hierarquica: Testes em ordem pré-definida; o seguinte só é testado se o anterior for significativo.
+  desfecho-primario-unico: Um único teste confirmatório; os demais são secundários e exploratórios.
+  nao-se-aplica: Há uma única hipótese confirmatória.
+
+# Tratamento de dados faltantes (Little & Rubin, 2019).
+estrategias_dados_faltantes:
+  casos-completos: Análise só com casos completos; válida se os dados faltam completamente ao acaso (MCAR).
+  imputacao-multipla: Imputação múltipla por equações encadeadas; supõe falta ao acaso (MAR).
+  maxima-verossimilhanca: Máxima verossimilhança com informação completa (modelos mistos, SEM).
+  ponderacao: Ponderação pelo inverso da probabilidade de resposta ou de permanência.
+  ultima-observacao: Última observação levada adiante; desaconselhada, use só como sensibilidade.
+  nao-se-aplica: Não há dados faltantes possíveis (simulação, corpus fechado).
+
+# Métodos de análise qualitativa.
+analises_qualitativas:
+  analise-tematica-reflexiva: Braun & Clarke; temas construídos ativamente pelo pesquisador.
+  analise-de-conteudo-bardin: Pré-análise, exploração do material, tratamento e inferência.
+  analise-de-conteudo-qualitativa: Mayring, Schreier ou Hsieh & Shannon (convencional, dirigida, somativa).
+  teoria-fundamentada: Codificação aberta, axial (ou focalizada) e seletiva, com comparação constante.
+  analise-fenomenologica: Fenomenologia descritiva (Giorgi) ou interpretativa (IPA).
+  analise-do-discurso: Discurso como prática social (Fairclough, Orlandi…).
+  analise-narrativa: Estrutura e sentido das histórias contadas.
+  analise-documental: Análise de documentos com categorias definidas.
+  framework: Matriz de casos por temas (Ritchie & Spencer).
+
+# Critérios de rigor qualitativo (Lincoln & Guba, 1985) e estratégias típicas.
+criterios_rigor:
+  credibilidade: Triangulação, verificação com participantes, debriefing com pares, imersão prolongada.
+  transferibilidade: Descrição densa do contexto e dos participantes.
+  dependabilidade: Trilha de auditoria; registro das decisões de análise.
+  confirmabilidade: Reflexividade declarada; diário de campo; codificação por mais de um pesquisador.

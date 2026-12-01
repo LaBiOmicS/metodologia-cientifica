@@ -9,8 +9,13 @@ A validação é cumulativa por fase:
 
   problema  problema, pergunta estruturada, objetivos e hipóteses
   desenho   + variáveis operacionalizadas ligadas a objetivos e hipóteses
-  coleta    + cada variável ligada a uma técnica/instrumento de coleta
-  analise   + cada objetivo e hipótese confirmatória coberto por uma análise
+  coleta    + amostra (população, elegibilidade, amostragem, tamanho justificado
+              e, se calculado, reconferido com calc_amostra.py) e cada variável
+              ligada a uma técnica/instrumento de coleta
+  analise   + cada objetivo e hipótese confirmatória coberto por uma análise;
+              plano estatístico (alfa, multiplicidade, dados faltantes,
+              sensibilidade, tamanho de efeito) e/ou plano qualitativo
+              (método, codificação, critérios de rigor); integração nos mistos
 
 Direção canônica dos vínculos (cada vínculo é declarado em um só lugar):
 
@@ -31,6 +36,7 @@ import re
 import sys
 from pathlib import Path
 
+import calc_amostra
 from _nucleo import Catalogo, ErroArquivo, Relatorio, carregar_yaml, como_lista, texto
 
 FASES = ("problema", "desenho", "coleta", "analise")
@@ -256,6 +262,7 @@ class ValidadorMatriz:
     # ------------------------------------------------------------------ #
     def _fase_coleta(self) -> None:
         r = self.rel
+        self._amostra()
         coleta = self.itens["coleta"]
         if not coleta:
             r.erro("C-SEM-COLETA", "coleta", "Defina as técnicas e instrumentos de coleta.")
@@ -267,6 +274,8 @@ class ValidadorMatriz:
                 r.erro("C-SEM-INSTRUMENTO", iid, "Falta 'instrumento' (nome do questionário, roteiro, protocolo, fonte de dados).")
             if tecnica in TECNICAS_COM_INSTRUMENTO_PSICOMETRICO and not texto(c.get("evidencia_validade")):
                 r.aviso("C-SEM-VALIDADE", iid, "Instrumento de medida sem 'evidencia_validade' (validação, adaptação transcultural, confiabilidade).")
+            if not texto(c.get("procedimento")):
+                r.aviso("C-SEM-PROCEDIMENTO", iid, "Descreva o 'procedimento' de aplicação: quem aplica, quando, onde e como (treinamento, pré-teste, registro).")
         usadas = set()
         for iid, v in self.itens["variaveis"].items():
             cs = como_lista(v.get("coleta"))
@@ -276,6 +285,99 @@ class ValidadorMatriz:
         for iid in coleta:
             if iid not in usadas:
                 r.aviso("C-ORFA", iid, "Técnica de coleta não usada por nenhuma variável.")
+
+
+    # ------------------------------------------------------------------ #
+    def _hipoteses_confirmatorias(self) -> list[str]:
+        return [i for i, h in self.itens["hipoteses"].items() if texto(h.get("tipo")) == "confirmatoria"]
+
+    def _amostra(self) -> None:
+        r = self.rel
+        am = self.m.get("amostra")
+        if not isinstance(am, dict) or not am:
+            r.erro("C-SEM-AMOSTRA", "amostra", "Defina a amostra: população, critérios de elegibilidade, técnica de amostragem e tamanho justificado.")
+            return
+        if not texto(am.get("populacao")):
+            r.erro("C-SEM-POPULACAO", "amostra.populacao", "Descreva a população-alvo e a população acessível (onde, quando, quem).")
+        eleg = am.get("elegibilidade") if isinstance(am.get("elegibilidade"), dict) else {}
+        if not [x for x in como_lista(eleg.get("inclusao")) if texto(str(x))]:
+            r.erro("C-SEM-INCLUSAO", "amostra.elegibilidade.inclusao", "Liste os critérios de inclusão.")
+        if not [x for x in como_lista(eleg.get("exclusao")) if texto(str(x))]:
+            r.aviso("C-SEM-EXCLUSAO", "amostra.elegibilidade.exclusao", "Nenhum critério de exclusão. Se não há, escreva por quê (exclusão não é o contrário da inclusão).")
+
+        tipos_am = self.cat.classificacao.get("tipos_amostragem") or {}
+        amg = am.get("amostragem") if isinstance(am.get("amostragem"), dict) else {}
+        tipo_am = texto(amg.get("tipo"))
+        if tipo_am not in tipos_am:
+            r.erro("C-AMOSTRAGEM-TIPO", "amostra.amostragem.tipo", f"Técnica de amostragem '{tipo_am}' inválida. Use uma de: {', '.join(tipos_am)}.")
+        elif not texto(amg.get("descricao")):
+            r.aviso("C-AMOSTRAGEM-SEM-DESCRICAO", "amostra.amostragem.descricao", "Descreva como a amostragem será feita na prática (lista usada, sorteio, estratos, recrutamento).")
+        probabilistica = bool((tipos_am.get(tipo_am) or {}).get("probabilistica"))
+
+        tam = am.get("tamanho") if isinstance(am.get("tamanho"), dict) else {}
+        metodos = self.cat.vocab("metodos_tamanho_amostra")
+        metodo = texto(tam.get("metodo"))
+        if metodo not in metodos:
+            r.erro("C-TAMANHO-METODO", "amostra.tamanho.metodo", f"Informe como o tamanho foi definido: {', '.join(sorted(metodos))}.")
+            return
+        n = tam.get("n")
+        n_ok = isinstance(n, int) and not isinstance(n, bool) and n > 0
+        local = "amostra.tamanho"
+        if metodo in ("calculo", "censo", "viabilidade") and not n_ok:
+            r.erro("C-SEM-N", f"{local}.n", "Informe o tamanho da amostra 'n' (inteiro positivo).")
+        confirmatorias = self._hipoteses_confirmatorias()
+
+        if metodo == "calculo":
+            self._conferir_calculo(tam, n if n_ok else None, tipo_am)
+        elif metodo == "saturacao":
+            if not texto(tam.get("criterio_saturacao")):
+                r.erro("C-SATURACAO-SEM-CRITERIO", f"{local}.criterio_saturacao", "Defina a priori o critério de saturação ou de poder de informação (ex.: 2 entrevistas seguidas sem códigos novos após a 10ª).")
+            if not n_ok:
+                r.aviso("C-SATURACAO-SEM-ESTIMATIVA", f"{local}.n", "Informe um número estimado de participantes, para cronograma e orçamento, mesmo com critério de saturação.")
+        elif metodo == "viabilidade":
+            if not texto(tam.get("justificativa")):
+                r.erro("C-VIABILIDADE-SEM-JUSTIFICATIVA", f"{local}.justificativa", "Justifique o tamanho por viabilidade (acesso, prazo, população disponível).")
+            if confirmatorias:
+                r.aviso("C-VIABILIDADE-CONFIRMATORIA", local, "Hipótese confirmatória com amostra definida por viabilidade: calcule e informe o efeito mínimo detectável com esse n (calc_amostra.py), ou o estudo pode ficar sem poder.")
+        elif metodo == "censo" and not texto(tam.get("justificativa")):
+            r.aviso("C-CENSO-SEM-POPULACAO", f"{local}.justificativa", "Informe o tamanho da população acessível e como ela foi enumerada.")
+        elif metodo == "corpus" and not texto(tam.get("justificativa")):
+            r.erro("C-CORPUS-SEM-CRITERIO", f"{local}.justificativa", "Descreva os critérios que delimitam o corpus (fontes, período, filtros).")
+
+        # coerência com a abordagem
+        if self.abordagem == "quantitativa" and metodo == "saturacao":
+            r.aviso("C-QUANTI-COM-SATURACAO", local, "Saturação é critério qualitativo; em pesquisa quantitativa use cálculo amostral, censo ou viabilidade justificada.")
+        if self.abordagem == "qualitativa" and metodo == "calculo":
+            r.aviso("C-QUALI-COM-CALCULO", local, "Cálculo amostral em pesquisa qualitativa: o critério usual é saturação ou poder de informação.")
+        if confirmatorias and tipo_am in tipos_am and not probabilistica:
+            r.info("C-AMOSTRA-NAO-PROBABILISTICA", "amostra.amostragem.tipo", "Amostragem não probabilística com hipótese confirmatória: a generalização para a população é uma limitação a declarar.")
+
+    def _conferir_calculo(self, tam: dict, n: int | None, tipo_am: str) -> None:
+        r = self.rel
+        local = "amostra.tamanho.calculo"
+        calc = tam.get("calculo") if isinstance(tam.get("calculo"), dict) else {}
+        tipo = texto(calc.get("tipo"))
+        if not tipo:
+            r.erro("C-CALCULO-SEM-PARAMETROS", local, "Registre os parâmetros do cálculo (tipo, efeito esperado, alfa, poder, perdas). Gere com: calc_amostra.py <tipo> ... --formato yaml.")
+            return
+        if tipo == "externo":
+            if not texto(calc.get("software")) or not texto(calc.get("descricao")):
+                r.erro("C-CALCULO-EXTERNO-INCOMPLETO", local, "Cálculo feito fora do plugin: informe 'software' (ex.: G*Power 3.1) e 'descricao' (teste, efeito, alfa, poder, perdas).")
+            else:
+                r.info("C-CALCULO-EXTERNO", local, f"Cálculo feito em {texto(calc.get('software'))}; não foi reconferido pelo plugin.")
+            return
+        params = {k: v for k, v in calc.items() if k != "tipo"}
+        try:
+            res = calc_amostra.calcular(tipo, **params)
+        except (calc_amostra.ErroParametro, TypeError, ValueError) as e:
+            r.erro("C-CALCULO-INVALIDO", local, f"Não foi possível reconferir o cálculo: {e}.")
+            return
+        if n is not None and n < res["n_total"]:
+            r.erro("C-N-INSUFICIENTE", "amostra.tamanho.n", f"n = {n} é menor que o calculado com os parâmetros declarados ({res['n_total']}). Reveja os parâmetros ou o n.")
+        if not params.get("perdas"):
+            r.aviso("C-SEM-PERDAS", local, "Cálculo sem previsão de perdas ('perdas'). Estime recusas e perdas de seguimento (ex.: 0.1 a 0.2).")
+        if tipo_am in ("conglomerados", "multiestagio") and float(params.get("deff", 1) or 1) <= 1:
+            r.aviso("C-SEM-DEFF", local, "Amostragem por conglomerados sem efeito de desenho ('deff'). Use um valor da literatura (ex.: 1.5 a 2).")
 
     # ------------------------------------------------------------------ #
     def _fase_analise(self) -> None:
@@ -302,6 +404,92 @@ class ValidadorMatriz:
                 r.erro("A-H-SEM-ANALISE", iid, "Hipótese confirmatória sem análise pré-especificada.")
             elif texto(h.get("tipo")) == "exploratoria":
                 r.aviso("A-H-SEM-ANALISE", iid, "Hipótese exploratória sem análise associada.")
+        precisa_quanti = self.abordagem in ("quantitativa", "mista") or (self.abordagem is None and bool(self._hipoteses_confirmatorias()))
+        precisa_quali = self.abordagem in ("qualitativa", "mista")
+        if precisa_quanti:
+            self._plano_estatistico()
+        if precisa_quali:
+            self._plano_qualitativo()
+        if self.abordagem == "mista" and not texto(self.m.get("integracao")):
+            r.erro("A-SEM-INTEGRACAO", "integracao", "Métodos mistos sem ponto de integração: diga como e quando os dados quantitativos e qualitativos se combinam (construção, explicação, comparação, joint display).")
+
+    def _plano_estatistico(self) -> None:
+        r = self.rel
+        plano = self.m.get("plano_analise")
+        if not isinstance(plano, dict) or not plano:
+            r.erro("A-SEM-PLANO-ESTATISTICO", "plano_analise", "Defina o plano de análise estatística: alfa, multiplicidade, dados faltantes, sensibilidade e software.")
+            plano = {}
+        confirmatorias_h = self._hipoteses_confirmatorias()
+        analises = self.itens["analise"]
+        conf_a = {i: a for i, a in analises.items() if a.get("confirmatoria") is True}
+
+        if plano:
+            alfa = plano.get("alfa")
+            if not isinstance(alfa, (int, float)) or isinstance(alfa, bool) or not 0 < alfa < 0.5:
+                r.aviso("A-SEM-ALFA", "plano_analise.alfa", "Declare o nível de significância 'alfa' (ex.: 0.05) ou o critério de inferência usado.")
+            if not texto(plano.get("software")):
+                r.info("A-SEM-SOFTWARE", "plano_analise.software", "Informe o software e a versão (R 4.4, Python 3.12, Stata 18…).")
+
+            mult = plano.get("multiplicidade") if isinstance(plano.get("multiplicidade"), dict) else {}
+            met_mult = texto(mult.get("metodo"))
+            vocab_mult = self.cat.vocab("metodos_multiplicidade")
+            n_testes = max(len(confirmatorias_h), len(conf_a))
+            if met_mult and met_mult not in vocab_mult:
+                r.erro("A-MULTIPLICIDADE-INVALIDA", "plano_analise.multiplicidade.metodo", f"Método '{met_mult}' inválido. Use um de: {', '.join(sorted(vocab_mult))}.")
+            elif n_testes > 1 and met_mult in ("", "nao-se-aplica"):
+                r.erro("A-SEM-MULTIPLICIDADE", "plano_analise.multiplicidade", f"{n_testes} testes confirmatórios sem controle da multiplicidade (Holm, hierárquica, desfecho primário único…).")
+
+            df = plano.get("dados_faltantes") if isinstance(plano.get("dados_faltantes"), dict) else {}
+            estr = texto(df.get("estrategia"))
+            vocab_df = self.cat.vocab("estrategias_dados_faltantes")
+            if not estr:
+                r.erro("A-SEM-DADOS-FALTANTES", "plano_analise.dados_faltantes", f"Diga como os dados faltantes serão tratados: {', '.join(sorted(vocab_df))}.")
+            elif estr not in vocab_df:
+                r.erro("A-DADOS-FALTANTES-INVALIDO", "plano_analise.dados_faltantes.estrategia", f"Estratégia '{estr}' inválida. Use uma de: {', '.join(sorted(vocab_df))}.")
+            elif estr == "casos-completos" and not texto(df.get("justificativa")):
+                r.aviso("A-CASOS-COMPLETOS", "plano_analise.dados_faltantes", "Casos completos só é válido se os dados faltarem completamente ao acaso; justifique ou planeje imputação múltipla como sensibilidade.")
+            elif estr == "ultima-observacao":
+                r.aviso("A-LOCF", "plano_analise.dados_faltantes", "Última observação levada adiante gera viés; use imputação múltipla ou modelos mistos e deixe LOCF como sensibilidade.")
+
+            if (confirmatorias_h or conf_a) and not [x for x in como_lista(plano.get("sensibilidade")) if texto(str(x))]:
+                r.aviso("A-SEM-SENSIBILIDADE", "plano_analise.sensibilidade", "Nenhuma análise de sensibilidade. Liste ao menos uma (outra estratégia para faltantes, exclusão de casos, outro ajuste).")
+
+        for iid, a in conf_a.items():
+            if not texto(a.get("tamanho_efeito")):
+                r.erro("A-SEM-TAMANHO-EFEITO", iid, "Análise confirmatória sem medida de 'tamanho_efeito' (RR, OR, HR, diferença de médias, d…) com IC 95%.")
+            if not texto(a.get("pressupostos")):
+                r.info("A-SEM-PRESSUPOSTOS", iid, "Informe os pressupostos da técnica e como serão verificados.")
+            alvos_h = [x for x in como_lista(a.get("responde_a")) if x in self.itens["hipoteses"]]
+            if not any(x in confirmatorias_h for x in alvos_h):
+                r.aviso("A-CONFIRMATORIA-SEM-H", iid, "Análise marcada como confirmatória sem hipótese confirmatória em 'responde_a'.")
+        for h in confirmatorias_h:
+            cobrem = [a for a in analises.values() if h in como_lista(a.get("responde_a"))]
+            if cobrem and not any(a.get("confirmatoria") is True for a in cobrem):
+                r.aviso("A-H-CONFIRMATORIA-NAO-MARCADA", h, "A análise da hipótese confirmatória não está marcada com 'confirmatoria: true'.")
+
+        tam = (self.m.get("amostra") or {}).get("tamanho") if isinstance(self.m.get("amostra"), dict) else None
+        metodo = texto((tam or {}).get("metodo")) if isinstance(tam, dict) else ""
+        if confirmatorias_h and metodo and metodo not in ("calculo", "censo"):
+            r.aviso("A-CONFIRMATORIA-SEM-PODER", "amostra.tamanho", "Há hipótese confirmatória, mas o tamanho da amostra não foi calculado: o poder do teste é desconhecido.")
+
+    def _plano_qualitativo(self) -> None:
+        r = self.rel
+        pq = self.m.get("plano_qualitativo")
+        if not isinstance(pq, dict) or not pq:
+            r.erro("A-SEM-PLANO-QUALITATIVO", "plano_qualitativo", "Defina o plano de análise qualitativa: método, codificação e critérios de rigor.")
+            return
+        vocab = self.cat.vocab("analises_qualitativas")
+        metodo = texto(pq.get("metodo"))
+        if metodo not in vocab:
+            r.erro("A-QUALI-METODO", "plano_qualitativo.metodo", f"Nomeie o método de análise: {', '.join(sorted(vocab))}.")
+        if not texto(pq.get("codificacao")):
+            r.aviso("A-QUALI-SEM-CODIFICACAO", "plano_qualitativo.codificacao", "Descreva a codificação: quem codifica, indutiva ou dedutiva, livro de códigos, como as divergências são resolvidas.")
+        crit = pq.get("criterios_rigor") if isinstance(pq.get("criterios_rigor"), dict) else {}
+        faltando = [c for c in self.cat.vocab("criterios_rigor") if not texto(crit.get(c))]
+        if faltando:
+            r.aviso("A-QUALI-RIGOR", "plano_qualitativo.criterios_rigor", f"Estratégias de rigor não definidas para: {', '.join(sorted(faltando))}.")
+        if not texto(pq.get("reflexividade")):
+            r.aviso("A-QUALI-SEM-REFLEXIVIDADE", "plano_qualitativo.reflexividade", "Declare a posição do pesquisador e como a reflexividade será registrada (diário reflexivo).")
 
 
 # --------------------------------------------------------------------------- #

@@ -3,6 +3,55 @@
 Todas as mudanças relevantes deste plugin. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e as versões seguem o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.2.0] — 2026-12-01
+
+Planejamento completo: do desenho ao plano congelado, com amostra, análise, ética e pré-registro.
+
+### Adicionado
+- **Skills:**
+  - `planejar-coleta`: população, elegibilidade, técnica de amostragem, tamanho da amostra (cálculo ou saturação),
+    instrumentos com evidência de validade e procedimentos de aplicação;
+  - `planejar-analise`: uma análise por objetivo e hipótese, plano estatístico (alfa, multiplicidade, dados faltantes,
+    sensibilidade, tamanho de efeito, pressupostos) ou qualitativo (método, codificação, critérios de rigor,
+    reflexividade) e ponto de integração nos métodos mistos;
+  - `etica-e-dados`: CEP, CEUA ou dispensa com base legal, risco, TCLE e TALE, grupos vulneráveis, LGPD, plano de
+    gestão de dados e registro de ensaio clínico;
+  - `pre-registrar`: congelamento do plano aprovado, rascunho de pré-registro e conferência dos desvios.
+- `calc_amostra.py` (só biblioteca padrão): estimar proporção ou média (com correção para população finita), comparar
+  duas proporções (p2, RR ou OR; Fleiss), duas médias (diferença e DP ou d; correção de Guenther) e correlação (z de
+  Fisher); perdas, efeito de desenho, grupos desiguais, teste unilateral; frase pronta em português e comando que
+  reproduz o cálculo; saída em texto, JSON ou bloco YAML para a matriz.
+- `validar_matriz.py`:
+  - fase `coleta`: seção `amostra` (população, inclusão, exclusão, amostragem, método e tamanho), **recálculo do `n`**
+    a partir dos parâmetros gravados, perdas, efeito de desenho em conglomerados, critério de saturação, coerência
+    com a abordagem, procedimento de cada instrumento;
+  - fase `analise`: `plano_analise` (alfa, multiplicidade, dados faltantes, sensibilidade), tamanho de efeito nas
+    análises confirmatórias, hipótese confirmatória sem poder, `plano_qualitativo` (método, codificação, critérios
+    de Lincoln e Guba, reflexividade) e `integracao` nos métodos mistos.
+- `validar_etica.py`: comitê compatível com o que o projeto envolve, dispensa só com base da Res. 510/2016, previsão de
+  submissão e prazo até a coleta, risco nunca nulo, TALE para menores, elementos da Res. 466/2012 no texto do TCLE,
+  base legal e pseudonimização (LGPD), repositório, licença e guarda de 5 anos, registro de ensaio clínico.
+- `congelar.py`: congela a matriz com hash SHA-256 por seção e quem aprovou; `--verificar` aponta cada item alterado
+  (H1, V3, `amostra.tamanho`…) que não tem linha em `registro/desvios.log` e detecta a cópia congelada editada;
+  `--registrar` grava o identificador público; `--emenda` refaz o congelamento guardando o anterior.
+- `exportar_preregistro.py`: rascunho em Markdown para OSF, AsPredicted, PROSPERO e ReBEC a partir dos arquivos do
+  projeto, com aviso quando o modelo não combina com o desenho.
+- `estado.py` acompanha as sete fases; depois do pré-registro aponta `executar` (v0.4).
+- **Catálogo:** técnicas de amostragem, métodos de tamanho de amostra, de multiplicidade e de dados faltantes, métodos
+  de análise qualitativa e critérios de rigor (`classificacao.yaml`); regras brasileiras de ética parafraseadas
+  (`etica/brasil.yaml`); modelos de pré-registro (`pre-registro/`). `catalogo.py validar` confere tudo isso.
+- **Modelos:** seções novas na `matriz.yaml`, `planejamento/etica/etica.yaml`, TCLE, TALE e plano de gestão de dados
+  (`templates/documentos/`).
+- O exemplo `coorte-tela-adolescentes` agora vai até o plano congelado: amostra calculada, plano de análise, plano
+  ético com TCLE, TALE e PGD, congelamento e rascunho OSF.
+- Regras 12 a 14 em `rules/AGENTS.md` (números por script, ética não é parecer, congelar só com aprovação).
+- 114 testes (eram 48); CI roda `validar_etica.py`, `congelar.py --verificar` e o cálculo amostral.
+
+### Alterado
+- `escolher-desenho` passa a vez para `planejar-coleta`; `orientar` mostra as sete fases.
+- Projetos da v0.1 precisam completar as seções `amostra`, `plano_analise` ou `plano_qualitativo` para passar nas
+  fases `coleta` e `analise`, que ficaram mais exigentes.
+
 ## [0.1.0] — 2026-11-25
 
 Primeira versão: o núcleo do desenho de pesquisa, do tema ao desenho do estudo.

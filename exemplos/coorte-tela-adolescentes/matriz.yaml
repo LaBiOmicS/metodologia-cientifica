@@ -94,19 +94,56 @@ variaveis:
     definicao_conceitual: Atividade física moderada a vigorosa no lazer.
     definicao_operacional: Minutos/semana pelo PAQ-A.
     coleta: [C3]
+amostra:
+  populacao: >
+    Adolescentes de 12 a 15 anos matriculados no 7º, 8º e 9º anos das escolas
+    públicas estaduais de um município de médio porte, no ano letivo de 2027.
+  elegibilidade:
+    inclusao:
+      - Idade entre 12 e 15 anos na linha de base
+      - Matrícula numa das escolas sorteadas
+      - TALE assinado pelo adolescente e TCLE assinado pelo responsável
+    exclusao:
+      - PHQ-A ≥ 10 na linha de base (casos prevalentes)
+      - Deficiência que impeça responder ao questionário autoaplicado
+  amostragem:
+    tipo: conglomerados
+    descricao: Sorteio de 12 escolas com probabilidade proporcional ao número de matrículas; todos os alunos elegíveis das turmas sorteadas são convidados.
+  tamanho:
+    metodo: calculo
+    n: 1426
+    calculo:
+      tipo: duas-proporcoes
+      p1: 0.08
+      rr: 1.8
+      alfa: 0.05
+      poder: 0.8
+      bilateral: true
+      perdas: 0.2
+      deff: 1.5
+    comando: "calc_amostra.py duas-proporcoes --p1 0.08 --rr 1.8 --alfa 0.05 --poder 0.8 --perdas 0.2 --deff 1.5"
+    justificativa: >
+      Incidência de 8% em 12 meses no grupo < 2 h/dia (estimada de coortes
+      prévias) e risco relativo mínimo de interesse de 1,8; efeito de desenho
+      de 1,5 pela amostragem por escolas e 20% de perdas.
+  recrutamento: Convite em sala após autorização da secretaria de educação e da direção de cada escola.
+
 coleta:
   - id: C1
     tecnica: questionario
     instrumento: Questionário estruturado autoaplicado (tela, sono, sexo, ABEP)
     evidencia_validade: Itens de tela e sono adaptados da PeNSE 2019; pré-teste com 30 alunos.
+    procedimento: Aplicado em sala por pesquisadores treinados, em 30 minutos, na linha de base, aos 6 e aos 12 meses; repescagem dos ausentes em até 2 semanas.
   - id: C2
     tecnica: escala
     instrumento: PHQ-A (Patient Health Questionnaire for Adolescents)
     evidencia_validade: Versão brasileira com evidências de validade para adolescentes.
+    procedimento: Autoaplicado na mesma sessão do questionário, na linha de base e aos 12 meses; escore ≥ 15 ou item 9 positivo aciona o protocolo de encaminhamento ao serviço de saúde escolar.
   - id: C3
     tecnica: questionario
     instrumento: PAQ-A (Physical Activity Questionnaire for Adolescents)
     evidencia_validade: Versão brasileira validada.
+    procedimento: Autoaplicado na linha de base e aos 12 meses, com referência aos últimos 7 dias.
 analise:
   - id: A1
     tecnica: Estatística descritiva com proporções e IC 95%
@@ -114,8 +151,27 @@ analise:
   - id: A2
     tecnica: Regressão de Poisson com variância robusta (risco relativo ajustado), ajuste definido por DAG
     responde_a: [H1]
+    variaveis: [V1, V2, V4, V5, V6]
     confirmatoria: true
+    tamanho_efeito: Risco relativo ajustado (≥ 4 h/dia vs. < 2 h/dia) com IC 95%
+    pressupostos: Independência entre escolas tratada com erros-padrão robustos por conglomerado; ausência de colinearidade (VIF < 5).
   - id: A3
     tecnica: Análise de mediação contrafactual (efeitos direto e indireto natural) com bootstrap
     responde_a: [H2]
     confirmatoria: false
+
+plano_analise:
+  software: R 4.4 (pacotes survey, sandwich, mice, CMAverse)
+  alfa: 0.05
+  multiplicidade:
+    metodo: desfecho-primario-unico
+    justificativa: H1 é o único teste confirmatório; H2 e as análises descritivas são relatadas como exploratórias.
+  dados_faltantes:
+    estrategia: imputacao-multipla
+    justificativa: Perdas de seguimento devem depender de variáveis observadas na linha de base (falta ao acaso); 20 imputações por equações encadeadas.
+  sensibilidade:
+    - Análise de casos completos.
+    - Ponderação pelo inverso da probabilidade de permanência.
+    - Exclusão de quem tinha PHQ-A ≥ 5 na linha de base.
+    - E-value para confusão não medida.
+  exploratorias: Toda análise não listada como confirmatória sai rotulada como exploratória nos resultados.

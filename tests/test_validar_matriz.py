@@ -172,3 +172,140 @@ def test_cli_json(tmp_path):
     import json
     r = _cli(str(EXEMPLO / "matriz.yaml"), "--formato", "json")
     assert json.loads(r.stdout)["aprovado"] is True
+
+
+# --- fase coleta: amostra -----------------------------------------------------
+
+def test_sem_amostra(matriz_exemplo, catalogo):
+    del matriz_exemplo["amostra"]
+    assert "C-SEM-AMOSTRA" in validar(matriz_exemplo, catalogo, "coleta").codigos("erro")
+
+
+def test_n_menor_que_o_calculado(matriz_exemplo, catalogo):
+    matriz_exemplo["amostra"]["tamanho"]["n"] = 900
+    assert "C-N-INSUFICIENTE" in validar(matriz_exemplo, catalogo, "coleta").codigos("erro")
+
+
+def test_n_maior_que_o_calculado_e_aceito(matriz_exemplo, catalogo):
+    matriz_exemplo["amostra"]["tamanho"]["n"] = 1600
+    assert validar(matriz_exemplo, catalogo, "coleta").aprovado
+
+
+def test_calculo_com_parametro_invalido(matriz_exemplo, catalogo):
+    matriz_exemplo["amostra"]["tamanho"]["calculo"]["p1"] = 1.4
+    assert "C-CALCULO-INVALIDO" in validar(matriz_exemplo, catalogo, "coleta").codigos("erro")
+
+
+def test_calculo_externo_exige_software(matriz_exemplo, catalogo):
+    matriz_exemplo["amostra"]["tamanho"]["calculo"] = {"tipo": "externo"}
+    assert "C-CALCULO-EXTERNO-INCOMPLETO" in validar(matriz_exemplo, catalogo, "coleta").codigos("erro")
+    matriz_exemplo["amostra"]["tamanho"]["calculo"] = {"tipo": "externo", "software": "G*Power 3.1", "descricao": "Regressão logística, OR 1,8"}
+    rel = validar(matriz_exemplo, catalogo, "coleta")
+    assert rel.aprovado and "C-CALCULO-EXTERNO" in rel.codigos("info")
+
+
+def test_conglomerados_sem_deff_e_sem_perdas(matriz_exemplo, catalogo):
+    calc = matriz_exemplo["amostra"]["tamanho"]["calculo"]
+    del calc["deff"], calc["perdas"]
+    avisos = validar(matriz_exemplo, catalogo, "coleta").codigos("aviso")
+    assert {"C-SEM-DEFF", "C-SEM-PERDAS"} <= set(avisos)
+
+
+def test_amostragem_e_metodo_invalidos(matriz_exemplo, catalogo):
+    matriz_exemplo["amostra"]["amostragem"]["tipo"] = "aleatoria"
+    matriz_exemplo["amostra"]["tamanho"]["metodo"] = "chute"
+    erros = validar(matriz_exemplo, catalogo, "coleta").codigos("erro")
+    assert {"C-AMOSTRAGEM-TIPO", "C-TAMANHO-METODO"} <= set(erros)
+
+
+def test_saturacao_exige_criterio_e_avisa_em_quanti(matriz_exemplo, catalogo):
+    matriz_exemplo["amostra"]["tamanho"] = {"metodo": "saturacao"}
+    rel = validar(matriz_exemplo, catalogo, "coleta", "quantitativa")
+    assert "C-SATURACAO-SEM-CRITERIO" in rel.codigos("erro")
+    assert "C-QUANTI-COM-SATURACAO" in rel.codigos("aviso")
+
+
+def test_viabilidade_com_confirmatoria_avisa(matriz_exemplo, catalogo):
+    matriz_exemplo["amostra"]["tamanho"] = {"metodo": "viabilidade", "n": 300, "justificativa": "Escolas disponíveis."}
+    rel = validar(matriz_exemplo, catalogo, "analise", "quantitativa")
+    assert rel.aprovado
+    assert {"C-VIABILIDADE-CONFIRMATORIA", "A-CONFIRMATORIA-SEM-PODER"} <= set(rel.codigos("aviso"))
+
+
+def test_sem_criterios_de_elegibilidade(matriz_exemplo, catalogo):
+    matriz_exemplo["amostra"]["elegibilidade"] = {}
+    rel = validar(matriz_exemplo, catalogo, "coleta")
+    assert "C-SEM-INCLUSAO" in rel.codigos("erro") and "C-SEM-EXCLUSAO" in rel.codigos("aviso")
+
+
+def test_coleta_sem_procedimento_avisa(matriz_exemplo, catalogo):
+    del matriz_exemplo["coleta"][0]["procedimento"]
+    assert "C-SEM-PROCEDIMENTO" in validar(matriz_exemplo, catalogo, "coleta").codigos("aviso")
+
+
+# --- fase analise: planos -----------------------------------------------------
+
+def test_sem_plano_estatistico(matriz_exemplo, catalogo):
+    del matriz_exemplo["plano_analise"]
+    assert "A-SEM-PLANO-ESTATISTICO" in validar(matriz_exemplo, catalogo, "analise", "quantitativa").codigos("erro")
+
+
+def test_confirmatoria_sem_tamanho_de_efeito(matriz_exemplo, catalogo):
+    del matriz_exemplo["analise"][1]["tamanho_efeito"]
+    assert "A-SEM-TAMANHO-EFEITO" in validar(matriz_exemplo, catalogo, "analise", "quantitativa").codigos("erro")
+
+
+def test_duas_confirmatorias_exigem_multiplicidade(matriz_exemplo, catalogo):
+    matriz_exemplo["hipoteses"][1].update(tipo="confirmatoria", h0="Efeito indireto nulo.", falsificacao="IC 95% inclui 0.")
+    matriz_exemplo["analise"][2].update(confirmatoria=True, tamanho_efeito="Efeito indireto natural")
+    matriz_exemplo["plano_analise"]["multiplicidade"] = {"metodo": "nao-se-aplica"}
+    assert "A-SEM-MULTIPLICIDADE" in validar(matriz_exemplo, catalogo, "analise", "quantitativa").codigos("erro")
+    matriz_exemplo["plano_analise"]["multiplicidade"] = {"metodo": "holm"}
+    assert validar(matriz_exemplo, catalogo, "analise", "quantitativa").aprovado
+
+
+def test_dados_faltantes(matriz_exemplo, catalogo):
+    matriz_exemplo["plano_analise"]["dados_faltantes"] = {}
+    assert "A-SEM-DADOS-FALTANTES" in validar(matriz_exemplo, catalogo, "analise", "quantitativa").codigos("erro")
+    matriz_exemplo["plano_analise"]["dados_faltantes"] = {"estrategia": "ultima-observacao"}
+    assert "A-LOCF" in validar(matriz_exemplo, catalogo, "analise", "quantitativa").codigos("aviso")
+
+
+def test_confirmatoria_nao_marcada(matriz_exemplo, catalogo):
+    matriz_exemplo["analise"][1]["confirmatoria"] = False
+    assert "A-H-CONFIRMATORIA-NAO-MARCADA" in validar(matriz_exemplo, catalogo, "analise", "quantitativa").codigos("aviso")
+
+
+def _matriz_quali(m):
+    for h in m["hipoteses"]:
+        h["tipo"] = "pressuposto"
+    m["amostra"]["amostragem"] = {"tipo": "intencional", "descricao": "Casos ricos em informação."}
+    m["amostra"]["tamanho"] = {"metodo": "saturacao", "n": 15, "criterio_saturacao": "Duas entrevistas seguidas sem códigos novos."}
+    for a in m["analise"]:
+        a.pop("confirmatoria", None)
+        a.pop("tamanho_efeito", None)
+    del m["plano_analise"]
+    return m
+
+
+def test_quali_exige_plano_qualitativo(matriz_exemplo, catalogo):
+    m = _matriz_quali(matriz_exemplo)
+    assert "A-SEM-PLANO-QUALITATIVO" in validar(m, catalogo, "analise", "qualitativa").codigos("erro")
+    m["plano_qualitativo"] = {"metodo": "analise-tematica-reflexiva"}
+    rel = validar(m, catalogo, "analise", "qualitativa")
+    assert rel.aprovado
+    assert {"A-QUALI-SEM-CODIFICACAO", "A-QUALI-RIGOR", "A-QUALI-SEM-REFLEXIVIDADE"} <= set(rel.codigos("aviso"))
+    assert "A-SEM-PLANO-ESTATISTICO" not in rel.codigos()
+
+
+def test_quali_metodo_invalido(matriz_exemplo, catalogo):
+    m = _matriz_quali(matriz_exemplo)
+    m["plano_qualitativo"] = {"metodo": "leitura-livre"}
+    assert "A-QUALI-METODO" in validar(m, catalogo, "analise", "qualitativa").codigos("erro")
+
+
+def test_mista_exige_integracao(matriz_exemplo, catalogo):
+    matriz_exemplo["plano_qualitativo"] = {"metodo": "framework"}
+    assert "A-SEM-INTEGRACAO" in validar(matriz_exemplo, catalogo, "analise", "mista").codigos("erro")
+    matriz_exemplo["integracao"] = "Joint display dos temas com os escores de risco."
+    assert validar(matriz_exemplo, catalogo, "analise", "mista").aprovado

@@ -1,0 +1,32 @@
+versao: 1
+envolve: [seres-humanos]
+comite: cep
+normas: ["CNS 466/2012", "Lei 13.709/2018"]
+submissao_prevista: 2027-01-15
+inicio_coleta_previsto: 2027-04-05
+conep: false
+risco:
+  nivel: baixo
+  descricao: Constrangimento ou desconforto emocional ao responder sobre sintomas depressivos; risco de quebra de sigilo.
+  minimizacao: >
+    Aplicação coletiva em sala, sem identificação no questionário (código
+    pareado guardado à parte); PHQ-A ≥ 15 ou ideação suicida aciona o protocolo
+    de acolhimento e encaminhamento pactuado com a rede de saúde.
+beneficios: Devolutiva às escolas com resultados agregados; encaminhamento de quem precisar de cuidado.
+vulneraveis: [criancas-adolescentes]
+consentimento:
+  termos: [tcle, tale]
+  arquivos: [planejamento/etica/tcle.md, planejamento/etica/tale.md]
+lgpd:
+  dados_pessoais: true
+  dados_sensiveis: true
+  base_legal: "art. 11, II, c"
+  protecao: Pseudonimização na digitação; a chave código–nome fica com o pesquisador responsável, em arquivo criptografado separado da base.
+  armazenamento: Servidor institucional com acesso restrito à equipe; cópia criptografada semanal.
+  compartilhamento: Base anonimizada no repositório institucional após a publicação.
+gestao_dados:
+  repositorio: Repositório de dados institucional (Dataverse)
+  licenca: CC BY 4.0 para a base anonimizada
+  formatos: CSV e dicionário de dados; scripts R
+  guarda_anos: 5
+  arquivo: planejamento/etica/pgd.md

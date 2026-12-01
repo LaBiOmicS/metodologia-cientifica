@@ -112,6 +112,31 @@ def validar_catalogo(cat: Catalogo) -> Relatorio:
         for did in p.get("desenhos_tipicos") or []:
             if did not in cat.desenhos:
                 rel.erro("CAT-PERFIL-DESENHO", pid, f"Desenho '{did}' listado no perfil não existe.")
+    for secao in ("tipos_amostragem", "metodos_tamanho_amostra", "metodos_multiplicidade",
+                  "estrategias_dados_faltantes", "analises_qualitativas", "criterios_rigor"):
+        if not cat.vocab(secao):
+            rel.erro("CAT-VOCAB-AUSENTE", "classificacao", f"Seção '{secao}' ausente ou vazia.")
+    for secao in ("envolve", "comites", "dispensa_cep", "niveis_risco", "consentimento", "vulneraveis",
+                  "elementos_tcle", "lgpd_bases", "registro_ensaio"):
+        if not cat.etica.get(secao):
+            rel.erro("CAT-ETICA", "etica/brasil.yaml", f"Seção '{secao}' ausente ou vazia.")
+    for vid, v in (cat.etica.get("vulneraveis") or {}).items():
+        for t in v.get("exige") or []:
+            if t not in (cat.etica.get("consentimento") or {}):
+                rel.erro("CAT-ETICA-TERMO", vid, f"Termo '{t}' fora do vocabulário de consentimento.")
+    from exportar_preregistro import Fontes
+    for mid, m in cat.preregistro.items():
+        if m.get("_arquivo", f"{mid}.yaml") != f"{mid}.yaml":
+            rel.erro("CAT-ARQUIVO", mid, "Nome do arquivo difere do id.")
+        for item in m.get("itens") or []:
+            if not texto(item.get("id")) or not texto(item.get("pergunta")):
+                rel.erro("CAT-PR-ITEM", mid, f"Item sem id ou pergunta: {item}")
+            fonte = item.get("fonte")
+            if fonte and not callable(getattr(Fontes, fonte, None)):
+                rel.erro("CAT-PR-FONTE", mid, f"Fonte '{fonte}' não existe em exportar_preregistro.Fontes.")
+        for did in m.get("desenhos") or []:
+            if did not in cat.desenhos:
+                rel.erro("CAT-PR-DESENHO", mid, f"Desenho '{did}' não existe.")
     vagos = set(cat.verbos_vagos)
     conflito = vagos & cat.verbos_conhecidos
     for v in sorted(conflito - {"explorar"}):

@@ -1,0 +1,177 @@
+versao: 1
+problema: >
+  O tempo de tela recreativo de adolescentes aumentou após 2020, e estudos
+  transversais associam tela a sintomas depressivos, mas há poucas evidências
+  longitudinais em adolescentes brasileiros e não está claro se a associação
+  é explicada por sono e atividade física.
+pergunta:
+  texto: >
+    Em adolescentes de 12 a 15 anos de escolas públicas, o tempo de tela
+    recreativo elevado (≥ 4 h/dia) está associado a maior incidência de
+    sintomas depressivos clinicamente relevantes em 12 meses, comparado ao
+    tempo de tela < 2 h/dia?
+  estrutura: PECO
+  componentes:
+    P: Adolescentes de 12 a 15 anos matriculados em escolas públicas
+    E: Tempo de tela recreativo ≥ 4 h/dia
+    C: Tempo de tela recreativo < 2 h/dia
+    O: Sintomas depressivos clinicamente relevantes (PHQ-A ≥ 10) em 12 meses
+justificativa:
+  relevancia_cientifica: Falta evidência longitudinal em adolescentes brasileiros.
+  relevancia_social: Subsidia orientações de saúde escolar sobre uso de telas.
+  viabilidade: Parceria com secretaria de educação; questionário aplicado em sala.
+objetivo_geral: >
+  Analisar a associação entre tempo de tela recreativo e incidência de
+  sintomas depressivos em adolescentes escolares ao longo de 12 meses.
+objetivos_especificos:
+  - id: OE1
+    texto: Estimar a distribuição do tempo de tela recreativo na linha de base.
+    verbo: estimar
+    variaveis: [V1, V4, V5]
+  - id: OE2
+    texto: Estimar a incidência de sintomas depressivos clinicamente relevantes em 12 meses.
+    verbo: estimar
+    variaveis: [V2]
+  - id: OE3
+    texto: Verificar se o tempo de tela elevado aumenta o risco de sintomas depressivos, ajustado por confundidores.
+    verbo: verificar
+    hipoteses: [H1]
+  - id: OE4
+    texto: Analisar se a duração do sono medeia a associação entre tempo de tela e sintomas depressivos.
+    verbo: analisar
+    hipoteses: [H2]
+hipoteses:
+  - id: H1
+    tipo: confirmatoria
+    texto: Adolescentes com tempo de tela ≥ 4 h/dia têm maior risco de sintomas depressivos em 12 meses do que os com < 2 h/dia.
+    h0: O risco relativo ajustado é igual a 1.
+    falsificacao: IC 95% do risco relativo ajustado inclui 1 ou fica inteiramente abaixo de 1.
+    variaveis: [V1, V2, V4, V5, V6]
+  - id: H2
+    tipo: exploratoria
+    texto: A duração do sono medeia parte da associação entre tempo de tela e sintomas depressivos.
+    variaveis: [V1, V2, V3]
+variaveis:
+  - id: V1
+    nome: Tempo de tela recreativo
+    papel: independente
+    tipo: ordinal
+    definicao_conceitual: Tempo diário em dispositivos eletrônicos para lazer, excluindo uso escolar.
+    definicao_operacional: Autorrelato em horas/dia (dia de semana e fim de semana ponderados 5:2), categorizado em <2 h, 2–<4 h, ≥4 h.
+    coleta: [C1]
+  - id: V2
+    nome: Sintomas depressivos clinicamente relevantes
+    papel: dependente
+    tipo: nominal
+    definicao_conceitual: Presença de sintomas depressivos de intensidade moderada ou maior.
+    definicao_operacional: Escore PHQ-A ≥ 10 aos 12 meses, entre os sem sintomas na linha de base.
+    coleta: [C2]
+  - id: V3
+    nome: Duração do sono
+    papel: mediadora
+    tipo: razao
+    definicao_conceitual: Tempo habitual de sono noturno.
+    definicao_operacional: Horas/noite autorrelatadas aos 6 meses (horário de dormir e acordar).
+    coleta: [C1]
+  - id: V4
+    nome: Sexo
+    papel: confundidora
+    tipo: nominal
+    definicao_conceitual: Sexo atribuído ao nascimento.
+    definicao_operacional: Autorrelato (feminino/masculino).
+    coleta: [C1]
+  - id: V5
+    nome: Nível socioeconômico
+    papel: confundidora
+    tipo: ordinal
+    definicao_conceitual: Posição socioeconômica da família.
+    definicao_operacional: Critério de Classificação Econômica Brasil (ABEP), estratos A–DE.
+    coleta: [C1]
+  - id: V6
+    nome: Atividade física
+    papel: confundidora
+    tipo: razao
+    definicao_conceitual: Atividade física moderada a vigorosa no lazer.
+    definicao_operacional: Minutos/semana pelo PAQ-A.
+    coleta: [C3]
+amostra:
+  populacao: >
+    Adolescentes de 12 a 15 anos matriculados no 7º, 8º e 9º anos das escolas
+    públicas estaduais de um município de médio porte, no ano letivo de 2027.
+  elegibilidade:
+    inclusao:
+      - Idade entre 12 e 15 anos na linha de base
+      - Matrícula numa das escolas sorteadas
+      - TALE assinado pelo adolescente e TCLE assinado pelo responsável
+    exclusao:
+      - PHQ-A ≥ 10 na linha de base (casos prevalentes)
+      - Deficiência que impeça responder ao questionário autoaplicado
+  amostragem:
+    tipo: conglomerados
+    descricao: Sorteio de 12 escolas com probabilidade proporcional ao número de matrículas; todos os alunos elegíveis das turmas sorteadas são convidados.
+  tamanho:
+    metodo: calculo
+    n: 1426
+    calculo:
+      tipo: duas-proporcoes
+      p1: 0.08
+      rr: 1.8
+      alfa: 0.05
+      poder: 0.8
+      bilateral: true
+      perdas: 0.2
+      deff: 1.5
+    comando: "calc_amostra.py duas-proporcoes --p1 0.08 --rr 1.8 --alfa 0.05 --poder 0.8 --perdas 0.2 --deff 1.5"
+    justificativa: >
+      Incidência de 8% em 12 meses no grupo < 2 h/dia (estimada de coortes
+      prévias) e risco relativo mínimo de interesse de 1,8; efeito de desenho
+      de 1,5 pela amostragem por escolas e 20% de perdas.
+  recrutamento: Convite em sala após autorização da secretaria de educação e da direção de cada escola.
+
+coleta:
+  - id: C1
+    tecnica: questionario
+    instrumento: Questionário estruturado autoaplicado (tela, sono, sexo, ABEP)
+    evidencia_validade: Itens de tela e sono adaptados da PeNSE 2019; pré-teste com 30 alunos.
+    procedimento: Aplicado em sala por pesquisadores treinados, em 30 minutos, na linha de base, aos 6 e aos 12 meses; repescagem dos ausentes em até 2 semanas.
+  - id: C2
+    tecnica: escala
+    instrumento: PHQ-A (Patient Health Questionnaire for Adolescents)
+    evidencia_validade: Versão brasileira com evidências de validade para adolescentes.
+    procedimento: Autoaplicado na mesma sessão do questionário, na linha de base e aos 12 meses; escore ≥ 15 ou item 9 positivo aciona o protocolo de encaminhamento ao serviço de saúde escolar.
+  - id: C3
+    tecnica: questionario
+    instrumento: PAQ-A (Physical Activity Questionnaire for Adolescents)
+    evidencia_validade: Versão brasileira validada.
+    procedimento: Autoaplicado na linha de base e aos 12 meses, com referência aos últimos 7 dias.
+analise:
+  - id: A1
+    tecnica: Estatística descritiva com proporções e IC 95%
+    responde_a: [OE1, OE2]
+  - id: A2
+    tecnica: Regressão de Poisson com variância robusta (risco relativo ajustado), ajuste definido por DAG
+    responde_a: [H1]
+    variaveis: [V1, V2, V4, V5, V6]
+    confirmatoria: true
+    tamanho_efeito: Risco relativo ajustado (≥ 4 h/dia vs. < 2 h/dia) com IC 95%
+    pressupostos: Independência entre escolas tratada com erros-padrão robustos por conglomerado; ausência de colinearidade (VIF < 5).
+  - id: A3
+    tecnica: Análise de mediação contrafactual (efeitos direto e indireto natural) com bootstrap
+    responde_a: [H2]
+    confirmatoria: false
+
+plano_analise:
+  software: R 4.4 (pacotes survey, sandwich, mice, CMAverse)
+  alfa: 0.05
+  multiplicidade:
+    metodo: desfecho-primario-unico
+    justificativa: H1 é o único teste confirmatório; H2 e as análises descritivas são relatadas como exploratórias.
+  dados_faltantes:
+    estrategia: imputacao-multipla
+    justificativa: Perdas de seguimento devem depender de variáveis observadas na linha de base (falta ao acaso); 20 imputações por equações encadeadas.
+  sensibilidade:
+    - Análise de casos completos.
+    - Ponderação pelo inverso da probabilidade de permanência.
+    - Exclusão de quem tinha PHQ-A ≥ 5 na linha de base.
+    - E-value para confusão não medida.
+  exploratorias: Toda análise não listada como confirmatória sai rotulada como exploratória nos resultados.

@@ -20,6 +20,8 @@ import sys
 from pathlib import Path
 
 from _nucleo import Catalogo, ErroArquivo, carregar_yaml, texto
+from congelar import verificar as verificar_congelamento
+from validar_etica import validar_diretorio as validar_etica
 from validar_matriz import validar_arquivo
 from validar_projeto import validar_diretorio
 
@@ -28,10 +30,11 @@ FASES = [
     ("iniciar-projeto", True),
     ("delimitar-problema", True),
     ("escolher-desenho", True),
-    ("planejar-coleta", False),
-    ("planejar-analise", False),
-    ("etica-e-dados", False),
-    ("pre-registrar", False),
+    ("planejar-coleta", True),
+    ("planejar-analise", True),
+    ("etica-e-dados", True),
+    ("pre-registrar", True),
+    ("executar", False),
 ]
 
 
@@ -84,7 +87,17 @@ def avaliar(dir_projeto: Path, cat: Catalogo | None = None) -> dict:
         if not rel_m.aprovado:
             return parar("planejar-analise", pend(rel_m))
         estado["concluidas"].append("planejar-analise")
-        return parar("etica-e-dados", [])
+
+        rel_e = validar_etica(dir_projeto, cat)
+        if not rel_e.aprovado:
+            return parar("etica-e-dados", pend(rel_e))
+        estado["concluidas"].append("etica-e-dados")
+
+        rel_c = verificar_congelamento(dir_projeto)
+        if not rel_c.aprovado:
+            return parar("pre-registrar", pend(rel_c))
+        estado["concluidas"].append("pre-registrar")
+        return parar("executar", [])
     except ErroArquivo as e:
         estado["erro"] = str(e)
         return estado

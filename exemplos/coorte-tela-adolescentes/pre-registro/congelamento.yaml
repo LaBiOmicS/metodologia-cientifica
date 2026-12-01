@@ -1,0 +1,22 @@
+# Gerado por congelar.py. Não edite à mão: use --registrar ou --emenda.
+versao: 1
+congelado_em: '2026-12-01'
+aprovado_por: Pesquisador e orientador
+plugin: metodologia-cientifica 0.2.0
+matriz: pre-registro/matriz-congelada.yaml
+hashes:
+  pergunta: 06ad1cf92d33bb05178fd60ac11552080aa642d42a174685bca5a39c75f8401d
+  objetivos_especificos: 65b32f5911c782423def0d190e161db352c89a8b04817dfaaddcad3890de192b
+  hipoteses: 6499698363cb688a1a067b71064e5c511803f8150752a10397e7d4094f5bee8b
+  variaveis: 353d16258337c29c4a7e7d1afcb2c8327f41789ff72d36b201114c911fa043e8
+  amostra: b7eb74d2d960acd549c24356f4243368b5c7bca6004795980347342a2d8b14ae
+  coleta: 99e5c7b7d8d28e5a0ebfe0167a3d4612aa60c6ab23101ca6da70eb34d869f87a
+  analise: 413ba26c4e542f4da65ea4ae8a30f9e39bfc028825412f06f76fbf94315c6078
+  plano_analise: 4799e619ed03f97341c9e0484df8c452f9eb19150042bb522e890c7626507235
+  plano_qualitativo: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+  integracao: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+registro:
+  plataforma: ''
+  identificador: ''
+  data: null
+emendas: []

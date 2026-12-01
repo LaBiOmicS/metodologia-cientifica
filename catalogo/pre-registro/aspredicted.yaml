@@ -1,0 +1,16 @@
+# AsPredicted (paráfrase das 9 perguntas; confira o formulário oficial).
+id: aspredicted
+nome: AsPredicted
+url: https://aspredicted.org
+para: Estudos experimentais e observacionais curtos; formulário de uma página, privado até o autor tornar público.
+idioma: en
+itens:
+  - {id: dados, pergunta: "Algum dado deste estudo já foi coletado?"}
+  - {id: hipotese, pergunta: "Qual é a pergunta principal ou a hipótese testada?", fonte: hipoteses_confirmatorias}
+  - {id: dependente, pergunta: "Variável(is) dependente(s) e como serão medidas", fonte: variaveis_dependentes}
+  - {id: condicoes, pergunta: "Quantas e quais condições ou grupos serão comparados?", fonte: variaveis_independentes}
+  - {id: analises, pergunta: "Exatamente quais análises serão feitas para a pergunta principal?", fonte: analises_confirmatorias}
+  - {id: exclusoes, pergunta: "Como outliers serão definidos e tratados e quais as regras de exclusão?", fonte: exclusoes}
+  - {id: tamanho, pergunta: "Quantas observações serão coletadas, ou o que determina o tamanho da amostra?", fonte: tamanho_e_justificativa}
+  - {id: outros, pergunta: "Algo mais a pré-registrar (análises secundárias, sensibilidade)?", fonte: analises_exploratorias}
+  - {id: tipo, pergunta: "Nome e tipo do estudo", fonte: titulo_desenho}

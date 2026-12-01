@@ -4,15 +4,15 @@ build-backend = "hatchling.build"
 
 [project]
 name = "metodologia-cientifica"
-version = "0.1.0"
-description = "Especialista em metodologia científica (Claude Code e Antigravity): do tema ao desenho do estudo, com matriz de amarração validada por script, catálogo de desenhos, ameaças à validade e diretrizes de relato"
+version = "0.2.0"
+description = "Especialista em metodologia científica (Claude Code e Antigravity): do tema ao plano congelado, com matriz de amarração validada por script, catálogo de desenhos, cálculo amostral, plano de análise, ética (CEP, TCLE, LGPD) e pré-registro"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [
     { name = "Prof. Dr. Fabiano Bezerra Menegidio", email = "fabianomenegidio@umc.br" }
 ]
-keywords = ["research-methods", "research-design", "metodologia-cientifica", "matriz-de-amarracao", "abnt", "claude-code", "antigravity"]
+keywords = ["research-methods", "research-design", "sample-size", "preregistration", "metodologia-cientifica", "matriz-de-amarracao", "abnt", "claude-code", "antigravity"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",

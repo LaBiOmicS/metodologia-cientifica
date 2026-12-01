@@ -91,9 +91,7 @@ Pré-requisito: a fase `problema` deve estar aprovada. Se `validar_matriz.py
     justificativa, a tabela da matriz e a lista de ameaças com mitigação.
 11. **Registrar no diário:** desenho escolhido, alternativas descartadas e
     motivo.
-12. **Próximo passo:** `planejar-coleta` (chega na v0.2). Até lá, avise o
-    usuário e ofereça preencher a seção `coleta` da matriz manualmente,
-    validando com `--fase coleta`.
+12. **Próximo passo:** `planejar-coleta`.
 
 ## Da pergunta ao desenho
 

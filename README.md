@@ -14,8 +14,9 @@
 > decisão com o orientador. Ele **não substitui** o orientador nem a banca.
 
 Plugin para **Claude Code** e **Antigravity (`agy`)** que atua como **especialista em metodologia científica**. Conduz
-o projeto de pesquisa do tema até o desenho do estudo e confere, **por script**, se o projeto está amarrado: cada
-objetivo com suas variáveis, cada variável com seu instrumento, cada hipótese com sua análise.
+o projeto de pesquisa do tema ao plano congelado (desenho, amostra, análise, ética e pré-registro) e confere, **por
+script**, se o projeto está amarrado: cada objetivo com suas variáveis, cada variável com seu instrumento, cada
+hipótese com sua análise, cada amostra com seu cálculo.
 
 O centro do plugin é a **matriz de amarração** (`matriz.yaml`):
 
@@ -59,6 +60,10 @@ Faz parte da linha de plugins do LaBiOmicS/UMC, com o
 | `iniciar-projeto` | Cria a estrutura do projeto e o `projeto.yaml` (área, nível, norma, idioma) em seis perguntas. | `validar_projeto.py` sem erros |
 | `delimitar-problema` | Tema → recorte → problema → pergunta estruturada → justificativa → objetivo geral e específicos → hipóteses. | `validar_matriz.py --fase problema` sem erros e aprovação do usuário |
 | `escolher-desenho` | Classificação da pesquisa, comparação de 2 ou 3 desenhos do catálogo, variáveis operacionalizadas, ameaças à validade com mitigação, diretriz de relato. | `validar_projeto.py --exigir-desenho` e `validar_matriz.py --fase desenho` sem erros e aprovação do usuário |
+| `planejar-coleta` | População, critérios de elegibilidade, técnica de amostragem, tamanho da amostra (cálculo por `calc_amostra.py` ou saturação), instrumentos com evidência de validade e procedimentos. | `validar_matriz.py --fase coleta` sem erros (o cálculo é refeito) e aprovação do usuário |
+| `planejar-analise` | Uma análise por objetivo e hipótese; plano estatístico (alfa, multiplicidade, dados faltantes, sensibilidade, tamanho de efeito) ou qualitativo (método, codificação, critérios de rigor); integração nos métodos mistos. | `validar_matriz.py --fase analise` sem erros e aprovação do usuário |
+| `etica-e-dados` | CEP, CEUA ou dispensa com base legal; riscos; TCLE e TALE a partir de modelos; LGPD; plano de gestão de dados; registro de ensaio clínico. | `validar_etica.py` sem erros e aprovação do usuário |
+| `pre-registrar` | Congela o plano com hash SHA-256, gera o rascunho para OSF, AsPredicted, PROSPERO ou ReBEC e confere depois se cada mudança foi registrada como desvio. | aprovação explícita; `congelar.py --verificar` sem erros |
 
 O assistente age como **coorientador**: pergunta uma coisa por vez, propõe alternativas com prós e contras, aponta
 incoerências (pergunta causal com desenho transversal, objetivo que é etapa, hipótese que não pode ser refutada) e
@@ -72,8 +77,18 @@ deixa a decisão com o pesquisador. Decisões, alternativas descartadas e avisos
   critério de falsificação, hipótese solta (sem objetivo).
 - **Desenho:** objetivo sem variável, variável sem definição operacional ou com papel/escala inválidos, hipótese
   confirmatória sem variável dependente ou independente, variável que ninguém usa.
-- **Coleta:** variável sem instrumento, escala ou questionário sem evidência de validade.
-- **Análise:** objetivo ou hipótese confirmatória sem análise que os responda.
+- **Coleta:** amostra sem população, critério de inclusão, técnica de amostragem ou método de tamanho; `n` menor que o
+  recalculado a partir dos parâmetros gravados; cálculo sem perdas ou, em conglomerados, sem efeito de desenho;
+  saturação sem critério; variável sem instrumento; escala sem evidência de validade; instrumento sem procedimento.
+- **Análise:** objetivo ou hipótese confirmatória sem análise; análise confirmatória sem tamanho de efeito; vários
+  testes confirmatórios sem controle da multiplicidade; plano sem estratégia para dados faltantes ou sem
+  sensibilidade; hipótese confirmatória sem cálculo amostral; plano qualitativo sem método nomeado, codificação,
+  critérios de rigor ou reflexividade; método misto sem ponto de integração.
+- **Ética:** pesquisa com seres humanos sem CEP nem dispensa com base legal; animais sem CEUA; "sem risco"; menores sem
+  TALE; TCLE sem os elementos da Res. 466/2012; dados pessoais sem base legal da LGPD ou sem pseudonimização; guarda
+  dos dados por menos de 5 anos; ensaio clínico sem registro.
+- **Pré-registro:** mudança no plano congelado sem linha correspondente em `registro/desvios.log`; cópia congelada
+  editada; hipótese confirmatória alterada depois do congelamento.
 - **Coerência com a abordagem:** hipótese confirmatória em pesquisa qualitativa, pesquisa quantitativa sem hipótese,
   desenho cuja abordagem difere da declarada, ameaças típicas do desenho que não foram tratadas.
 
@@ -90,7 +105,17 @@ flowchart LR
     VP -->|ok| D["3 · escolher-desenho<br/>classificação, desenho,<br/>variáveis, ameaças,<br/>diretriz de relato"]
     D --> VD{"validar_projeto +<br/>validar_matriz<br/>--fase desenho"}
     VD -->|lacunas| D
-    VD -->|ok| N["Próximas fases<br/>(v0.2: coleta, análise,<br/>ética, pré-registro)"]
+    VD -->|ok| C["4 · planejar-coleta<br/>amostra, cálculo,<br/>instrumentos"]
+    C --> VC{"validar_matriz<br/>--fase coleta"}
+    VC -->|lacunas| C
+    VC -->|ok| A["5 · planejar-analise<br/>plano estatístico<br/>ou qualitativo"]
+    A --> VA{"validar_matriz<br/>--fase analise"}
+    VA -->|lacunas| A
+    VA -->|ok| E["6 · etica-e-dados<br/>CEP, TCLE, LGPD,<br/>gestão de dados"]
+    E --> VE{"validar_etica"}
+    VE -->|lacunas| E
+    VE -->|ok| R["7 · pre-registrar<br/>congelar com hash,<br/>OSF, PROSPERO, ReBEC"]
+    R --> N["Próximas fases<br/>(revisão, execução,<br/>redação, banca)"]
 ```
 
 Os validadores, o catálogo e o estado do projeto são programas determinísticos e cobertos pelos testes: a mesma matriz
@@ -143,6 +168,10 @@ Peça em linguagem natural, na pasta do projeto:
 - "Qual desenho de estudo responde à minha pergunta? Compare as alternativas"
 - "Como classifico minha pesquisa quanto aos objetivos e aos procedimentos?"
 - "Confira se a minha matriz está amarrada"
+- "Quantos participantes eu preciso? Quero detectar um risco relativo de 1,5"
+- "Qual teste estatístico responde à minha hipótese?"
+- "Preciso passar pelo CEP? Me ajude com o TCLE"
+- "Quero pré-registrar no OSF antes de coletar"
 - "Onde estou no projeto e qual o próximo passo?"
 
 No Claude Code, ao abrir uma sessão dentro de um projeto, um hook informa ao assistente a fase atual e as pendências.
@@ -156,7 +185,19 @@ uv run scripts/validar_projeto.py meu-projeto/ --exigir-desenho
 uv run scripts/catalogo.py listar --abordagem qualitativa
 uv run scripts/catalogo.py mostrar coorte-prospectiva
 uv run scripts/catalogo.py vocab procedimentos
+uv run scripts/calc_amostra.py duas-proporcoes --p1 0.08 --rr 1.8 --perdas 0.2 --deff 1.5
+uv run scripts/calc_amostra.py duas-medias --d 0.5 --poder 0.9 --formato yaml   # bloco para a matriz
+uv run scripts/validar_etica.py meu-projeto/
+uv run scripts/congelar.py meu-projeto/ --aprovado-por "Pesquisadora e orientador"
+uv run scripts/congelar.py meu-projeto/ --verificar                    # desvios desde o congelamento
+uv run scripts/exportar_preregistro.py meu-projeto/ --modelo osf
 ```
+
+O `calc_amostra.py` usa só a biblioteca padrão e cobre estimar proporção ou média (com correção para população finita),
+comparar duas proporções (por p2, risco relativo ou razão de chances, fórmula de Fleiss), comparar duas médias
+(diferença e desvio-padrão ou d de Cohen, com a correção de Guenther) e correlação (z de Fisher), com perdas, efeito
+de desenho e grupos de tamanhos diferentes. A saída traz a frase pronta para o capítulo de método e o comando que
+reproduz o cálculo.
 
 | Opção | Uso |
 |---|---|
@@ -174,14 +215,17 @@ Código de saída: `0` aprovado, `1` há erros, `2` arquivo ausente ou YAML inv�
 | Arquivo | Conteúdo | Fase |
 |---|---|---|
 | `projeto.yaml` | Título, área, nível, norma de citação, idioma, instituição, prazo. | iniciar-projeto |
-| `matriz.yaml` | Matriz de amarração: problema → pergunta → objetivos → hipóteses → variáveis → coleta → análise. | todas |
+| `matriz.yaml` | Matriz de amarração: problema → pergunta → objetivos → hipóteses → variáveis → amostra e coleta → análise e planos. | todas |
 | `desenho.yaml` | Classificação, desenho escolhido e alternativas descartadas, ameaças à validade com mitigação, diretriz de relato, limitações assumidas. | escolher-desenho |
 | `registro/diario.md` | Decisões metodológicas, com o motivo e as alternativas. | todas |
-| `registro/desvios.log` | Desvios em relação ao plano aprovado. | após o pré-registro |
-| `planejamento/`, `fontes/`, `dados/`, `analise/`, `texto/` | Pastas das próximas fases. | — |
+| `planejamento/etica/` | `etica.yaml`, rascunhos de TCLE, TALE e plano de gestão de dados. | etica-e-dados |
+| `pre-registro/` | `matriz-congelada.yaml`, `congelamento.yaml` (hashes, aprovação, registro público) e rascunhos de pré-registro. | pre-registrar |
+| `registro/desvios.log` | Desvios em relação ao plano congelado, um item por linha. | após o pré-registro |
+| `fontes/`, `dados/`, `analise/`, `texto/` | Pastas das próximas fases. | — |
 
 Um projeto completo de exemplo (coorte sobre tempo de tela e sintomas depressivos em adolescentes) está em
-`exemplos/coorte-tela-adolescentes/` e passa em todas as fases.
+`exemplos/coorte-tela-adolescentes/` e passa em todas as fases, do problema ao plano congelado, com cálculo amostral,
+plano de análise, TCLE, TALE, plano de gestão de dados e rascunho de pré-registro no OSF.
 
 ## Catálogo metodológico
 
@@ -190,10 +234,12 @@ O assistente não escolhe desenhos de memória: eles vêm de `catalogo/`, em YAM
 | Arquivo | Conteúdo |
 |---|---|
 | `desenhos/*.yaml` | 14 desenhos: ensaio clínico randomizado, quase-experimento, coorte, caso-controle, transversal, survey, estudo de caso, estudo qualitativo com entrevistas, teoria fundamentada, pesquisa-ação, design science, experimento computacional, revisão sistemática, métodos mistos sequenciais. |
-| `classificacao.yaml` | Natureza, abordagem, objetivos e procedimentos; tipos de validade; papéis e escalas de variáveis; estruturas de pergunta; tipos de hipótese. |
+| `classificacao.yaml` | Natureza, abordagem, objetivos e procedimentos; tipos de validade; papéis e escalas de variáveis; estruturas de pergunta; tipos de hipótese; técnicas de amostragem; métodos de tamanho de amostra, de multiplicidade e de dados faltantes; métodos de análise qualitativa; critérios de rigor. |
 | `verbos-objetivos.yaml` | Verbos por nível da taxonomia de Bloom revisada e verbos vagos, com a alternativa. |
 | `diretrizes/indice.yaml` | 12 diretrizes de relato (CONSORT, TREND, STROBE, CROSS, CHERRIES, COREQ, SRQR, GRAMMS, PRISMA, PRISMA-ScR, ACM SIGSOFT, CARE). |
 | `perfis/geral.yaml` | Bases de busca, normas (ABNT, APA, Vancouver) e exigências éticas brasileiras. |
+| `etica/brasil.yaml` | Paráfrases das regras brasileiras: comitês, bases de dispensa da Res. 510/2016, níveis de risco, formas de consentimento, grupos vulneráveis, elementos do TCLE, bases legais da LGPD, guarda mínima. |
+| `pre-registro/*.yaml` | Modelos OSF, AsPredicted, PROSPERO e ReBEC: as perguntas (parafraseadas) e de onde vem a resposta em cada arquivo do projeto. |
 
 ### Como foi construído
 
@@ -233,9 +279,13 @@ Leiverkus, MIT), mas foi escrito do zero, com foco geral e no contexto acadêmic
 
 ## Limitações
 
-- A v0.1 cobre o desenho da pesquisa até a escolha do desenho. Coleta, análise, ética e pré-registro ainda não têm
-  skill própria: o assistente avisa e conduz a etapa manualmente, validando a matriz com `--fase coleta` e
-  `--fase analise`.
+- A v0.2 cobre o planejamento até o plano congelado. Revisão de literatura, execução, redação e banca ainda não têm
+  skill própria.
+- O cálculo amostral cobre os casos mais comuns, por aproximação normal. Para ANOVA, regressão múltipla, sobrevida ou
+  modelos multinível, use G*Power ou equivalente e declare `calculo: {tipo: externo}`; o validador não reconfere.
+- O plano ético é conferido quanto à coerência, **não substitui o parecer** do CEP ou da CEUA. As normas estão
+  parafraseadas no catálogo; confira o texto oficial e o modelo de TCLE exigido pela sua instituição.
+- Os modelos de pré-registro são paráfrases dos formulários; o plugin gera o rascunho, mas não submete nada.
 - O validador confere **estrutura e coerência**, não o mérito: uma matriz completa pode ter um desenho fraco. O
   julgamento continua com o pesquisador, o orientador e a banca.
 - Só há o perfil `geral`; os perfis por área (saúde, sociais e humanas, exatas e computação, humanidades) virão depois.
@@ -246,8 +296,8 @@ Leiverkus, MIT), mas foi escrito do zero, com foco geral e no contexto acadêmic
 
 | Versão | Entrega |
 |---|---|
-| v0.1 | Núcleo do desenho: `orientar`, `iniciar-projeto`, `delimitar-problema`, `escolher-desenho`, matriz e validadores, catálogo com 14 desenhos. |
-| v0.2 | `planejar-coleta` (com cálculo amostral), `planejar-analise`, `etica-e-dados` (CEP/CONEP, TCLE, LGPD, plano de gestão de dados), `pre-registrar` (OSF, PROSPERO, ReBEC). |
+| v0.1 ✓ | Núcleo do desenho: `orientar`, `iniciar-projeto`, `delimitar-problema`, `escolher-desenho`, matriz e validadores, catálogo com 14 desenhos. |
+| v0.2 ✓ | `planejar-coleta` (com cálculo amostral), `planejar-analise`, `etica-e-dados` (CEP/CONEP, TCLE, LGPD, plano de gestão de dados), `pre-registrar` (OSF, PROSPERO, ReBEC). |
 | v0.3 | `revisao-de-literatura` com protocolo PRISMA, triagem dupla com kappa, risco de viés e fluxograma. |
 | v0.4 | `executar`, `redigir` (ABNT, Quarto), `auditar` e banca simulada. |
 | v0.5 | Perfis por área, checklists das diretrizes, testes de pressão das skills. |
@@ -268,10 +318,12 @@ Estrutura:
 .claude-plugin/          manifestos (Claude Code) e marketplace labiomics
 plugin.json              manifesto (Antigravity)
 rules/AGENTS.md          regras do assistente
-skills/                  orientar, iniciar-projeto, delimitar-problema, escolher-desenho
-scripts/                 validadores, estado e catálogo (PyYAML)
-catalogo/                desenhos, classificação, verbos, diretrizes, perfis
+skills/                  orientar, iniciar-projeto, delimitar-problema, escolher-desenho,
+                         planejar-coleta, planejar-analise, etica-e-dados, pre-registrar
+scripts/                 validadores, estado, catálogo, cálculo amostral, congelamento e pré-registro
+catalogo/                desenhos, classificação, verbos, diretrizes, perfis, ética, modelos de pré-registro
 templates/projeto/       modelo de projeto
+templates/documentos/    modelos de TCLE, TALE e plano de gestão de dados
 exemplos/                projeto de exemplo completo
 hooks/                   hook de início de sessão (Claude Code)
 docs/                    arquitetura e roteiro
@@ -287,8 +339,8 @@ Se usar o `metodologia-cientifica` na sua pesquisa, cite-o assim:
 ```bibtex
 @software{metodologia_cientifica,
   author  = {{LaBiOmicS -- Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes}},
-  title   = {{metodologia-cientifica}: AI-assisted scientific methodology, from research problem to study design},
-  version = {0.1.0},
+  title   = {{metodologia-cientifica}: AI-assisted scientific methodology, from research problem to a preregistered study plan},
+  version = {0.2.0},
   year    = {2026},
   url     = {https://github.com/LaBiOmicS/metodologia-cientifica}
 }

@@ -1,6 +1,6 @@
 ---
 titulo: Arquitetura — plugin metodologia-cientifica
-status: v0.1 implementada
+status: v0.2 implementada
 criado: 2026-11-25
 ---
 
@@ -101,10 +101,10 @@ próxima fase.
 ├── matriz.yaml             # matriz de amarração (artefato central)
 ├── desenho.yaml            # classificação, desenho, variáveis, ameaças à validade
 ├── planejamento/
-│   ├── coleta.md
-│   ├── analise.md          # plano de análise estatística ou qualitativa
-│   └── etica/
-├── pre-registro/
+│   ├── coleta.md           # texto opcional; os dados ficam em matriz.yaml → amostra, coleta
+│   ├── analise.md          # texto opcional; os dados ficam em matriz.yaml → analise, plano_*
+│   └── etica/              # etica.yaml, tcle.md, tale.md, pgd.md
+├── pre-registro/           # matriz-congelada.yaml, congelamento.yaml, <modelo>.md
 ├── revisao/
 │   ├── protocolo.yaml
 │   ├── buscas/             # strings + data + contagens por base
@@ -133,6 +133,8 @@ catalogo/
 │                   # COREQ, SRQR, STARD, TRIPOD, ARRIVE, CHEERS, SQUIRE, GRAMMS, ACM SIGSOFT
 ├── perfis/         # saude, sociais-humanas, exatas-computacao, humanidades
 │                   #   → bases, desenhos típicos, diretrizes, exigências éticas
+├── etica/          # brasil.yaml: comitês, dispensas, consentimento, LGPD (paráfrases)
+├── pre-registro/   # osf, aspredicted, prospero, rebec: perguntas e fontes nos arquivos do projeto
 └── normas/         # resumos de ABNT (NBR 6023, 10520, 14724, 15287, 6028) + CSL
 ```
 
@@ -167,7 +169,10 @@ estatística (`scipy`, `statsmodels`) são opcionais e ficam no extra `[estat]`.
 |---|---|
 | `validar_matriz.py` | Aponta elos faltantes: objetivo sem análise, hipótese sem variável, variável sem instrumento. |
 | `validar_projeto.py` | Valida os esquemas de `projeto.yaml`, `desenho.yaml` e `protocolo.yaml`. |
-| `calc_amostra.py` | Calcula o tamanho de amostra para proporção, média, comparação de grupos e correlação, com poder, alfa e perdas. |
+| `calc_amostra.py` | Calcula o tamanho de amostra para proporção, média, comparação de grupos e correlação, com poder, alfa, perdas e efeito de desenho; o validador refaz o cálculo a partir dos parâmetros gravados. |
+| `validar_etica.py` | Confere o plano de ética e de gestão de dados contra `catalogo/etica/brasil.yaml`. |
+| `congelar.py` | Congela a matriz com hash por seção; depois, aponta mudanças sem registro em `desvios.log`. |
+| `exportar_preregistro.py` | Gera o rascunho de pré-registro (OSF, AsPredicted, PROSPERO, ReBEC) a partir dos arquivos do projeto. |
 | `prisma_fluxo.py` | Gera o fluxograma PRISMA 2020 em SVG a partir de `triagem.csv`. |
 | `kappa.py` | Mede a concordância entre os dois triadores. |
 | `checklist_relato.py` | Mostra o estado de cada item da diretriz de relato e onde ele aparece no texto. |
@@ -195,11 +200,22 @@ para as skills e o hook de início de sessão que informa o estado do projeto.
 
 | Versão | Entrega |
 |---|---|
-| v0.1 | `iniciar-projeto`, `delimitar-problema`, `escolher-desenho`, `orientar`; `matriz.yaml` + `validar_matriz.py`; catálogo com ~10 desenhos; perfil geral |
-| v0.2 | `planejar-coleta` (+ `calc_amostra.py`), `planejar-analise`, `etica-e-dados`, `pre-registrar` |
+| v0.1 ✓ | `iniciar-projeto`, `delimitar-problema`, `escolher-desenho`, `orientar`; `matriz.yaml` + `validar_matriz.py`; catálogo com ~10 desenhos; perfil geral |
+| v0.2 ✓ | `planejar-coleta` (+ `calc_amostra.py`), `planejar-analise`, `etica-e-dados`, `pre-registrar` |
 | v0.3 | `revisao-de-literatura` com triagem dupla, risco de viés e fluxograma PRISMA |
 | v0.4 | `executar`, `redigir` (ABNT/Quarto), `auditar` + banca |
 | v0.5 | perfis completos por área, catálogo de diretrizes completo, testes de pressão e evals (`claude plugin eval`) |
+
+## Decisões da v0.2
+
+- **Amostra e planos ficam na matriz.** `amostra`, `plano_analise`, `plano_qualitativo` e `integracao` são seções de
+  `matriz.yaml`, para que o gate seja um script; `coleta.md` e `analise.md` são texto opcional para o capítulo.
+- **O cálculo amostral é reconferido.** Os parâmetros ficam gravados e `validar_matriz.py` refaz o cálculo; um `n`
+  menor que o calculado é erro. Cálculos de outros programas entram como `tipo: externo`, sem reconferência.
+- **Ética em arquivo próprio.** `planejamento/etica/etica.yaml`, validado por `validar_etica.py` com regras
+  parafraseadas em `catalogo/etica/brasil.yaml`; o gate confere coerência e não substitui o parecer.
+- **Congelamento por hash, desvios por item.** O pré-registro interno guarda uma cópia da matriz e o SHA-256 de cada
+  seção; depois, cada item alterado precisa aparecer em `registro/desvios.log`. A cópia não pode ser editada.
 
 ## Questões em aberto
 

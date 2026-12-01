@@ -1,0 +1,90 @@
+# Regras de ética em pesquisa no Brasil usadas por validar_etica.py e pela
+# skill etica-e-dados. Os textos são PARÁFRASES para orientar o pesquisador;
+# confira sempre a norma oficial e as exigências do CEP/CEUA da instituição.
+
+normas:
+  "CNS 466/2012": Diretrizes e normas para pesquisa com seres humanos.
+  "CNS 510/2016": Normas para pesquisa em Ciências Humanas e Sociais.
+  "CNS 580/2018": Pesquisa de interesse estratégico para o SUS.
+  "Lei 11.794/2008": Uso científico de animais (Lei Arouca); CEUA e CONCEA.
+  "Lei 13.709/2018": Lei Geral de Proteção de Dados Pessoais (LGPD).
+  "Lei 14.874/2024": Pesquisa com seres humanos (marco legal); confira a regulamentação vigente.
+
+# O que o projeto envolve.
+envolve:
+  seres-humanos: Participantes, material biológico ou dados identificáveis de pessoas.
+  animais: Animais vertebrados (Lei 11.794/2008).
+  dados-secundarios: Dados já coletados por terceiros (bases públicas, prontuários, registros).
+  nenhum: Sem participantes, animais ou dados de pessoas (simulação, revisão, teoria).
+
+comites:
+  cep: Comitê de Ética em Pesquisa (seres humanos), via Plataforma Brasil.
+  ceua: Comissão de Ética no Uso de Animais da instituição.
+  cep-e-ceua: Os dois.
+  dispensa: Não há apreciação ética, com base legal explícita.
+
+# Casos em que a pesquisa NÃO é registrada nem avaliada pelo sistema CEP/CONEP
+# (Res. CNS 510/2016, art. 1º, parágrafo único, paráfrase).
+dispensa_cep:
+  510-art1-I: Pesquisa de opinião pública com participantes não identificados.
+  510-art1-II: Pesquisa com informações de acesso público (Lei 12.527/2011).
+  510-art1-III: Pesquisa com informações de domínio público.
+  510-art1-IV: Pesquisa censitária.
+  510-art1-V: Pesquisa com bancos de dados agregados, sem possibilidade de identificação individual.
+  510-art1-VI: Pesquisa feita exclusivamente com textos científicos, para revisão da literatura.
+  510-art1-VII: Aprofundamento teórico de situações que surgem espontaneamente na prática profissional, sem revelar dados que identifiquem o sujeito.
+  510-art1-VIII: Atividade exclusivamente de ensino ou treinamento, sem finalidade de pesquisa científica.
+  sem-participantes: Não há seres humanos nem dados de pessoas envolvidos (simulação, teoria, artefato sem usuários).
+
+niveis_risco:
+  minimo: Risco equivalente ao da vida cotidiana (ex. responder a um questionário não sensível).
+  baixo: Desconforto ou constrangimento possível, contornável.
+  moderado: Risco físico, psicológico ou social relevante, com medidas específicas de proteção.
+  elevado: Risco importante; exige justificativa forte, monitoramento e plano de assistência.
+
+# Formas de consentimento.
+consentimento:
+  tcle: Termo de Consentimento Livre e Esclarecido (participante ou responsável legal).
+  tale: Termo de Assentimento Livre e Esclarecido (criança, adolescente ou pessoa legalmente incapaz).
+  registro-oral: Consentimento registrado por gravação ou outro meio (Res. 510/2016), justificado.
+  dispensa: Dispensa do TCLE solicitada ao CEP, com justificativa (ex. dados retrospectivos de prontuário sem contato possível).
+
+# Grupos que exigem proteção adicional.
+vulneraveis:
+  criancas-adolescentes: {exige: [tcle, tale], nota: "TCLE do responsável legal e TALE do menor."}
+  pessoas-incapazes-de-consentir: {exige: [tcle], nota: "TCLE do representante legal; TALE na medida da compreensão."}
+  subordinacao: {exige: [], nota: "Estudantes, funcionários, militares: garantir que a recusa não traga prejuízo; convite por terceiro."}
+  privados-de-liberdade: {exige: [], nota: "Garantir voluntariedade real e sigilo frente à instituição."}
+  populacao-indigena: {exige: [], nota: "Área temática especial: apreciação também pela CONEP e anuência da comunidade."}
+  situacao-de-rua-ou-pobreza: {exige: [], nota: "Ressarcimento sem caráter de indução; linguagem acessível."}
+
+# Elementos que o TCLE precisa conter (Res. CNS 466/2012, IV.3 e IV.5, paráfrase).
+# 'termos': pelo menos um deve aparecer no texto do TCLE (sem diferenciar maiúsculas).
+elementos_tcle:
+  - {id: objetivos, nome: "Justificativa, objetivos e procedimentos", termos: [objetivo]}
+  - {id: procedimentos, nome: "O que o participante fará e quanto tempo levará", termos: [procedimento, "você irá", "você vai", "consiste em"]}
+  - {id: riscos, nome: "Desconfortos e riscos, e como serão minimizados", termos: [risco, desconforto]}
+  - {id: beneficios, nome: "Benefícios diretos ou indiretos", termos: [benefício, beneficio]}
+  - {id: assistencia, nome: "Acompanhamento e assistência ao participante", termos: [assistência, assistencia, acompanhamento]}
+  - {id: recusa, nome: "Liberdade de recusar ou retirar o consentimento sem penalização", termos: [recusar, retirar, desistir]}
+  - {id: sigilo, nome: "Sigilo e privacidade", termos: [sigilo, confidencial, privacidade]}
+  - {id: ressarcimento, nome: "Ressarcimento de despesas", termos: [ressarcimento, ressarcid]}
+  - {id: indenizacao, nome: "Indenização por danos decorrentes da pesquisa", termos: [indenização, indenizacao, indenizad]}
+  - {id: via, nome: "Uma via do termo entregue ao participante", termos: ["uma via", "duas vias", "via deste", "via do termo"]}
+  - {id: contato, nome: "Contato do pesquisador e do CEP", termos: [cep, "comitê de ética", "comite de etica"]}
+
+# Bases legais da LGPD mais usadas em pesquisa (paráfrase).
+lgpd_bases:
+  "art. 7º, I": Consentimento do titular (dados pessoais).
+  "art. 7º, IV": Estudos por órgão de pesquisa, com anonimização sempre que possível (dados pessoais).
+  "art. 11, I": Consentimento específico e destacado (dados sensíveis).
+  "art. 11, II, c": Estudos por órgão de pesquisa, com anonimização sempre que possível (dados sensíveis).
+
+# Guarda mínima dos dados da pesquisa após o término (Res. CNS 466/2012, XI.2).
+guarda_minima_anos: 5
+
+# Plataformas de registro de ensaio clínico.
+registro_ensaio:
+  rebec: Registro Brasileiro de Ensaios Clínicos (https://ensaiosclinicos.gov.br)
+  clinicaltrials: ClinicalTrials.gov (https://clinicaltrials.gov)
+  who-ictrp: Outro registro primário da plataforma ICTRP/OMS

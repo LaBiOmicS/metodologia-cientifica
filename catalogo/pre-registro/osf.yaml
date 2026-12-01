@@ -1,0 +1,30 @@
+# Modelo OSF Preregistration (paráfrase das seções; confira o formulário oficial).
+# 'fonte' nomeia um gerador de exportar_preregistro.py; sem fonte, o item fica [PREENCHER].
+id: osf
+nome: OSF Preregistration
+url: https://osf.io/registries
+para: Qualquer estudo quantitativo, qualitativo ou misto; registro público com embargo opcional.
+idioma: en
+itens:
+  - {secao: Informações do estudo, id: titulo, pergunta: "Título", fonte: titulo}
+  - {secao: Informações do estudo, id: descricao, pergunta: "Descrição breve (problema e pergunta)", fonte: problema_pergunta}
+  - {secao: Informações do estudo, id: hipoteses, pergunta: "Hipóteses (direção e critério de falsificação)", fonte: hipoteses_confirmatorias}
+  - {secao: Desenho, id: tipo_estudo, pergunta: "Tipo de estudo", fonte: desenho}
+  - {secao: Desenho, id: cegamento, pergunta: "Cegamento"}
+  - {secao: Desenho, id: desenho_detalhe, pergunta: "Desenho do estudo (fatores, grupos, ondas)", fonte: classificacao}
+  - {secao: Desenho, id: randomizacao, pergunta: "Randomização"}
+  - {secao: Amostragem, id: dados_existentes, pergunta: "Os dados já existem? Algum deles já foi acessado?"}
+  - {secao: Amostragem, id: procedimento_coleta, pergunta: "Procedimentos de coleta (população, recrutamento, elegibilidade)", fonte: populacao_elegibilidade}
+  - {secao: Amostragem, id: tamanho, pergunta: "Tamanho da amostra", fonte: tamanho_amostra}
+  - {secao: Amostragem, id: justificativa_tamanho, pergunta: "Justificativa do tamanho (cálculo de poder ou outra)", fonte: justificativa_tamanho}
+  - {secao: Amostragem, id: regra_parada, pergunta: "Regra de parada da coleta"}
+  - {secao: Variáveis, id: manipuladas, pergunta: "Variáveis manipuladas ou exposições", fonte: variaveis_independentes}
+  - {secao: Variáveis, id: medidas, pergunta: "Variáveis medidas (desfechos e covariáveis) e instrumentos", fonte: variaveis_medidas}
+  - {secao: Variáveis, id: indices, pergunta: "Índices e escores derivados"}
+  - {secao: Plano de análise, id: modelos, pergunta: "Modelos estatísticos para cada hipótese", fonte: analises_confirmatorias}
+  - {secao: Plano de análise, id: transformacoes, pergunta: "Transformações e codificações"}
+  - {secao: Plano de análise, id: inferencia, pergunta: "Critérios de inferência (alfa, unilateral ou bilateral, multiplicidade)", fonte: inferencia}
+  - {secao: Plano de análise, id: exclusoes, pergunta: "Exclusão de dados e outliers", fonte: exclusoes}
+  - {secao: Plano de análise, id: faltantes, pergunta: "Dados faltantes", fonte: dados_faltantes}
+  - {secao: Plano de análise, id: exploratorias, pergunta: "Análises exploratórias", fonte: analises_exploratorias}
+  - {secao: Outros, id: outros, pergunta: "Outras informações (sensibilidade, ética)", fonte: sensibilidade_etica}

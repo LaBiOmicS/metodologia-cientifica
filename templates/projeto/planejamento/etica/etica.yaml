@@ -1,0 +1,39 @@
+# Plano de ética e de gestão de dados. Preenchido pela skill etica-e-dados.
+# Validar: python3 "$CLAUDE_PLUGIN_ROOT/scripts/validar_etica.py" .
+# Opções: catalogo/etica/brasil.yaml (paráfrases; confira a norma oficial).
+versao: 1
+envolve: []                  # seres-humanos | animais | dados-secundarios | nenhum
+comite: ""                   # cep | ceua | cep-e-ceua | dispensa
+normas: []                   # ex.: "CNS 466/2012", "CNS 510/2016", "Lei 13.709/2018"
+dispensa: {}                 # só se comite: dispensa
+#  base: ""                  # 510-art1-I … 510-art1-VIII | sem-participantes
+#  justificativa: ""
+submissao_prevista: null     # AAAA-MM-DD
+inicio_coleta_previsto: null # AAAA-MM-DD (só depois do parecer)
+conep: false                 # área temática especial (ex.: população indígena)
+risco:
+  nivel: ""                  # minimo | baixo | moderado | elevado
+  descricao: ""
+  minimizacao: ""
+beneficios: ""
+vulneraveis: []              # criancas-adolescentes | pessoas-incapazes-de-consentir | subordinacao | …
+consentimento:
+  termos: []                 # tcle | tale | registro-oral | dispensa
+  justificativa: ""          # obrigatória para dispensa ou registro-oral
+  arquivos: []               # ex.: planejamento/etica/tcle.md
+lgpd:
+  dados_pessoais: null       # true | false
+  dados_sensiveis: null      # saúde, origem racial, religião, vida sexual, biometria…
+  base_legal: ""             # "art. 7º, IV" | "art. 11, II, c" | …
+  protecao: ""               # anonimização ou pseudonimização
+  armazenamento: ""
+  compartilhamento: ""
+gestao_dados:
+  repositorio: ""
+  licenca: ""
+  formatos: ""
+  guarda_anos: 5
+  arquivo: planejamento/etica/pgd.md
+registro_ensaio: {}          # só para ensaio clínico
+#  plataforma: rebec         # rebec | clinicaltrials | who-ictrp
+#  identificador: ""

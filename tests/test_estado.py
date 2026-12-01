@@ -2,7 +2,7 @@ import shutil
 import subprocess
 import sys
 
-from conftest import RAIZ, TEMPLATE
+from conftest import RAIZ, TEMPLATE, gravar
 from estado import avaliar, formatar
 
 
@@ -29,9 +29,30 @@ def test_template_sem_titulo_fica_em_iniciar(tmp_path, catalogo):
 
 def test_exemplo_completo(projeto_exemplo, catalogo):
     e = avaliar(projeto_exemplo, catalogo)
-    assert e["proxima_skill"] == "etica-e-dados"
+    assert e["proxima_skill"] == "executar"
     assert e["disponivel"] is False
+    assert e["concluidas"][-3:] == ["planejar-analise", "etica-e-dados", "pre-registrar"]
     assert "ainda não disponível" in formatar(e)
+
+
+def test_exemplo_sem_etica(projeto_exemplo, catalogo):
+    (projeto_exemplo / "planejamento" / "etica" / "etica.yaml").unlink()
+    e = avaliar(projeto_exemplo, catalogo)
+    assert e["proxima_skill"] == "etica-e-dados" and e["disponivel"] is True
+
+
+def test_exemplo_sem_congelamento(projeto_exemplo, catalogo):
+    (projeto_exemplo / "pre-registro" / "congelamento.yaml").unlink()
+    assert avaliar(projeto_exemplo, catalogo)["proxima_skill"] == "pre-registrar"
+
+
+def test_exemplo_sem_amostra_volta_para_coleta(projeto_exemplo, catalogo):
+    import yaml
+    arq = projeto_exemplo / "matriz.yaml"
+    m = yaml.safe_load(arq.read_text(encoding="utf-8"))
+    del m["amostra"]
+    gravar(arq, m)
+    assert avaliar(projeto_exemplo, catalogo)["proxima_skill"] == "planejar-coleta"
 
 
 def test_exemplo_sem_desenho(projeto_exemplo, catalogo):

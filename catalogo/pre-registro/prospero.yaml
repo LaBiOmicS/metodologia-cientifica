@@ -1,0 +1,22 @@
+# PROSPERO (principais campos do registro de revisão sistemática; paráfrase).
+id: prospero
+nome: PROSPERO
+url: https://www.crd.york.ac.uk/prospero/
+para: Revisões sistemáticas com desfecho relevante para saúde; registrar antes de iniciar a extração de dados.
+desenhos: [revisao-sistematica]
+idioma: en
+itens:
+  - {id: titulo, pergunta: "Título da revisão", fonte: titulo}
+  - {id: pergunta, pergunta: "Pergunta da revisão", fonte: pergunta_estruturada}
+  - {id: buscas, pergunta: "Bases, período, idiomas e estratégia de busca"}
+  - {id: condicao, pergunta: "Condição ou domínio estudado", fonte: problema_pergunta}
+  - {id: participantes, pergunta: "Participantes ou população", fonte: componente_P}
+  - {id: intervencao, pergunta: "Intervenção ou exposição", fonte: componente_IE}
+  - {id: comparador, pergunta: "Comparador ou controle", fonte: componente_C}
+  - {id: tipos_estudo, pergunta: "Tipos de estudo incluídos", fonte: populacao_elegibilidade}
+  - {id: desfecho_principal, pergunta: "Desfecho(s) principal(is)", fonte: variaveis_dependentes}
+  - {id: desfechos_secundarios, pergunta: "Desfechos secundários"}
+  - {id: extracao, pergunta: "Seleção dos estudos e extração de dados (quantos revisores, independência)"}
+  - {id: vies, pergunta: "Avaliação de risco de viés (ferramenta)", fonte: ferramenta_vies}
+  - {id: sintese, pergunta: "Estratégia de síntese (meta-análise, heterogeneidade, subgrupos)", fonte: analises_confirmatorias}
+  - {id: certeza, pergunta: "Avaliação da certeza da evidência (ex. GRADE)"}

@@ -1,0 +1,21 @@
+# ReBEC / ClinicalTrials.gov: campos centrais do conjunto de dados de registro da OMS (paráfrase).
+id: rebec
+nome: ReBEC (Registro Brasileiro de Ensaios Clínicos)
+url: https://ensaiosclinicos.gov.br
+para: Ensaios clínicos e estudos de intervenção com participantes no Brasil; registro antes do primeiro participante.
+desenhos: [ensaio-clinico-randomizado, quase-experimento]
+idioma: pt-BR e en
+itens:
+  - {id: titulo_publico, pergunta: "Título científico e título público", fonte: titulo}
+  - {id: financiamento, pergunta: "Fontes de financiamento e patrocinador"}
+  - {id: condicao, pergunta: "Condição de saúde estudada", fonte: problema_pergunta}
+  - {id: intervencoes, pergunta: "Intervenções e comparador", fonte: variaveis_independentes}
+  - {id: elegibilidade, pergunta: "Critérios de inclusão e de exclusão (idade, sexo)", fonte: populacao_elegibilidade}
+  - {id: tipo_estudo, pergunta: "Tipo de estudo (alocação, mascaramento, desenho, fase)", fonte: desenho}
+  - {id: data_primeiro, pergunta: "Data prevista de inclusão do primeiro participante", fonte: inicio_coleta}
+  - {id: tamanho, pergunta: "Tamanho da amostra alvo", fonte: tamanho_e_justificativa}
+  - {id: desfecho_primario, pergunta: "Desfecho primário (medida e momento)", fonte: variaveis_dependentes}
+  - {id: desfechos_secundarios, pergunta: "Desfechos secundários"}
+  - {id: hipotese, pergunta: "Hipótese e análise principal", fonte: analises_confirmatorias}
+  - {id: etica, pergunta: "Aprovação ética (CAAE e data do parecer)", fonte: etica}
+  - {id: compartilhamento, pergunta: "Plano de compartilhamento de dados individuais", fonte: compartilhamento}

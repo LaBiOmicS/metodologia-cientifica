@@ -30,3 +30,7 @@ jobs:
             uv run scripts/validar_matriz.py exemplos/coorte-tela-adolescentes/matriz.yaml --fase "$fase"
           done
           uv run scripts/validar_projeto.py exemplos/coorte-tela-adolescentes --exigir-desenho
+          uv run scripts/validar_etica.py exemplos/coorte-tela-adolescentes
+          uv run scripts/congelar.py exemplos/coorte-tela-adolescentes --verificar
+      - name: Sample size calculator
+        run: uv run scripts/calc_amostra.py duas-medias --d 0.5 --formato json

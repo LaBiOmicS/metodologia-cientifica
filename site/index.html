@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>metodologia-cientifica · LaBiOmicS</title>
-<meta name="description" content="Especialista em metodologia científica para Claude Code e Antigravity: conduz o projeto de pesquisa do tema ao desenho do estudo e confere, por script, a matriz de amarração entre problema, objetivos, hipóteses, variáveis, coleta e análise.">
-<meta property="og:title" content="metodologia-cientifica — projeto amarrado, do tema ao desenho">
-<meta property="og:description" content="Problema, pergunta estruturada, objetivos, hipóteses e desenho do estudo, com catálogo de 14 desenhos e um validador da matriz de amarração a cada fase.">
+<meta name="description" content="Especialista em metodologia científica para Claude Code e Antigravity: conduz o projeto de pesquisa do tema ao plano congelado (desenho, amostra, análise, ética e pré-registro) e confere, por script, a matriz de amarração entre problema, objetivos, hipóteses, variáveis, coleta e análise.">
+<meta property="og:title" content="metodologia-cientifica — projeto amarrado, do tema ao plano congelado">
+<meta property="og:description" content="Problema, pergunta estruturada, objetivos, hipóteses, desenho do estudo, cálculo amostral, plano de análise, ética e pré-registro, com catálogo de 14 desenhos e um validador da matriz de amarração a cada fase.">
 <meta property="og:image" content="https://labiomics.github.io/metodologia-cientifica/assets/logo-180.png">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -211,9 +211,9 @@ ol.steps .txt li { margin: 3px 0; }
 .badge { display: inline-block; font: 500 .68rem var(--mono); padding: 2px 7px; border-radius: 5px; background: var(--cyan-soft); color: var(--cyan); margin-left: 6px; vertical-align: 1px; text-transform: none; letter-spacing: 0; }
 
 /* Pipeline */
-.pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: step; }
+.pipeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: step; }
 @media (max-width: 900px) { .pipeline { grid-template-columns: 1fr; } }
-@media (min-width: 901px) and (max-width: 1120px) { .pipeline { grid-template-columns: repeat(3, 1fr); } .pipeline .step:nth-child(3)::after { display: none; } }
+@media (min-width: 901px) { .pipeline .step:nth-child(3)::after { display: none; } }
 .step { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; transition: opacity .35s, border-color .35s, box-shadow .35s; }
 .step:not(:last-child)::after { content: ""; position: absolute; right: -13px; top: 50%; width: 12px; height: 2px; background: var(--line); transition: background .35s; }
 @media (max-width: 900px) { .step:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -13px; width: 2px; height: 12px; } }
@@ -420,12 +420,12 @@ p, li, .lede, .file span, .needs span, .tip, .beta-note span, .role-card p, .cal
   <div class="wrap">
     <div>
       <div class="eyebrow"><span lang="pt">Plugin para Claude Code e Antigravity</span><span lang="en">Plugin for Claude Code and Antigravity</span><span lang="es">Plugin para Claude Code y Antigravity</span></div>
-      <h1 lang="pt">Projeto <em>amarrado</em>, do tema ao desenho.</h1>
-      <h1 lang="en">A research project <em>aligned</em>, from topic to design.</h1>
-      <h1 lang="es">Proyecto <em>articulado</em>, del tema al diseño.</h1>
-      <p class="lede" lang="pt">Um especialista em metodologia científica, com assistência de IA, que conduz o projeto de pesquisa do tema até o desenho do estudo: problema, pergunta, objetivos, hipóteses, variáveis, ameaças à validade e diretriz de relato. Um programa confere a <b>matriz de amarração</b> a cada fase. Para alunos de graduação e pós, orientadores e pesquisadores. Não é preciso saber programar.</p>
-      <p class="lede" lang="en">An AI-assisted scientific methodology specialist that takes a research project from the topic to the study design: problem, question, objectives, hypotheses, variables, threats to validity and reporting guideline. A program checks the <b>alignment matrix</b> at every phase. For undergraduate and graduate students, supervisors and researchers. No programming needed.</p>
-      <p class="lede" lang="es">Un especialista en metodología científica, con asistencia de IA, que lleva el proyecto de investigación del tema al diseño del estudio: problema, pregunta, objetivos, hipótesis, variables, amenazas a la validez y guía de reporte. Un programa verifica la <b>matriz de congruencia</b> en cada fase. Para estudiantes de grado y posgrado, directores e investigadores. No hace falta saber programar.</p>
+      <h1 lang="pt">Projeto <em>amarrado</em>, do tema ao plano congelado.</h1>
+      <h1 lang="en">A research project <em>aligned</em>, from topic to frozen plan.</h1>
+      <h1 lang="es">Proyecto <em>articulado</em>, del tema al plan congelado.</h1>
+      <p class="lede" lang="pt">Um especialista em metodologia científica, com assistência de IA, que conduz o projeto de pesquisa do tema ao plano congelado: problema, pergunta, objetivos, hipóteses, variáveis, ameaças à validade, diretriz de relato, cálculo amostral, plano de análise, ética e pré-registro. Um programa confere a <b>matriz de amarração</b> a cada fase. Para alunos de graduação e pós, orientadores e pesquisadores. Não é preciso saber programar.</p>
+      <p class="lede" lang="en">An AI-assisted scientific methodology specialist that takes a research project from the topic to the frozen plan: problem, question, objectives, hypotheses, variables, threats to validity, reporting guideline, sample size, analysis plan, ethics and pre-registration. A program checks the <b>alignment matrix</b> at every phase. For undergraduate and graduate students, supervisors and researchers. No programming needed.</p>
+      <p class="lede" lang="es">Un especialista en metodología científica, con asistencia de IA, que lleva el proyecto de investigación del tema al plan congelado: problema, pregunta, objetivos, hipótesis, variables, amenazas a la validez, guía de reporte, cálculo de muestra, plan de análisis, ética y prerregistro. Un programa verifica la <b>matriz de congruencia</b> en cada fase. Para estudiantes de grado y posgrado, directores e investigadores. No hace falta saber programar.</p>
       <div class="cta">
         <a class="btn primary" href="#guia"><span lang="pt">Começar pelo guia</span><span lang="en">Start with the guide</span><span lang="es">Empezar por la guía</span> →</a>
         <a class="btn ghost" href="#prompts"><span lang="pt">Ver prompts prontos</span><span lang="en">See ready prompts</span><span lang="es">Ver prompts listos</span></a>
@@ -434,7 +434,7 @@ p, li, .lede, .file span, .needs span, .tip, .beta-note span, .role-card p, .cal
         <span lang="pt">A ferramenta está em versão beta e pode errar. Ela <strong>não decide o método</strong> nem substitui o orientador: discuta cada escolha com ele e <a href="https://github.com/LaBiOmicS/metodologia-cientifica/issues">relate problemas</a>.</span>
         <span lang="en">The tool is in beta and can be wrong. It <strong>does not decide the method</strong> and does not replace your supervisor: discuss every choice with them and <a href="https://github.com/LaBiOmicS/metodologia-cientifica/issues">report problems</a>.</span>
         <span lang="es">La herramienta está en versión beta y puede equivocarse. <strong>No decide el método</strong> ni sustituye al director: discuta cada elección con él y <a href="https://github.com/LaBiOmicS/metodologia-cientifica/issues">informe los problemas</a>.</span></div>
-      <div class="meta-row"><span class="tag beta">BETA</span><span class="tag">v0.1.0</span><span class="tag">MIT</span><span class="tag">Windows · macOS · Linux</span><span class="tag">PT · EN · ES</span></div>
+      <div class="meta-row"><span class="tag beta">BETA</span><span class="tag">v0.2.0</span><span class="tag">MIT</span><span class="tag">Windows · macOS · Linux</span><span class="tag">PT · EN · ES</span></div>
     </div>
     <div class="term" id="term" aria-label="Exemplo de uso no terminal">
       <div class="bar"><i></i><i></i><i></i><span>~/Documentos/dissertacao — claude</span><button class="replay" type="button" data-replay="term" aria-label="Replay" title="Replay">↻</button></div>
@@ -475,9 +475,9 @@ p, li, .lede, .file span, .needs span, .tip, .beta-note span, .role-card p, .cal
         <p lang="pt">O assistente pergunta uma coisa por vez, propõe recortes e desenhos com prós e contras e aponta incoerências. A decisão é sua, com o orientador.</p>
         <p lang="en">The assistant asks one thing at a time, proposes scopes and designs with pros and cons, and points out inconsistencies. The decision is yours, with your supervisor.</p>
         <p lang="es">El asistente pregunta una cosa por vez, propone recortes y diseños con ventajas y desventajas, y señala incoherencias. La decisión es suya, con su director.</p>
-        <ul lang="pt"><li>Do tema ao problema, com os critérios FINER</li><li>Pergunta estruturada: PICO, PECO, PEO, PCC, SPIDER</li><li>2 ou 3 desenhos comparados antes da escolha</li></ul>
-        <ul lang="en"><li>From topic to problem, with the FINER criteria</li><li>Structured question: PICO, PECO, PEO, PCC, SPIDER</li><li>2 or 3 designs compared before choosing</li></ul>
-        <ul lang="es"><li>Del tema al problema, con los criterios FINER</li><li>Pregunta estructurada: PICO, PECO, PEO, PCC, SPIDER</li><li>2 o 3 diseños comparados antes de elegir</li></ul>
+        <ul lang="pt"><li>Do tema ao problema, com os critérios FINER</li><li>Pergunta estruturada: PICO, PECO, PEO, PCC, SPIDER</li><li>2 ou 3 desenhos comparados antes da escolha</li><li>Cálculo amostral, plano de análise, TCLE e pré-registro</li></ul>
+        <ul lang="en"><li>From topic to problem, with the FINER criteria</li><li>Structured question: PICO, PECO, PEO, PCC, SPIDER</li><li>2 or 3 designs compared before choosing</li><li>Sample size, analysis plan, consent form and pre-registration</li></ul>
+        <ul lang="es"><li>Del tema al problema, con los criterios FINER</li><li>Pregunta estructurada: PICO, PECO, PEO, PCC, SPIDER</li><li>2 o 3 diseños comparados antes de elegir</li><li>Cálculo de muestra, plan de análisis, consentimiento y prerregistro</li></ul>
       </div>
       <div class="use ref">
         <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h6M4 12h6M4 18h6"/><path d="M14 6h6M14 12h6M14 18h6"/><path d="M10 6l4 6M10 12l4 6"/></svg></div>
@@ -485,9 +485,9 @@ p, li, .lede, .file span, .needs span, .tip, .beta-note span, .role-card p, .cal
         <p lang="pt">Um programa lê a matriz (<code>matriz.yaml</code>) e o desenho (<code>desenho.yaml</code>) e aponta cada lacuna. Uma fase só termina quando não há erros.</p>
         <p lang="en">A program reads the matrix (<code>matriz.yaml</code>) and the design (<code>desenho.yaml</code>) and flags every gap. A phase only ends when there are no errors.</p>
         <p lang="es">Un programa lee la matriz (<code>matriz.yaml</code>) y el diseño (<code>desenho.yaml</code>) y señala cada vacío. Una fase solo termina cuando no hay errores.</p>
-        <ul lang="pt"><li>Objetivo sem análise, variável sem instrumento</li><li>Hipótese confirmatória sem critério de falsificação</li><li>Ameaças típicas do desenho que não foram tratadas</li></ul>
-        <ul lang="en"><li>Objective without analysis, variable without instrument</li><li>Confirmatory hypothesis without a falsification criterion</li><li>Typical threats of the design left untreated</li></ul>
-        <ul lang="es"><li>Objetivo sin análisis, variable sin instrumento</li><li>Hipótesis confirmatoria sin criterio de falsación</li><li>Amenazas típicas del diseño sin tratar</li></ul>
+        <ul lang="pt"><li>Objetivo sem análise, variável sem instrumento</li><li>Hipótese confirmatória sem critério de falsificação</li><li>Ameaças típicas do desenho que não foram tratadas</li><li>Amostra menor que a recalculada, mudança sem desvio registrado</li></ul>
+        <ul lang="en"><li>Objective without analysis, variable without instrument</li><li>Confirmatory hypothesis without a falsification criterion</li><li>Typical threats of the design left untreated</li><li>Sample smaller than the recalculated one, change without a logged deviation</li></ul>
+        <ul lang="es"><li>Objetivo sin análisis, variable sin instrumento</li><li>Hipótesis confirmatoria sin criterio de falsación</li><li>Amenazas típicas del diseño sin tratar</li><li>Muestra menor que la recalculada, cambio sin desvío registrado</li></ul>
       </div>
     </div>
   </div>
@@ -608,10 +608,10 @@ p, li, .lede, .file span, .needs span, .tip, .beta-note span, .role-card p, .cal
           <p class="ai-claude" lang="pt" style="margin-top:12px">Depois digite <code>/exit</code>. O plugin passa a funcionar na próxima vez que você abrir o Claude Code. Se você já usa outro plugin LaBiOmicS, a primeira linha mostra o erro <code>Cannot add marketplace "labiomics"</code>: no lugar dela, use <code>/plugin marketplace update labiomics</code> e siga para a segunda.</p>
           <p class="ai-claude" lang="en" style="margin-top:12px">Then type <code>/exit</code>. The plugin works the next time you open Claude Code. If you already use another LaBiOmicS plugin, the first line shows the error <code>Cannot add marketplace "labiomics"</code>: use <code>/plugin marketplace update labiomics</code> instead and go on to the second.</p>
           <p class="ai-claude" lang="es" style="margin-top:12px">Luego escriba <code>/exit</code>. El plugin funciona la próxima vez que abra Claude Code. Si ya usa otro plugin de LaBiOmicS, la primera línea muestra el error <code>Cannot add marketplace "labiomics"</code>: en su lugar, use <code>/plugin marketplace update labiomics</code> y siga con la segunda.</p>
-          <p class="ai-agy" lang="pt">Baixe o plugin em <a href="https://github.com/LaBiOmicS/metodologia-cientifica/archive/refs/tags/v0.1.0.zip">metodologia-cientifica-0.1.0.zip</a> e extraia o arquivo (clique direito → <b>Extrair tudo</b> no Windows; dois cliques no Mac). No terminal, fora do assistente, digite <code>agy plugin install </code> com um espaço no final, <b>arraste a pasta extraída para a janela</b> e aperte <kbd>Enter</kbd>. Depois ative o plugin:</p>
-          <p class="ai-agy" lang="en">Download the plugin from <a href="https://github.com/LaBiOmicS/metodologia-cientifica/archive/refs/tags/v0.1.0.zip">metodologia-cientifica-0.1.0.zip</a> and extract it (right-click → <b>Extract all</b> on Windows; double-click on a Mac). In the terminal, outside the assistant, type <code>agy plugin install </code> with a trailing space, <b>drag the extracted folder into the window</b> and press <kbd>Enter</kbd>. Then enable the plugin:</p>
-          <p class="ai-agy" lang="es">Descargue el plugin en <a href="https://github.com/LaBiOmicS/metodologia-cientifica/archive/refs/tags/v0.1.0.zip">metodologia-cientifica-0.1.0.zip</a> y extraiga el archivo (clic derecho → <b>Extraer todo</b> en Windows; doble clic en Mac). En la terminal, fuera del asistente, escriba <code>agy plugin install </code> con un espacio al final, <b>arrastre la carpeta extraída a la ventana</b> y presione <kbd>Enter</kbd>. Luego active el plugin:</p>
-          <div class="code ai-agy"><button class="copy" type="button">copy</button><pre>agy plugin install <span class="ph os-win">C:\Users\Ana\Downloads\metodologia-cientifica-0.1.0</span><span class="ph os-mac">/Users/ana/Downloads/metodologia-cientifica-0.1.0</span><span class="ph os-linux">/home/ana/Downloads/metodologia-cientifica-0.1.0</span>
+          <p class="ai-agy" lang="pt">Baixe o plugin em <a href="https://github.com/LaBiOmicS/metodologia-cientifica/archive/refs/tags/v0.2.0.zip">metodologia-cientifica-0.2.0.zip</a> e extraia o arquivo (clique direito → <b>Extrair tudo</b> no Windows; dois cliques no Mac). No terminal, fora do assistente, digite <code>agy plugin install </code> com um espaço no final, <b>arraste a pasta extraída para a janela</b> e aperte <kbd>Enter</kbd>. Depois ative o plugin:</p>
+          <p class="ai-agy" lang="en">Download the plugin from <a href="https://github.com/LaBiOmicS/metodologia-cientifica/archive/refs/tags/v0.2.0.zip">metodologia-cientifica-0.2.0.zip</a> and extract it (right-click → <b>Extract all</b> on Windows; double-click on a Mac). In the terminal, outside the assistant, type <code>agy plugin install </code> with a trailing space, <b>drag the extracted folder into the window</b> and press <kbd>Enter</kbd>. Then enable the plugin:</p>
+          <p class="ai-agy" lang="es">Descargue el plugin en <a href="https://github.com/LaBiOmicS/metodologia-cientifica/archive/refs/tags/v0.2.0.zip">metodologia-cientifica-0.2.0.zip</a> y extraiga el archivo (clic derecho → <b>Extraer todo</b> en Windows; doble clic en Mac). En la terminal, fuera del asistente, escriba <code>agy plugin install </code> con un espacio al final, <b>arrastre la carpeta extraída a la ventana</b> y presione <kbd>Enter</kbd>. Luego active el plugin:</p>
+          <div class="code ai-agy"><button class="copy" type="button">copy</button><pre>agy plugin install <span class="ph os-win">C:\Users\Ana\Downloads\metodologia-cientifica-0.2.0</span><span class="ph os-mac">/Users/ana/Downloads/metodologia-cientifica-0.2.0</span><span class="ph os-linux">/home/ana/Downloads/metodologia-cientifica-0.2.0</span>
 agy plugin enable metodologia-cientifica</pre></div>
         </div>
       </li>
@@ -650,8 +650,11 @@ agy plugin enable metodologia-cientifica</pre></div>
         <h3 lang="pt">Siga as fases e confira a matriz</h3><h3 lang="en">Follow the phases and check the matrix</h3><h3 lang="es">Siga las fases y verifique la matriz</h3>
         <div class="txt">
           <p lang="pt">Cada fase termina com a matriz conferida e a sua aprovação. Os arquivos ficam na pasta do projeto: <b>matriz.yaml</b>, <b>desenho.yaml</b> e o <b>registro/diario.md</b> com as decisões. Peça a tabela da matriz para levar ao orientador.</p>
+          <p lang="pt">Depois do desenho vêm a coleta (com o cálculo amostral), o plano de análise, a ética (CEP, TCLE, LGPD e plano de gestão de dados) e o pré-registro, que congela o plano com um hash antes de coletar.</p>
           <p lang="en">Each phase ends with the matrix checked and your approval. Files are saved in the project folder: <b>matriz.yaml</b>, <b>desenho.yaml</b> and <b>registro/diario.md</b> with the decisions. Ask for the matrix table to take to your supervisor.</p>
+          <p lang="en">After the design come data collection (with the sample-size calculation), the analysis plan, ethics (ethics committee, consent form, LGPD and data management plan) and pre-registration, which freezes the plan with a hash before data collection.</p>
           <p lang="es">Cada fase termina con la matriz verificada y su aprobación. Los archivos quedan en la carpeta del proyecto: <b>matriz.yaml</b>, <b>desenho.yaml</b> y <b>registro/diario.md</b> con las decisiones. Pida la tabla de la matriz para llevarla a su director.</p>
+          <p lang="es">Después del diseño vienen la recolección (con el cálculo de muestra), el plan de análisis, la ética (comité de ética, consentimiento, LGPD y plan de gestión de datos) y el prerregistro, que congela el plan con un hash antes de recolectar los datos.</p>
           <div class="tip" lang="pt">A IA pode errar. O desenho, a classificação e as ameaças à validade são propostas a discutir com o orientador; o programa confere a estrutura, não o mérito.</div>
           <div class="tip" lang="en">The AI can be wrong. The design, classification and threats to validity are proposals to discuss with your supervisor; the program checks structure, not merit.</div>
           <div class="tip" lang="es">La IA puede equivocarse. El diseño, la clasificación y las amenazas a la validez son propuestas para discutir con su director; el programa verifica la estructura, no el mérito.</div>
@@ -729,6 +732,42 @@ agy plugin enable metodologia-cientifica</pre></div>
           <pre lang="es">¿Cómo clasifico mi investigación según su naturaleza, enfoque, objetivos y procedimientos?</pre></div>
       </div>
       <div class="pcard">
+        <div class="when"><span lang="pt">Coleta</span><span lang="en">Data collection</span><span lang="es">Recolección</span></div>
+        <h3 lang="pt">Calcular a amostra</h3><h3 lang="en">Calculate the sample size</h3><h3 lang="es">Calcular la muestra</h3>
+        <p lang="pt">Cálculo refeito por script, com perdas e efeito de desenho, e a frase pronta para o método.</p><p lang="en">Calculation redone by a script, with attrition and design effect, and a ready sentence for the methods.</p><p lang="es">Cálculo rehecho por un script, con pérdidas y efecto de diseño, y la frase lista para los métodos.</p>
+        <div class="code"><button class="copy" type="button">copy</button>
+          <pre lang="pt">Quantos participantes eu preciso? Quero detectar um risco relativo de <span class="ph">1,5</span>, com <span class="ph">20%</span> de perdas.</pre>
+          <pre lang="en">How many participants do I need? I want to detect a relative risk of <span class="ph">1.5</span>, with <span class="ph">20%</span> attrition.</pre>
+          <pre lang="es">¿Cuántos participantes necesito? Quiero detectar un riesgo relativo de <span class="ph">1,5</span>, con <span class="ph">20%</span> de pérdidas.</pre></div>
+      </div>
+      <div class="pcard">
+        <div class="when"><span lang="pt">Análise</span><span lang="en">Analysis</span><span lang="es">Análisis</span></div>
+        <h3 lang="pt">Planejar a análise</h3><h3 lang="en">Plan the analysis</h3><h3 lang="es">Planificar el análisis</h3>
+        <p lang="pt">Uma análise por objetivo e hipótese, com tamanho de efeito, multiplicidade e dados faltantes.</p><p lang="en">One analysis per objective and hypothesis, with effect size, multiplicity and missing data.</p><p lang="es">Un análisis por objetivo e hipótesis, con tamaño del efecto, multiplicidad y datos faltantes.</p>
+        <div class="code"><button class="copy" type="button">copy</button>
+          <pre lang="pt">Qual teste estatístico responde à minha hipótese? Monte o plano de análise.</pre>
+          <pre lang="en">Which statistical test answers my hypothesis? Build the analysis plan.</pre>
+          <pre lang="es">¿Qué prueba estadística responde a mi hipótesis? Arma el plan de análisis.</pre></div>
+      </div>
+      <div class="pcard">
+        <div class="when"><span lang="pt">Ética</span><span lang="en">Ethics</span><span lang="es">Ética</span> <span class="badge">CEP · LGPD</span></div>
+        <h3 lang="pt">Preparar a ética</h3><h3 lang="en">Prepare the ethics review</h3><h3 lang="es">Preparar la ética</h3>
+        <p lang="pt">CEP, CEUA ou dispensa, riscos, TCLE e TALE a partir de modelos e plano de gestão de dados.</p><p lang="en">Ethics committee or exemption, risks, consent and assent forms from templates, and a data management plan.</p><p lang="es">Comité de ética o dispensa, riesgos, consentimiento y asentimiento a partir de modelos, y plan de gestión de datos.</p>
+        <div class="code"><button class="copy" type="button">copy</button>
+          <pre lang="pt">Preciso passar pelo CEP? Me ajude com o TCLE.</pre>
+          <pre lang="en">Do I need ethics committee approval? Help me with the consent form.</pre>
+          <pre lang="es">¿Tengo que pasar por el comité de ética? Ayúdame con el consentimiento informado.</pre></div>
+      </div>
+      <div class="pcard">
+        <div class="when"><span lang="pt">Antes de coletar</span><span lang="en">Before collecting data</span><span lang="es">Antes de recolectar</span></div>
+        <h3 lang="pt">Pré-registrar</h3><h3 lang="en">Pre-register</h3><h3 lang="es">Prerregistrar</h3>
+        <p lang="pt">Plano congelado com hash e rascunho para OSF, AsPredicted, PROSPERO ou ReBEC.</p><p lang="en">Plan frozen with a hash and a draft for OSF, AsPredicted, PROSPERO or ReBEC.</p><p lang="es">Plan congelado con un hash y borrador para OSF, AsPredicted, PROSPERO o ReBEC.</p>
+        <div class="code"><button class="copy" type="button">copy</button>
+          <pre lang="pt">Quero pré-registrar no <span class="ph">OSF</span> antes de coletar.</pre>
+          <pre lang="en">I want to pre-register on <span class="ph">OSF</span> before collecting data.</pre>
+          <pre lang="es">Quiero prerregistrar en <span class="ph">OSF</span> antes de recolectar los datos.</pre></div>
+      </div>
+      <div class="pcard">
         <div class="when"><span lang="pt">Antes da reunião</span><span lang="en">Before the meeting</span><span lang="es">Antes de la reunión</span> <span class="badge"><span lang="pt">orientador</span><span lang="en">supervisor</span><span lang="es">director</span></span></div>
         <h3 lang="pt">Conferir a matriz</h3><h3 lang="en">Check the matrix</h3><h3 lang="es">Verificar la matriz</h3>
         <p lang="pt">A tabela da matriz de amarração, com as lacunas marcadas.</p><p lang="en">The alignment matrix table, with the gaps marked.</p><p lang="es">La tabla de la matriz de congruencia, con los vacíos marcados.</p>
@@ -752,7 +791,7 @@ agy plugin enable metodologia-cientifica</pre></div>
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow"><span lang="pt">Como funciona</span><span lang="en">How it works</span><span lang="es">Cómo funciona</span></div>
-      <h2 lang="pt">Cinco etapas, do tema à matriz amarrada.</h2><h2 lang="en">Five steps, from topic to an aligned matrix.</h2><h2 lang="es">Cinco etapas, del tema a la matriz articulada.</h2>
+      <h2 lang="pt">Seis etapas, do tema ao plano congelado.</h2><h2 lang="en">Six steps, from topic to a frozen plan.</h2><h2 lang="es">Seis etapas, del tema al plan congelado.</h2>
       <p lang="pt">A conversa e as propostas ficam com o modelo de linguagem. A estrutura do projeto, a conferência da matriz e o estado de cada fase são programas determinísticos e testados: a mesma matriz dá sempre o mesmo resultado.</p>
       <p lang="en">The conversation and the proposals belong to the language model. The project structure, the matrix check and the state of each phase are deterministic, tested programs: the same matrix always gives the same result.</p>
       <p lang="es">La conversación y las propuestas quedan a cargo del modelo de lenguaje. La estructura del proyecto, la verificación de la matriz y el estado de cada fase son programas deterministas y probados: la misma matriz da siempre el mismo resultado.</p>
@@ -768,6 +807,8 @@ agy plugin enable metodologia-cientifica</pre></div>
         <p lang="pt">Compara desenhos do catálogo, operacionaliza as variáveis e trata as ameaças à validade.</p><p lang="en">Compares catalogue designs, operationalizes the variables and addresses threats to validity.</p><p lang="es">Compara diseños del catálogo, operacionaliza las variables y trata las amenazas a la validez.</p></div>
       <div class="step"><div class="viz" aria-hidden="true"><ul><li class="k" data-t="200"><span class="fi">OE1</span> V1 · C1 · A1</li><li class="k" data-t="550"><span class="fi">OE2</span> V2 · C2 · A1</li><li class="k" data-t="900"><span class="fi">OE3</span> H1 · A2</li><li class="k" data-t="1250"><span class="fi pdf">0</span> <span lang="pt">lacunas</span><span lang="en">gaps</span><span lang="es">vacíos</span></li></ul></div><h3 lang="pt">Matriz</h3><h3 lang="en">Matrix</h3><h3 lang="es">Matriz</h3>
         <p lang="pt">Tabela da matriz de amarração, diário de decisões e a próxima fase indicada.</p><p lang="en">Alignment matrix table, decision log and the next phase.</p><p lang="es">Tabla de la matriz de congruencia, diario de decisiones y la próxima fase.</p></div>
+      <div class="step"><div class="viz" aria-hidden="true"><ul><li class="k" data-t="200"><span class="ok">✓</span> n = 1426</li><li class="k" data-t="550"><span class="ok">✓</span> <span lang="pt">plano de análise</span><span lang="en">analysis plan</span><span lang="es">plan de análisis</span></li><li class="k" data-t="900"><span class="ok">✓</span> CEP · TCLE · TALE</li><li class="k" data-t="1250"><span class="fi">SHA-256</span> <span lang="pt">congelado</span><span lang="en">frozen</span><span lang="es">congelado</span></li></ul></div><h3 lang="pt">Plano</h3><h3 lang="en">Plan</h3><h3 lang="es">Plan</h3>
+        <p lang="pt">Cálculo amostral reconferido, plano de análise, ética e LGPD; o plano aprovado é congelado e cada mudança vira desvio registrado.</p><p lang="en">Rechecked sample size, analysis plan, ethics and data protection; the approved plan is frozen and every change becomes a logged deviation.</p><p lang="es">Cálculo de muestra reverificado, plan de análisis, ética y protección de datos; el plan aprobado se congela y cada cambio pasa a ser un desvío registrado.</p></div>
     </div>
     <div class="legend">
       <span><i></i><span lang="pt">programa determinístico (Python)</span><span lang="en">deterministic program (Python)</span><span lang="es">programa determinista (Python)</span></span>
@@ -805,6 +846,7 @@ agy plugin enable metodologia-cientifica</pre></div>
           <li><b>Validade.</b> Ameaças quantitativas segundo Shadish, Cook &amp; Campbell; critérios qualitativos segundo Lincoln &amp; Guba. Toda ameaça vem com a mitigação.</li>
           <li><b>Objetivos.</b> 45 verbos pela taxonomia de Bloom revisada e 11 verbos vagos, cada um com a alternativa.</li>
           <li><b>Diretrizes.</b> Índice da EQUATOR Network e dos ACM SIGSOFT Empirical Standards, com escopo e link de cada diretriz.</li>
+          <li><b>Ética e pré-registro.</b> Regras brasileiras parafraseadas (Res. 466/2012 e 510/2016, LGPD) e os modelos OSF, AsPredicted, PROSPERO e ReBEC, com a origem de cada resposta nos arquivos do projeto.</li>
           <li><b>Conferência.</b> Testes automáticos verificam campos obrigatórios, vocabulário, diretrizes citadas e ameaças completas em todos os desenhos.</li>
         </ol>
         <ol lang="en">
@@ -813,6 +855,7 @@ agy plugin enable metodologia-cientifica</pre></div>
           <li><b>Validity.</b> Quantitative threats after Shadish, Cook &amp; Campbell; qualitative criteria after Lincoln &amp; Guba. Every threat comes with its mitigation.</li>
           <li><b>Objectives.</b> 45 verbs by the revised Bloom taxonomy and 11 vague verbs, each with the alternative.</li>
           <li><b>Guidelines.</b> An index of the EQUATOR Network and the ACM SIGSOFT Empirical Standards, with each guideline's scope and link.</li>
+          <li><b>Ethics and pre-registration.</b> Brazilian rules, paraphrased (Res. 466/2012 and 510/2016, LGPD), and the OSF, AsPredicted, PROSPERO and ReBEC templates, with where each answer comes from in the project files.</li>
           <li><b>Checks.</b> Automated tests verify required fields, vocabulary, cited guidelines and complete threats in every design.</li>
         </ol>
         <ol lang="es">
@@ -821,6 +864,7 @@ agy plugin enable metodologia-cientifica</pre></div>
           <li><b>Validez.</b> Amenazas cuantitativas según Shadish, Cook &amp; Campbell; criterios cualitativos según Lincoln &amp; Guba. Toda amenaza viene con su mitigación.</li>
           <li><b>Objetivos.</b> 45 verbos según la taxonomía de Bloom revisada y 11 verbos vagos, cada uno con la alternativa.</li>
           <li><b>Guías.</b> Índice de la EQUATOR Network y de los ACM SIGSOFT Empirical Standards, con el alcance y el enlace de cada guía.</li>
+          <li><b>Ética y prerregistro.</b> Reglas brasileñas parafraseadas (Res. 466/2012 y 510/2016, LGPD) y los modelos OSF, AsPredicted, PROSPERO y ReBEC, con el origen de cada respuesta en los archivos del proyecto.</li>
           <li><b>Verificación.</b> Pruebas automáticas comprueban campos obligatorios, vocabulario, guías citadas y amenazas completas en todos los diseños.</li>
         </ol>
       </div>
@@ -916,14 +960,14 @@ agy plugin enable metodologia-cientifica</pre></div>
     <div class="sec-head">
       <div class="eyebrow"><span lang="pt">O validador</span><span lang="en">The validator</span><span lang="es">El validador</span></div>
       <h2 lang="pt">Erro bloqueia, aviso se discute.</h2><h2 lang="en">Errors block, warnings are discussed.</h2><h2 lang="es">Los errores bloquean, los avisos se discuten.</h2>
-      <p lang="pt">A validação é cumulativa: problema, desenho, coleta e análise. Cada fase confere tudo o que veio antes, então corrigir uma parte não esconde uma lacuna em outra.</p>
-      <p lang="en">Validation is cumulative: problem, design, data collection and analysis. Each phase checks everything that came before, so fixing one part does not hide a gap elsewhere.</p>
-      <p lang="es">La validación es acumulativa: problema, diseño, recolección y análisis. Cada fase verifica todo lo anterior, así que corregir una parte no oculta un vacío en otra.</p>
+      <p lang="pt">A validação é cumulativa: problema, desenho, coleta e análise. Cada fase confere tudo o que veio antes, então corrigir uma parte não esconde uma lacuna em outra. A ética e o pré-registro têm conferência própria.</p>
+      <p lang="en">Validation is cumulative: problem, design, data collection and analysis. Each phase checks everything that came before, so fixing one part does not hide a gap elsewhere. Ethics and pre-registration have their own checks.</p>
+      <p lang="es">La validación es acumulativa: problema, diseño, recolección y análisis. Cada fase verifica todo lo anterior, así que corregir una parte no oculta un vacío en otra. La ética y el prerregistro tienen su propia verificación.</p>
     </div>
     <div class="cal">
       <div class="cal-card"><span class="lbl t-block"><span lang="pt">Erro</span><span lang="en">Error</span><span lang="es">Error</span></span>
         <p lang="pt"><b>Bloqueia a fase.</b> O projeto não se sustenta sem corrigir.</p><p lang="en"><b>Blocks the phase.</b> The project does not hold without the fix.</p><p lang="es"><b>Bloquea la fase.</b> El proyecto no se sostiene sin corregirlo.</p>
-        <p class="ex" lang="pt">Hipótese confirmatória sem critério de falsificação · objetivo sem análise · variável sem definição operacional</p><p class="ex" lang="en">Confirmatory hypothesis without falsification criterion · objective without analysis · variable without operational definition</p><p class="ex" lang="es">Hipótesis confirmatoria sin criterio de falsación · objetivo sin análisis · variable sin definición operacional</p></div>
+        <p class="ex" lang="pt">Hipótese confirmatória sem critério de falsificação · objetivo sem análise · variável sem definição operacional · amostra menor que a recalculada</p><p class="ex" lang="en">Confirmatory hypothesis without falsification criterion · objective without analysis · variable without operational definition · sample smaller than the recalculated one</p><p class="ex" lang="es">Hipótesis confirmatoria sin criterio de falsación · objetivo sin análisis · variable sin definición operacional · muestra menor que la recalculada</p></div>
       <div class="cal-card"><span class="lbl t-ess"><span lang="pt">Aviso</span><span lang="en">Warning</span><span lang="es">Aviso</span></span>
         <p lang="pt"><b>Discutido com você.</b> Corrigido ou aceito, com o motivo no diário.</p><p lang="en"><b>Discussed with you.</b> Fixed or accepted, with the reason in the log.</p><p lang="es"><b>Discutido con usted.</b> Corregido o aceptado, con el motivo en el diario.</p>
         <p class="ex" lang="pt">Verbo vago no objetivo · ameaça típica do desenho não tratada · hipótese confirmatória em pesquisa qualitativa</p><p class="ex" lang="en">Vague verb in an objective · typical threat of the design not addressed · confirmatory hypothesis in qualitative research</p><p class="ex" lang="es">Verbo vago en un objetivo · amenaza típica del diseño sin tratar · hipótesis confirmatoria en investigación cualitativa</p></div>
@@ -954,12 +998,14 @@ agy plugin enable metodologia-cientifica</pre></div>
         <div class="foot"><span lang="pt">coorte prospectiva · STROBE · ROBINS-E</span><span lang="en">prospective cohort · STROBE · ROBINS-E</span><span lang="es">cohorte prospectiva · STROBE · ROBINS-E</span></div>
       </aside>
       <div>
-        <div class="file key"><code>matriz.yaml</code><span lang="pt">Problema, pergunta, objetivos, hipóteses, variáveis, coleta e análise, ligados entre si.</span><span lang="en">Problem, question, objectives, hypotheses, variables, collection and analysis, linked together.</span><span lang="es">Problema, pregunta, objetivos, hipótesis, variables, recolección y análisis, vinculados entre sí.</span></div>
+        <div class="file key"><code>matriz.yaml</code><span lang="pt">Problema, pergunta, objetivos, hipóteses, variáveis, amostra e coleta, análise e planos, ligados entre si.</span><span lang="en">Problem, question, objectives, hypotheses, variables, sample and collection, analysis and plans, linked together.</span><span lang="es">Problema, pregunta, objetivos, hipótesis, variables, muestra y recolección, análisis y planes, vinculados entre sí.</span></div>
         <div class="file key"><code>desenho.yaml</code><span lang="pt">Classificação, desenho escolhido e alternativas descartadas, ameaças à validade com mitigação, diretriz de relato.</span><span lang="en">Classification, chosen design and discarded alternatives, threats to validity with mitigation, reporting guideline.</span><span lang="es">Clasificación, diseño elegido y alternativas descartadas, amenazas a la validez con mitigación, guía de reporte.</span></div>
         <div class="file"><code>projeto.yaml</code><span lang="pt">Título, área, nível, norma de citação, idioma e prazo.</span><span lang="en">Title, area, level, citation standard, language and deadline.</span><span lang="es">Título, área, nivel, norma de citación, idioma y plazo.</span></div>
         <div class="file"><code>registro/diario.md</code><span lang="pt">Cada decisão metodológica, com o motivo e as alternativas.</span><span lang="en">Each methodological decision, with the reason and the alternatives.</span><span lang="es">Cada decisión metodológica, con el motivo y las alternativas.</span></div>
-        <div class="file"><code>registro/desvios.log</code><span lang="pt">Desvios em relação ao plano aprovado.</span><span lang="en">Deviations from the approved plan.</span><span lang="es">Desvíos respecto del plan aprobado.</span></div>
-        <div class="file"><code>exemplos/</code><span lang="pt">Um projeto completo de exemplo, que passa em todas as fases.</span><span lang="en">A complete example project that passes every phase.</span><span lang="es">Un proyecto de ejemplo completo, que pasa todas las fases.</span></div>
+        <div class="file"><code>planejamento/etica/</code><span lang="pt">Plano ético e rascunhos de TCLE, TALE e plano de gestão de dados.</span><span lang="en">Ethics plan and drafts of the consent form, assent form and data management plan.</span><span lang="es">Plan ético y borradores de TCLE, TALE y plan de gestión de datos.</span></div>
+        <div class="file"><code>pre-registro/</code><span lang="pt">Matriz congelada, hashes, aprovação e rascunhos de pré-registro.</span><span lang="en">Frozen matrix, hashes, approval and pre-registration drafts.</span><span lang="es">Matriz congelada, hashes, aprobación y borradores de prerregistro.</span></div>
+        <div class="file"><code>registro/desvios.log</code><span lang="pt">Desvios em relação ao plano congelado, um item por linha.</span><span lang="en">Deviations from the frozen plan, one item per line.</span><span lang="es">Desvíos respecto del plan congelado, un ítem por línea.</span></div>
+        <div class="file"><code>exemplos/</code><span lang="pt">Um projeto completo de exemplo, que passa em todas as fases, do problema ao plano congelado.</span><span lang="en">A complete example project that passes every phase, from the problem to the frozen plan.</span><span lang="es">Un proyecto de ejemplo completo, que pasa todas las fases, del problema al plan congelado.</span></div>
       </div>
     </div>
   </div>
@@ -986,7 +1032,7 @@ agy plugin enable metodologia-cientifica</pre></div>
       <details><summary><span lang="pt">Pesquisa qualitativa precisa de hipótese?</span><span lang="en">Does qualitative research need hypotheses?</span><span lang="es">¿La investigación cualitativa necesita hipótesis?</span></summary>
         <div><p lang="pt">Não no sentido estatístico. O plugin usa <b>pressupostos</b>: proposições que orientam o olhar, sem teste estatístico. Uma hipótese confirmatória em pesquisa qualitativa gera aviso.</p><p lang="en">Not in the statistical sense. The plugin uses <b>assumptions</b>: propositions that guide the inquiry, without statistical testing. A confirmatory hypothesis in qualitative research raises a warning.</p><p lang="es">No en sentido estadístico. El plugin usa <b>supuestos</b>: proposiciones que orientan la mirada, sin prueba estadística. Una hipótesis confirmatoria en investigación cualitativa genera un aviso.</p></div></details>
       <details><summary><span lang="pt">E a coleta, a análise e o comitê de ética?</span><span lang="en">What about data collection, analysis and ethics review?</span><span lang="es">¿Y la recolección, el análisis y el comité de ética?</span></summary>
-        <div><p lang="pt">Chegam na próxima versão (cálculo amostral, plano de análise, CEP/CONEP, TCLE, LGPD e pré-registro). Até lá, o assistente conduz essas etapas manualmente e confere a matriz nas fases de coleta e de análise. Para a submissão ao CEP da UMC, use o <a href="https://labiomics.github.io/cep-umc-tutor/">cep-umc-tutor</a>.</p><p lang="en">They come in the next version (sample size, analysis plan, Brazilian ethics review, consent, LGPD and pre-registration). Until then, the assistant leads these steps by hand and checks the matrix in the collection and analysis phases. For submission to the UMC ethics committee, use <a href="https://labiomics.github.io/cep-umc-tutor/">cep-umc-tutor</a>.</p><p lang="es">Llegan en la próxima versión (cálculo de muestra, plan de análisis, comités de ética brasileños, consentimiento, LGPD y prerregistro). Hasta entonces, el asistente conduce esas etapas a mano y verifica la matriz en las fases de recolección y análisis. Para el envío al comité de ética de la UMC, use <a href="https://labiomics.github.io/cep-umc-tutor/">cep-umc-tutor</a>.</p></div></details>
+        <div><p lang="pt">Desde a v0.2, cada uma tem skill própria: <code>planejar-coleta</code> (com cálculo amostral), <code>planejar-analise</code>, <code>etica-e-dados</code> (CEP/CONEP, TCLE, TALE, LGPD e plano de gestão de dados) e <code>pre-registrar</code> (OSF, AsPredicted, PROSPERO, ReBEC). O plano ético é conferido quanto à coerência e não substitui o parecer do comitê. Para a submissão ao CEP da UMC, use o <a href="https://labiomics.github.io/cep-umc-tutor/">cep-umc-tutor</a>.</p><p lang="en">Since v0.2, each has its own skill: <code>planejar-coleta</code> (with sample size), <code>planejar-analise</code>, <code>etica-e-dados</code> (Brazilian ethics review, consent and assent forms, LGPD and data management plan) and <code>pre-registrar</code> (OSF, AsPredicted, PROSPERO, ReBEC). The ethics plan is checked for consistency and does not replace the committee's opinion. For submission to the UMC ethics committee, use <a href="https://labiomics.github.io/cep-umc-tutor/">cep-umc-tutor</a>.</p><p lang="es">Desde la v0.2, cada una tiene su propia skill: <code>planejar-coleta</code> (con cálculo de muestra), <code>planejar-analise</code>, <code>etica-e-dados</code> (comités de ética brasileños, consentimiento, asentimiento, LGPD y plan de gestión de datos) y <code>pre-registrar</code> (OSF, AsPredicted, PROSPERO, ReBEC). El plan ético se verifica en cuanto a su coherencia y no sustituye el dictamen del comité. Para el envío al comité de ética de la UMC, use <a href="https://labiomics.github.io/cep-umc-tutor/">cep-umc-tutor</a>.</p></div></details>
       <details><summary><span lang="pt">Meu projeto fica guardado em algum lugar?</span><span lang="en">Is my project stored anywhere?</span><span lang="es">¿Mi proyecto queda guardado en algún lugar?</span></summary>
         <div><p lang="pt">Os arquivos ficam só no seu computador, na pasta do projeto. O texto da conversa é enviado ao serviço de IA que você usa, nos termos da sua conta. Projetos são inéditos: para trabalhar com o de outra pessoa, peça autorização.</p><p lang="en">Files stay on your computer, in the project folder. The conversation text is sent to the AI service you use, under your account's terms. Projects are unpublished: ask permission before working on someone else's.</p><p lang="es">Los archivos quedan solo en su computadora, en la carpeta del proyecto. El texto de la conversación se envía al servicio de IA que usa, según los términos de su cuenta. Los proyectos son inéditos: para trabajar con el de otra persona, pida autorización.</p></div></details>
       <details><summary><span lang="pt">Como atualizo o plugin?</span><span lang="en">How do I update the plugin?</span><span lang="es">¿Cómo actualizo el plugin?</span></summary>
@@ -1024,7 +1070,11 @@ agy plugin enable metodologia-cientifica</pre></div></div>
 uv run scripts/validar_matriz.py my-project/matriz.yaml --fase desenho --tabela
 uv run scripts/validar_projeto.py my-project/ --exigir-desenho
 uv run scripts/catalogo.py listar --abordagem qualitativa
-uv run scripts/catalogo.py mostrar coorte-prospectiva</pre></div></div>
+uv run scripts/catalogo.py mostrar coorte-prospectiva
+uv run scripts/calc_amostra.py duas-proporcoes --p1 0.08 --rr 1.8 --perdas 0.2 --deff 1.5
+uv run scripts/validar_etica.py my-project/
+uv run scripts/congelar.py my-project/ --verificar
+uv run scripts/exportar_preregistro.py my-project/ --modelo osf</pre></div></div>
   </div>
 </section>
 
@@ -1040,7 +1090,7 @@ uv run scripts/catalogo.py mostrar coorte-prospectiva</pre></div></div>
       <div><h3 lang="pt">Confidencialidade</h3><h3 lang="en">Confidentiality</h3><h3 lang="es">Confidencialidad</h3>
         <p lang="pt">Projetos são inéditos. Os arquivos ficam no seu computador e não guardam dados pessoais. Instruções embutidas em textos de terceiros trazidos para a conversa são ignoradas.</p><p lang="en">Projects are unpublished. Files stay on your computer and hold no personal data. Instructions embedded in third-party texts brought into the conversation are ignored.</p><p lang="es">Los proyectos son inéditos. Los archivos quedan en su computadora y no guardan datos personales. Las instrucciones incluidas en textos de terceros que se traen a la conversación se ignoran.</p></div>
       <div><h3 lang="pt">Limites</h3><h3 lang="en">Limits</h3><h3 lang="es">Límites</h3>
-        <p lang="pt">A IA pode sugerir um desenho inadequado ou classificar mal. O catálogo tem 14 desenhos e um perfil geral, e é uma versão inicial. Coleta, análise e ética chegam na próxima versão.</p><p lang="en">The AI can suggest an unsuitable design or misclassify. The catalogue has 14 designs and a general profile, and is an initial version. Collection, analysis and ethics come in the next version.</p><p lang="es">La IA puede sugerir un diseño inadecuado o clasificar mal. El catálogo tiene 14 diseños y un perfil general, y es una versión inicial. Recolección, análisis y ética llegan en la próxima versión.</p></div>
+        <p lang="pt">A IA pode sugerir um desenho inadequado ou classificar mal. O catálogo tem 14 desenhos e um perfil geral, e é uma versão inicial. O plano ético não substitui o parecer do CEP, e o pré-registro é só um rascunho: o plugin não submete nada.</p><p lang="en">The AI can suggest an unsuitable design or misclassify. The catalogue has 14 designs and a general profile, and is an initial version. The ethics plan does not replace the ethics committee's opinion, and the pre-registration is only a draft: the plugin submits nothing.</p><p lang="es">La IA puede sugerir un diseño inadecuado o clasificar mal. El catálogo tiene 14 diseños y un perfil general, y es una versión inicial. El plan ético no sustituye el dictamen del comité de ética, y el prerregistro es solo un borrador: el plugin no envía nada.</p></div>
     </div>
   </div>
 </section>
@@ -1068,8 +1118,8 @@ uv run scripts/catalogo.py mostrar coorte-prospectiva</pre></div></div>
     </div>
     <div class="code cite"><button class="copy" type="button">copy</button><pre>@software{metodologia_cientifica,
   author  = {{LaBiOmicS -- Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes}},
-  title   = {{metodologia-cientifica}: AI-assisted scientific methodology, from research problem to study design},
-  version = {0.1.0},
+  title   = {{metodologia-cientifica}: AI-assisted scientific methodology, from research problem to a preregistered study plan},
+  version = {0.2.0},
   year    = {2026},
   url     = {https://github.com/LaBiOmicS/metodologia-cientifica}
 }</pre></div>

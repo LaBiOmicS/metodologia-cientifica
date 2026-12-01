@@ -68,6 +68,13 @@ class Catalogo:
             d = carregar_yaml(arq)
             d["_arquivo"] = arq.name
             self.desenhos[d.get("id", arq.stem)] = d
+        arq_etica = self.raiz / "etica" / "brasil.yaml"
+        self.etica: dict = carregar_yaml(arq_etica) if arq_etica.is_file() else {}
+        self.preregistro: dict[str, dict] = {}
+        for arq in sorted((self.raiz / "pre-registro").glob("*.yaml")):
+            m = carregar_yaml(arq)
+            m["_arquivo"] = arq.name
+            self.preregistro[m.get("id", arq.stem)] = m
         self.perfis: dict[str, dict] = {}
         for arq in sorted((self.raiz / "perfis").glob("*.yaml")):
             p = carregar_yaml(arq)

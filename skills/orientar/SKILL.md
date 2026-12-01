@@ -47,13 +47,15 @@ conduzir a etapa manualmente, preenchendo as seções correspondentes da
 | 1 | `iniciar-projeto` | `projeto.yaml` e a estrutura de pastas | `validar_projeto.py` |
 | 2 | `delimitar-problema` | problema, pergunta, objetivos, hipóteses em `matriz.yaml` | `validar_matriz.py --fase problema` |
 | 3 | `escolher-desenho` | `desenho.yaml` + variáveis operacionalizadas na matriz | `validar_projeto.py --exigir-desenho` e `validar_matriz.py --fase desenho` |
-| 4 | `planejar-coleta` (v0.2) | amostragem, cálculo amostral, instrumentos | `validar_matriz.py --fase coleta` |
-| 5 | `planejar-analise` (v0.2) | plano de análise estatística ou qualitativa | `validar_matriz.py --fase analise` |
-| 6 | `etica-e-dados` (v0.2) | CEP/CONEP, TCLE, LGPD, plano de gestão de dados | — |
-| 7 | `pre-registrar` (v0.2) | hipóteses e análises congeladas; exportação OSF/PROSPERO/ReBEC | — |
+| 4 | `planejar-coleta` | população, elegibilidade, amostragem, cálculo amostral, instrumentos | `validar_matriz.py --fase coleta` |
+| 5 | `planejar-analise` | plano de análise estatística ou qualitativa | `validar_matriz.py --fase analise` |
+| 6 | `etica-e-dados` | CEP/CEUA ou dispensa, TCLE/TALE, LGPD, plano de gestão de dados | `validar_etica.py` |
+| 7 | `pre-registrar` | plano congelado com hash; rascunho OSF/AsPredicted/PROSPERO/ReBEC | `congelar.py --verificar` |
 
 As fases seguintes (revisão de literatura, execução, redação ABNT, auditoria e
-banca) estão no roteiro em `docs/arquitetura.md`.
+banca) estão no roteiro em `docs/arquitetura.md`. Depois do pré-registro, o
+`estado.py` indica `executar`, que ainda não existe: ofereça conferir desvios
+com `congelar.py --verificar` sempre que o plano mudar.
 
 ## Conceitos que o usuário pode perguntar
 
@@ -64,6 +66,9 @@ banca) estão no roteiro em `docs/arquitetura.md`.
   `$PY "{plugin_dir}/scripts/validar_matriz.py" matriz.yaml --fase <fase> --tabela`.
 - **Gate:** a fase só termina quando o script correspondente não aponta erros.
   Avisos são discutidos com o usuário, mas não bloqueiam.
+- **Cálculo amostral:** `$PY "{plugin_dir}/scripts/calc_amostra.py" --help`.
+- **Desvio:** mudança no plano depois do congelamento; vai para
+  `registro/desvios.log` citando o item (H1, V3, amostra.tamanho).
 - **Catálogo:** desenhos de pesquisa, vocabulário de classificação e
   diretrizes de relato. Consulte com
   `$PY "{plugin_dir}/scripts/catalogo.py" listar` ou `mostrar <id>`.
