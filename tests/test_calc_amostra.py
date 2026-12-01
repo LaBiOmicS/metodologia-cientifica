@@ -91,3 +91,42 @@ def test_comando_reproduz_o_calculo():
 def test_cli_parametro_invalido_sai_com_2():
     r = subprocess.run([sys.executable, str(RAIZ / "scripts" / "calc_amostra.py"), "proporcao"], capture_output=True, text=True)
     assert r.returncode == 2 and "--margem" in r.stderr
+
+
+def test_icc_e_m_geram_o_deff():
+    a = calcular("duas-medias", d=0.5, icc=0.1, m=11)
+    b = calcular("duas-medias", d=0.5, deff=2.0)
+    assert a["parametros"]["deff"] == 2.0 and a["n_total"] == b["n_total"]
+    assert "correlação intraclasse de 0,1" in a["frase"]
+
+
+def test_r2_reduz_n_na_ancova():
+    sem = calcular("duas-medias", d=0.3)["n_por_grupo"][0]
+    com = calcular("duas-medias", d=0.3, r2=0.5)["n_por_grupo"][0]
+    assert abs(com - sem / 2) <= 2  # o termo principal cai pela metade; a correção de Guenther não
+
+
+@pytest.mark.parametrize("params", [
+    {"d": 0.5, "icc": 0.1},
+    {"d": 0.5, "icc": 0.1, "m": 10, "deff": 2},
+    {"d": 0.5, "icc": 1.5, "m": 10},
+])
+def test_icc_invalido(params):
+    with pytest.raises(ErroParametro):
+        calcular("duas-medias", **params)
+
+
+def test_r2_so_em_duas_medias():
+    with pytest.raises(ErroParametro):
+        calcular("duas-proporcoes", p1=0.1, p2=0.2, r2=0.3)
+
+
+def test_validador_reconfere_calculo_com_icc(matriz_exemplo, catalogo):
+    from validar_matriz import ValidadorMatriz
+    matriz_exemplo["amostra"]["tamanho"]["calculo"] = {"tipo": "duas-medias", "diferenca": 10, "dp": 45, "r2": 0.52,
+                                                       "icc": 0.15, "m": 72, "perdas": 0.2}
+    matriz_exemplo["amostra"]["tamanho"]["n"] = 4000
+    rel = ValidadorMatriz(matriz_exemplo, catalogo).validar("coleta")
+    assert "C-N-INSUFICIENTE" in rel.codigos("erro")
+    matriz_exemplo["amostra"]["tamanho"]["n"] = 4474
+    assert ValidadorMatriz(matriz_exemplo, catalogo).validar("coleta").aprovado

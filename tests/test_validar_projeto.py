@@ -70,3 +70,16 @@ def test_diretriz_desconhecida(projeto_exemplo, desenho_exemplo, catalogo):
     desenho_exemplo["diretriz_relato"] = "ABNT"
     rel = validar_diretorio(_com_desenho(projeto_exemplo, desenho_exemplo), cat=catalogo)
     assert "DS-DIRETRIZ-DESCONHECIDA" in rel.codigos("erro")
+
+
+def test_desenho_vazio_do_template_nao_reprova_o_inicio(tmp_path, catalogo):
+    import shutil
+
+    from conftest import TEMPLATE
+    from validar_projeto import validar_diretorio
+    proj = tmp_path / "p"
+    shutil.copytree(TEMPLATE, proj)
+    (proj / "projeto.yaml").write_text((proj / "projeto.yaml").read_text().replace('titulo: ""', 'titulo: "T"'))
+    rel = validar_diretorio(proj, cat=catalogo)
+    assert rel.aprovado and "DS-NAO-PREENCHIDO" in rel.codigos("info")
+    assert not validar_diretorio(proj, exigir_desenho=True, cat=catalogo).aprovado

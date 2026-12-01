@@ -203,8 +203,9 @@ uv run scripts/exportar_preregistro.py my-project/ --modelo osf
 
 `calc_amostra.py` uses only the standard library and covers estimating a proportion or a mean (with finite population
 correction), comparing two proportions (by p2, relative risk or odds ratio, Fleiss formula), comparing two means
-(difference and standard deviation or Cohen's d, with the Guenther correction) and correlation (Fisher's z), with
-attrition, design effect and unequal group sizes. The output includes a ready-to-use sentence for the methods chapter
+(difference and standard deviation or Cohen's d, with the Guenther correction, and baseline adjustment with `--r2`)
+and correlation (Fisher's z), with attrition, design effect (given directly or from the intraclass correlation,
+`--icc` and `--m`) and unequal group sizes. The output includes a ready-to-use sentence for the methods chapter
 and the command that reproduces the calculation.
 
 | Option | Use |
@@ -352,7 +353,7 @@ If you use `metodologia-cientifica` in your research, please cite it as:
 @software{metodologia_cientifica,
   author  = {{LaBiOmicS -- Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes}},
   title   = {{metodologia-cientifica}: AI-assisted scientific methodology, from research problem to a preregistered study plan},
-  version = {0.2.0},
+  version = {0.2.1},
   year    = {2026},
   url     = {https://github.com/LaBiOmicS/metodologia-cientifica}
 }

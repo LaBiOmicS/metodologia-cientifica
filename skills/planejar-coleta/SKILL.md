@@ -66,9 +66,13 @@ aprovado. Se não, volte para `escolher-desenho`.
      ```
      Tipos: `proporcao`, `media` (estimar com margem de erro),
      `duas-proporcoes` (p2, RR ou OR), `duas-medias` (diferença e DP, ou d),
-     `correlacao`. Para testes fora desses (ANOVA, regressão múltipla,
-     sobrevida), use G*Power ou equivalente e grave `calculo: {tipo: externo,
-     software, descricao}`.
+     `correlacao`. Conglomerados (escolas, unidades de saúde): `--icc` e
+     `--m` (tamanho médio do conglomerado) calculam o efeito de desenho; sem
+     ICC com fonte, mostre cenários e registre que será estimado antes do
+     pré-registro. Ajuste pela linha de base em duas médias (ANCOVA): `--r2`.
+     Para testes fora desses (ANOVA, regressão múltipla, sobrevida, modelos
+     multinível com R² por nível), use G*Power, PowerUp! ou equivalente e
+     grave `calculo: {tipo: externo, software, descricao}`.
    - **Saturação** (qualitativa): critério definido a priori (ex.: "duas
      entrevistas seguidas sem códigos novos, a partir da 10ª") ou poder de
      informação (Malterud), com número estimado para o cronograma.

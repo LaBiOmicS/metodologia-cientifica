@@ -3,6 +3,21 @@
 Todas as mudanças relevantes deste plugin. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e as versões seguem o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.2.1] — 2026-12-01
+
+Correções encontradas no teste de ponta a ponta (sessões reais do Claude Code com o zip da release v0.2.0, do início
+do projeto ao congelamento e a um desvio pedido pelo CEP).
+
+### Corrigido
+- `validar_projeto.py` reprovava o projeto recém-criado porque validava o `desenho.yaml` vazio do modelo. Agora o
+  desenho só é validado quando preenchido ou com `--exigir-desenho`; antes disso sai uma informação
+  (`DS-NAO-PREENCHIDO`).
+
+### Adicionado
+- `calc_amostra.py`: `--icc` e `--m` calculam o efeito de desenho a partir da correlação intraclasse e do tamanho
+  médio do conglomerado; `--r2` ajusta `duas-medias` pela covariável de linha de base (ANCOVA). O validador
+  reconfere esses parâmetros.
+
 ## [0.2.0] — 2026-12-01
 
 Planejamento completo: do desenho ao plano congelado, com amostra, análise, ética e pré-registro.

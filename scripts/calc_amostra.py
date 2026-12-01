@@ -18,7 +18,11 @@ Tipos:
 
 Ajustes (todos os tipos):
   --perdas 0.2     inflaciona n por n / (1 − perdas)
-  --deff 1.5       efeito de desenho (amostragem por conglomerados)
+  --deff 1.5       efeito de desenho (amostragem por conglomerados), ou
+  --icc 0.15 --m 90   correlação intraclasse e tamanho médio do conglomerado:
+                   deff = 1 + (m − 1)·ICC
+  --r2 0.5         só duas-medias: R² da covariável de linha de base (ANCOVA);
+                   multiplica n por (1 − R²)
   --populacao N    correção para população finita (só proporcao e media)
 
 Exemplos:
@@ -100,7 +104,21 @@ def calcular(tipo: str, **params) -> dict:
     poder = float(p.get("poder", 0.8))
     bilateral = bool(p.get("bilateral", True))
     perdas = float(p.get("perdas", 0.0))
+    if p.get("icc") is not None or p.get("m") is not None:
+        if p.get("icc") is None or p.get("m") is None:
+            raise ErroParametro("--icc e --m devem ser informados juntos")
+        if p.get("deff") is not None:
+            raise ErroParametro("informe --deff ou --icc/--m, não os dois")
+        _entre("icc", float(p["icc"]), 0, 1, inclusivo=True)
+        if float(p["m"]) < 1:
+            raise ErroParametro("--m deve ser ≥ 1")
+        p["deff"] = 1 + (float(p["m"]) - 1) * float(p["icc"])
     deff = float(p.get("deff", 1.0))
+    r2 = float(p.get("r2", 0.0))
+    if r2:
+        if tipo != "duas-medias":
+            raise ErroParametro("--r2 só se aplica a 'duas-medias' (ANCOVA)")
+        _entre("r2", r2, 0, 1, inclusivo=False)
     razao = float(p.get("razao", 1.0))
     populacao = p.get("populacao")
     _entre("alfa", alfa, 0, 0.5)
@@ -171,9 +189,12 @@ def calcular(tipo: str, **params) -> dict:
             if d == 0:
                 raise ErroParametro("o tamanho de efeito não pode ser zero")
             d = abs(d)
-            n1 = (1 + 1 / razao) * (za + zb) ** 2 / d**2 + za**2 / 4
+            n1 = (1 + 1 / razao) * (za + zb) ** 2 * (1 - r2) / d**2 + za**2 / 4
             detalhes["d"] = round(d, 4)
             formula = "n₁ = (1 + 1/k)(z_α + z_β)²/d² + z_α²/4 (Guenther)"
+            if r2:
+                detalhes["r2"] = r2
+                formula += "; ANCOVA: termo principal × (1 − R²)"
         else:  # correlacao
             _exigir(p, "r")
             r = float(p["r"])
@@ -200,7 +221,8 @@ def calcular(tipo: str, **params) -> dict:
             **({"poder": poder} if zb is not None else {}),
             "bilateral": bilateral,
             "perdas": perdas,
-            "deff": deff,
+            "deff": round(deff, 4),
+            **({"icc": p["icc"], "m": p["m"]} if p.get("icc") is not None else {}),
             **({"razao": razao} if grupos == 2 else {}),
             **({"populacao": populacao} if populacao else {}),
         },
@@ -231,7 +253,11 @@ def frase(r: dict) -> str:
         partes.append(f"Para detectar tamanho de efeito d = {pr['d']} entre dois grupos, com poder de {pr['poder']:.0%} e α = {pr['alfa']} ({lado})")
     else:
         partes.append(f"Para detectar correlação de r = {pr['r']}, com poder de {pr['poder']:.0%} e α = {pr['alfa']} ({lado})")
-    if pr.get("deff", 1) > 1:
+    if pr.get("r2"):
+        partes.append(f"ajuste pela linha de base com R² = {pr['r2']}")
+    if pr.get("icc") is not None:
+        partes.append(f"correlação intraclasse de {pr['icc']} e {pr['m']} participantes por conglomerado (efeito de desenho de {pr['deff']})")
+    elif pr.get("deff", 1) > 1:
         partes.append(f"efeito de desenho de {pr['deff']}")
     if pr.get("populacao"):
         partes.append(f"população finita de {pr['populacao']}")
@@ -260,6 +286,8 @@ def comando(r: dict) -> str:
             continue
         if (k == "perdas" and v == 0) or (k == "deff" and v == 1) or (k == "razao" and v == 1):
             continue
+        if k == "deff" and "icc" in pr:
+            continue  # derivado de --icc e --m
         if r["tipo"] == "duas-proporcoes" and k == "p2" and ("rr" in pr or "or" in pr):
             continue
         if r["tipo"] == "duas-medias" and k == "d" and "diferenca" in pr:
@@ -271,7 +299,7 @@ def comando(r: dict) -> str:
 PARAMS_CLI = {
     "p": float, "margem": float, "dp": float, "p1": float, "p2": float, "rr": float, "or_": float,
     "d": float, "diferenca": float, "r": float, "alfa": float, "poder": float, "perdas": float,
-    "deff": float, "razao": float, "populacao": int,
+    "deff": float, "razao": float, "populacao": int, "icc": float, "m": float, "r2": float,
 }
 
 
@@ -303,6 +331,10 @@ def main(argv: list[str] | None = None) -> int:
         print("  calculo:")
         print(f"    tipo: {r['tipo']}")
         for k, v in r["parametros"].items():
+            if k == "deff" and "icc" in r["parametros"]:
+                continue  # derivado de icc e m
+            if k == "d" and "diferenca" in r["parametros"]:
+                continue  # derivado de diferenca/dp
             if k == "p2" and ("rr" in r["parametros"] or "or" in r["parametros"]):
                 continue  # p2 é derivado do RR/OR; gravá-lo junto deixaria dois valores para conferir
             print(f"    {k}: {str(v).lower() if isinstance(v, bool) else v}")

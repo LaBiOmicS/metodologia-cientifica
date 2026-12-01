@@ -195,8 +195,9 @@ uv run scripts/exportar_preregistro.py meu-projeto/ --modelo osf
 
 O `calc_amostra.py` usa só a biblioteca padrão e cobre estimar proporção ou média (com correção para população finita),
 comparar duas proporções (por p2, risco relativo ou razão de chances, fórmula de Fleiss), comparar duas médias
-(diferença e desvio-padrão ou d de Cohen, com a correção de Guenther) e correlação (z de Fisher), com perdas, efeito
-de desenho e grupos de tamanhos diferentes. A saída traz a frase pronta para o capítulo de método e o comando que
+(diferença e desvio-padrão ou d de Cohen, com a correção de Guenther, e ajuste pela linha de base com `--r2`) e
+correlação (z de Fisher), com perdas, efeito de desenho (direto ou pela correlação intraclasse, `--icc` e `--m`) e
+grupos de tamanhos diferentes. A saída traz a frase pronta para o capítulo de método e o comando que
 reproduz o cálculo.
 
 | Opção | Uso |
@@ -340,7 +341,7 @@ Se usar o `metodologia-cientifica` na sua pesquisa, cite-o assim:
 @software{metodologia_cientifica,
   author  = {{LaBiOmicS -- Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes}},
   title   = {{metodologia-cientifica}: AI-assisted scientific methodology, from research problem to a preregistered study plan},
-  version = {0.2.0},
+  version = {0.2.1},
   year    = {2026},
   url     = {https://github.com/LaBiOmicS/metodologia-cientifica}
 }

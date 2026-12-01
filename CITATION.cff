@@ -6,7 +6,7 @@ authors:
   - name: "LaBiOmicS – Laboratory of Bioinformatics and Omics Sciences, University of Mogi das Cruzes"
     city: "Mogi das Cruzes"
     country: BR
-version: "0.2.0"
+version: "0.2.1"
 date-released: "2026-12-01"
 license: MIT
 url: "https://labiomics.github.io/metodologia-cientifica/"

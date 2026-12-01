@@ -142,7 +142,12 @@ def validar_diretorio(dir_projeto: Path, exigir_desenho: bool = False, cat: Cata
     validar_projeto_yaml(carregar_yaml(dir_projeto / "projeto.yaml") or {}, cat, rel)
     arq_desenho = dir_projeto / "desenho.yaml"
     if arq_desenho.is_file():
-        validar_desenho_yaml(carregar_yaml(arq_desenho) or {}, cat, rel)
+        d = carregar_yaml(arq_desenho) or {}
+        preenchido = isinstance(d, dict) and bool(texto((d.get("desenho") or {}).get("id")))
+        if preenchido or exigir_desenho:
+            validar_desenho_yaml(d, cat, rel)
+        else:
+            rel.info("DS-NAO-PREENCHIDO", "desenho.yaml", "desenho.yaml ainda é o modelo vazio; será preenchido na skill escolher-desenho.")
     elif exigir_desenho:
         rel.erro("DS-AUSENTE", "desenho.yaml", "desenho.yaml não existe. Use a skill escolher-desenho.")
     return rel
